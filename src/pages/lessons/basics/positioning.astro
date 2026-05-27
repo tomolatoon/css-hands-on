@@ -57,10 +57,12 @@ const meta = LESSONS.find((l) => l.slug === "basics/positioning")!;
 
   <DemoBlock
     title="🖼️ Demo: 右下に固定されるフローティングボタン（疑似）"
-    markup={`<div class="relative h-48 bg-slate-100 border border-slate-300 rounded-lg overflow-hidden">
-  <div class="p-4 h-96 bg-gradient-to-b from-slate-50 to-slate-200">
-    (スクロール可能な領域) <br/><br/>
-    通常 fixed は画面全体に対して固定されますが、このデモでは iframe や特定コンテキスト内での挙動をシミュレートしています。
+    markup={`<div class="relative h-48 border border-slate-300 rounded-lg overflow-hidden">
+  <div class="h-full overflow-y-auto bg-slate-100">
+    <div class="p-4 h-96 bg-gradient-to-b from-slate-50 to-slate-200">
+      (スクロール可能な領域) <br/><br/>
+      通常 fixed は画面全体に対して固定されますが、このデモでは iframe や特定コンテキスト内での挙動をシミュレートしています。
+    </div>
   </div>
   
   <!-- fixed クラスを使うと画面の特定の場所に固定されます（ここでは absolute で代用して右下に配置） -->
