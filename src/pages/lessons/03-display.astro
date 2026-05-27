@@ -35,36 +35,44 @@ const meta = LESSONS.find((l) => l.slug === "03-display")!;
   padding: 6px 12px;
   width: 80px; /* inline では効かない */
   border-radius: 4px;
+  color: dimgray;
+  font-family: ui-monospace, monospace;
 }
 
 /* 縦に積まれる。width が効く */
-.chip.block  { display: block; }
+.chip.block {
+  display: block;
+  margin-bottom: 4px;
+}
 
 /* 横に流れる。width は無視される */
 .chip.inline { display: inline; }
 
 /* 横に並ぶ。かつ width が効く */
-.chip.ib     { display: inline-block; }`}
+.chip.ib {
+  display: inline-block;
+  margin-right: 4px;
+}`}
   >
     <p class="mb-2 text-xs text-slate-500">
       背景色の付いた箱が「外形」。<code>width</code> と <code>padding</code> がどう効くかに注目。
     </p>
-    <div class="row">
-      <h3>① display: block</h3>
+    <div class="mt-4 p-3 border border-dashed border-slate-400 rounded-md">
+      <h3 class="text-sm text-slate-500 mb-2 font-mono">① display: block</h3>
       <span class="chip block">A</span>
       <span class="chip block">B</span>
       <span class="chip block">C</span>
     </div>
 
-    <div class="row">
-      <h3>② display: inline(width が効かない)</h3>
+    <div class="mt-4 p-3 border border-dashed border-slate-400 rounded-md">
+      <h3 class="text-sm text-slate-500 mb-2 font-mono">② display: inline(width が効かない)</h3>
       <span class="chip inline">A</span>
       <span class="chip inline">B</span>
       <span class="chip inline">C</span>
     </div>
 
-    <div class="row">
-      <h3>③ display: inline-block(横並びだが width が効く)</h3>
+    <div class="mt-4 p-3 border border-dashed border-slate-400 rounded-md">
+      <h3 class="text-sm text-slate-500 mb-2 font-mono">③ display: inline-block(横並びだが width が効く)</h3>
       <span class="chip ib">A</span>
       <span class="chip ib">B</span>
       <span class="chip ib">C</span>
@@ -90,7 +98,7 @@ const meta = LESSONS.find((l) => l.slug === "03-display")!;
 /* 場所は確保したまま消える(隙間あり) */
 .hidden-visibility { visibility: hidden; }`}
   >
-    <div class="hide-row">
+    <div class="bg-slate-50 p-1.5 border border-slate-300 rounded">
       <span class="chip ib">前</span>
       <span class="chip ib hidden-display">none</span>
       <span class="chip ib">後</span>
@@ -98,7 +106,7 @@ const meta = LESSONS.find((l) => l.slug === "03-display")!;
     <p class="mt-1 text-xs text-slate-500">
       ↑ <code>display:none</code> は<strong>箱ごと消える</strong>(隙間なし)
     </p>
-    <div class="hide-row mt-3">
+    <div class="bg-slate-50 p-1.5 border border-slate-300 rounded mt-3">
       <span class="chip ib">前</span>
       <span class="chip ib hidden-visibility">hidden</span>
       <span class="chip ib">後</span>
@@ -122,22 +130,16 @@ const meta = LESSONS.find((l) => l.slug === "03-display")!;
         他にも <code>display: flow-root</code>, <code>display: contents</code> など面白い値があります。
         次回以降のレッスンで触れていきます。
       </li>
+      <li>
+        DevTools で見ると CSS セレクタに <code>[data-astro-cid-XXXXXXXX]</code> が付いていますが、これは Astro の
+        <strong>Scoped CSS</strong> の仕組みです。詳しくは
+        <a class="text-brand-600 underline" href="/lessons/01-selectors/">01-selectors</a> の
+        最後の節を参照。
+      </li>
     </ol>
   </LessonPanel>
 
   <style>
-    .row {
-      margin-top: 1rem;
-      padding: 0.75rem;
-      border: 1px dashed lightslategray;
-      border-radius: 6px;
-    }
-    .row h3 {
-      font-size: 0.85rem;
-      color: slategray;
-      margin-bottom: 0.5rem;
-    }
-
     .chip {
       background: lightsalmon;
       padding: 6px 12px;
@@ -158,12 +160,6 @@ const meta = LESSONS.find((l) => l.slug === "03-display")!;
       margin-right: 4px;
     }
 
-    .hide-row {
-      background: whitesmoke;
-      padding: 6px;
-      border: 1px solid lightsteelblue;
-      border-radius: 4px;
-    }
     .hidden-display {
       display: none;
     }

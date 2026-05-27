@@ -35,21 +35,28 @@ const meta = LESSONS.find((l) => l.slug === "02-box-model")!;
 .content-zone {
   padding: 18px;
   background: lightblue;   /* 青 */
+  color: white;
+  text-align: center;
+  font-weight: 700;
+  border-radius: 2px;
 }
 .padding-zone {
   padding: 18px;
   background: palegreen;   /* 緑 */
+  border-radius: 4px;
 }
 .border-zone {
   padding: 18px;
   background: peachpuff;   /* 橙 */
+  border-radius: 6px;
 }
 .margin-zone {
   padding: 18px;
   background: lightyellow; /* 黄 */
+  border-radius: 8px;
 }`}
   >
-    <div class="box-demo">
+    <div class="max-w-[480px]">
       <div class="margin-zone">
         margin
         <div class="border-zone">
@@ -78,6 +85,7 @@ const meta = LESSONS.find((l) => l.slug === "02-box-model")!;
   padding: 16px;
   border: 4px solid royalblue;
   background: aliceblue;
+  font-size: 14px;
 }
 
 /* 実幅 = 200 + 16×2 + 4×2 = 240px */
@@ -109,16 +117,18 @@ const meta = LESSONS.find((l) => l.slug === "02-box-model")!;
     title="🖼️ Demo: 32 + 16 = 48 にならず 32 になる"
     code={`.block-a {
   background: lightsalmon;
+  padding: 8px;
   margin-bottom: 32px; /* ← 大きい方が採用される */
 }
 .block-b {
   background: skyblue;
+  padding: 8px;
   margin-top: 16px;
 }
 /* 32 + 16 = 48 にはならず、32px になる
    これを「margin の相殺(collapse)」と呼ぶ */`}
   >
-    <div class="collapse-demo">
+    <div class="bg-slate-50 border border-dashed border-slate-400">
       <div class="block-a">上のブロック (margin-bottom: 32px)</div>
       <div class="block-b">下のブロック (margin-top: 16px)</div>
     </div>
@@ -137,13 +147,16 @@ const meta = LESSONS.find((l) => l.slug === "02-box-model")!;
         Flex / Grid のアイテム間では、margin は<strong>そもそも相殺しない</strong>。
         モダンなレイアウトで margin 相殺をあまり見ないのはこのため。
       </li>
+      <li>
+        DevTools で見ると CSS セレクタに <code>[data-astro-cid-XXXXXXXX]</code> が付いていますが、これは Astro の
+        <strong>Scoped CSS</strong> の仕組みです。詳しくは
+        <a class="text-brand-600 underline" href="/lessons/01-selectors/">01-selectors</a> の
+        最後の節を参照。
+      </li>
     </ol>
   </LessonPanel>
 
   <style>
-    .box-demo {
-      max-width: 480px;
-    }
     .margin-zone {
       padding: 18px;
       background: lightyellow;
@@ -182,11 +195,6 @@ const meta = LESSONS.find((l) => l.slug === "02-box-model")!;
       box-sizing: border-box;
     }
 
-    .collapse-demo {
-      background: whitesmoke;
-      padding: 0;
-      border: 1px dashed lightslategray;
-    }
     .block-a {
       background: lightsalmon;
       padding: 8px;
