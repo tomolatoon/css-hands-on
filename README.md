@@ -161,8 +161,8 @@ pnpm dev           # ブラウザで /lessons/04-flexbox を開いて確認
 
 各デモは Tailwind ユーティリティクラスだけで組み立てる(`<style>` ブロックを使わない)。これは:
 
-- **コードと結果のズレを構造的に防ぐ** — `DemoBlock` に渡す `markup` 文字列がそのままライブ HTML としても表示コードとしても使われる。1 つの文字列を 2 つの方法で出すだけなので、ズレようがない。
-- **カスケード / 詳細度 / scoped CSS の挙動説明を省略できる** — 各クラスが atomic に 1 プロパティを当てるので、CSS の「ぶつかり合いの勝敗」を初学者に解説する負担が消える。
+- **コードと結果のズレを構造的に防ぐ**：`DemoBlock` に渡す `markup` 文字列がそのままライブ HTML としても表示コードとしても使われる。1 つの文字列を 2 つの方法で出すだけなので、ズレようがない。
+- **カスケード / 詳細度 / scoped CSS の挙動説明を省略できる**：各クラスが atomic に 1 プロパティを当てるので、CSS の「ぶつかり合いの勝敗」を初学者に解説する負担が消える。
 
 `<style>` ブロックは `src/components/DemoBlock.astro` / `LessonPanel.astro` のような UI コンポーネント側にだけ残す(レッスンページからは撤去済)。
 
@@ -182,10 +182,10 @@ slot ベースではなく文字列 prop を採用。`<Fragment set:html={markup
 
 ## 技術スタック
 
-- **[Astro 5](https://astro.build/)** — static output、ファイルベースルーティング、`set:html` で動的レンダリング
-- **[Tailwind CSS v4](https://tailwindcss.com/)** — `@theme` トークン + `@layer base` で element デフォルト調整
-- **[tailwind-variants](https://www.tailwind-variants.org/)** — `card` / `pill` / `button` の variants 定義(`src/components/variants.ts`)
-- **[tailwind-merge](https://github.com/dcastil/tailwind-merge)** + **clsx** — `cn()` ヘルパ(`src/lib/cn.ts`)
+- **[Astro 5](https://astro.build/)**：static output、ファイルベースルーティング、`set:html` で動的レンダリング
+- **[Tailwind CSS v4](https://tailwindcss.com/)**：`@theme` トークン + `@layer base` で element デフォルト調整
+- **[tailwind-variants](https://www.tailwind-variants.org/)**：`card` / `pill` / `button` の variants 定義(`src/components/variants.ts`)
+- **[tailwind-merge](https://github.com/dcastil/tailwind-merge)** + **clsx**：`cn()` ヘルパ(`src/lib/cn.ts`)
 - **React 19**(Astro Island 経由でインタラクティブが必要になった時のため、現状は未使用)
 - **TypeScript 5.9**(`astro/tsconfigs/strict` 継承)
 - **Prettier**(prettier-plugin-astro + prettier-plugin-tailwindcss)

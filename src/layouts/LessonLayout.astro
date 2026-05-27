@@ -25,7 +25,7 @@ const { prev, next } = getNeighbors(slug);
       <p class="prose-narrow text-slate-600">{summary}</p>
     </header>
 
-    <div class="space-y-6">
+    <div class="lesson-content">
       <slot />
     </div>
 
@@ -58,3 +58,41 @@ const { prev, next } = getNeighbors(slug);
     </nav>
   </article>
 </BaseLayout>
+
+<style>
+  /* 
+    地の文（マークダウン相当の領域）のタイポグラフィを最適化
+    均一な space-y-6 ではなく、要素の種類に応じた「近接の原則」を適用する
+  */
+  .lesson-content > :global(* + *) {
+    margin-top: 1.75rem;
+  }
+  
+  /* 見出し：上を広く、下を狭くして直後の段落とのグループを明確にする */
+  .lesson-content > :global(h2) {
+    margin-top: 3.5rem !important;
+    margin-bottom: 1.25rem !important;
+  }
+  .lesson-content > :global(h2:first-child) {
+    margin-top: 0 !important;
+  }
+  .lesson-content > :global(h2 + *) {
+    margin-top: 0 !important;
+  }
+
+  /* 行間と文字間隔を調整し、日本語の可読性を上げる */
+  .lesson-content > :global(p) {
+    line-height: 1.8;
+    letter-spacing: 0.03em;
+  }
+  .lesson-content > :global(ul),
+  .lesson-content > :global(ol) {
+    line-height: 1.7;
+    margin-top: 1.25rem;
+  }
+  
+  /* デモ直後の注釈などは、上の要素に近づける */
+  .lesson-content > :global(p.text-xs) {
+    margin-top: 0.75rem !important;
+  }
+</style>

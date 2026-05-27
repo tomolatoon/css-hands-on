@@ -23,7 +23,7 @@ const meta = LESSONS.find((l) => l.slug === "02-box-model")!;
 
   <h2 class="text-xl font-semibold">1. 箱の4層構造</h2>
   <p class="text-slate-700">
-    あらゆる要素はこの4層で構成されています(内側から):
+    すべての要素は内側から順に、次の4層で構成されています：
     <strong>content</strong>(中身)→ <strong>padding</strong>(内側余白)→
     <strong>border</strong>(枠線)→ <strong>margin</strong>(外側余白)。
     DevTools の Computed タブで色分けされて表示されるあれです。
@@ -46,13 +46,13 @@ const meta = LESSONS.find((l) => l.slug === "02-box-model")!;
 </div>`}
   />
 
-  <h2 class="text-xl font-semibold">2. <code>box-sizing</code> — 幅は何を指すか</h2>
+  <h2 class="text-xl font-semibold">2. <code>box-sizing</code>：幅は何を指すか</h2>
   <p class="text-slate-700">
     デフォルトの CSS では <code>w-[200px]</code> は <strong>中身だけ</strong>の 200px です(<code>box-content</code>)。
     padding と border はその外側に追加され、実際の見た目は <strong>200px より大きく</strong>なります。
     <br />一方 <code>box-border</code> なら、padding / border を <strong>含めた</strong>サイズが 200px。
-    Tailwind ではデフォルトで <code>box-border</code> が当たっているので、
-    <strong>明示的に <code>box-content</code> を書かないと content-box にはなりません</strong>。
+    Tailwind はベースCSS(Preflight)によって全要素を <code>box-border</code> にリセットしています。
+    なので、<strong>明示的に <code>box-content</code> を指定しない限り content-box にはなりません</strong>。
   </p>
 
   <DemoBlock

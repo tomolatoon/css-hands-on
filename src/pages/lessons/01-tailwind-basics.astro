@@ -15,7 +15,7 @@ const meta = LESSONS.find((l) => l.slug === "01-tailwind-basics")!;
 >
   <LessonPanel tone="note" title="🎯 このレッスンで分かること">
     <ul class="list-inside list-disc space-y-1 text-sm">
-      <li>ユーティリティクラスとは何か(<strong>1 クラス = 1 CSS プロパティ</strong>)</li>
+      <li>ユーティリティクラスとは何か(基本は <strong>1 クラス = 1 CSS プロパティ</strong>)</li>
       <li>シンプルなクラスを「<strong>積み重ねて</strong>」複雑なスタイルを作る utility-first の発想</li>
       <li><code>class</code> 属性を読めばそのまま見た目が予測できる安心感</li>
     </ul>
@@ -25,8 +25,9 @@ const meta = LESSONS.find((l) => l.slug === "01-tailwind-basics")!;
   <p class="text-slate-700">
     Tailwind では <code>class="bg-amber-100"</code> と書くだけで、その要素に
     <code>background-color: #fef3c7</code> が当たります。
-    <strong>1 つのクラス名 = 1 つの CSS プロパティ</strong> という対応関係になっていて、
+    基本的には <strong>1 つのクラス名 = 1 つの CSS プロパティ</strong> という対応関係になっていて、
     これを「ユーティリティクラス」と呼びます。
+    <span class="text-sm text-slate-500">(※ 影や角丸など、複数プロパティがまとまった便利クラスもあります)</span>
   </p>
 
   <DemoBlock
@@ -45,7 +46,7 @@ const meta = LESSONS.find((l) => l.slug === "01-tailwind-basics")!;
     <li><code>rounded-md</code> → <code>border-radius</code>(角丸)</li>
   </ul>
   <p class="text-slate-700">
-    クラス名と CSS プロパティが 1 対 1 なので、コードを読めば見た目がそのまま予測できる ——
+    クラス名と CSS プロパティが 1 対 1 なので、コードを読めば見た目がそのまま予測できます。
     これが <strong>ユーティリティクラス</strong> の最大の特徴です。
   </p>
 
@@ -53,7 +54,7 @@ const meta = LESSONS.find((l) => l.slug === "01-tailwind-basics")!;
   <p class="text-slate-700">
     複雑なスタイルは、シンプルなクラスを <strong>並べて重ねる</strong> ことで作ります。
     これが Tailwind の utility-first スタイル。
-    <code>class</code> の中で書く <strong>順番は無関係</strong> です(衝突しない限り全部当たる)。
+    <code>class</code> の中で書く <strong>順番は無関係</strong> です。
   </p>
 
   <DemoBlock
@@ -75,8 +76,8 @@ const meta = LESSONS.find((l) => l.slug === "01-tailwind-basics")!;
 
   <h2 class="text-xl font-semibold">3. 同じ要素で class を比較してみる</h2>
   <p class="text-slate-700">
-    同じマークアップにクラスを少しずつ足していくと、何が起きるか見てみましょう。
-    <strong>差分のクラスがそのまま見た目の差分</strong>になっているのが分かるはずです。
+    クラスを少しずつ足すとどうなるか見てみましょう。
+    <strong>差分のクラスがそのまま見た目の差分</strong>になっていることが分かるはずです。
   </p>
 
   <DemoBlock
@@ -100,6 +101,9 @@ const meta = LESSONS.find((l) => l.slug === "01-tailwind-basics")!;
         <code>"bg-amber-100 p-4"</code> でも <code>"p-4 bg-amber-100"</code> でも同じ見た目。
       </li>
       <li>
+        ⚠ <strong>注意</strong>: <code>p-2</code> と <code>p-4</code> のような同種クラスの重複には注意。HTMLの記述順に関係なく、予期せぬ方で上書きされることがあります。
+      </li>
+      <li>
         DevTools で要素をインスペクトすると、各クラスが当てている CSS プロパティが Computed タブに並びます。
         ユーティリティクラスは魔法ではなく、ただの普通の CSS が当たっているだけです。
       </li>
@@ -108,32 +112,32 @@ const meta = LESSONS.find((l) => l.slug === "01-tailwind-basics")!;
 
   <h2 class="text-xl font-semibold">4. 次のレッスンで使う Tailwind の語彙</h2>
   <LessonPanel tone="code" title="📚 これだけ覚えておけば 02 / 03 が読める">
-    <ul class="list-inside list-disc space-y-1 text-sm">
+    <ul class="list-inside list-disc space-y-1 px-4 py-3 text-sm">
       <li>
-        <code>p-{`{n}`}</code> / <code>m-{`{n}`}</code> — padding / margin。
+        <code>p-{`{n}`}</code> / <code>m-{`{n}`}</code>：padding / margin。
         数字は <code>0.25rem</code> 単位(<code>p-4</code> = <code>16px</code>)
       </li>
       <li>
-        <code>px-{`{n}`}</code>, <code>py-{`{n}`}</code>, <code>mt-{`{n}`}</code> 等 —
+        <code>px-{`{n}`}</code>, <code>py-{`{n}`}</code>, <code>mt-{`{n}`}</code> 等：
         方向別(x = 横、y = 縦、t = top、b = bottom、l = left、r = right)
       </li>
       <li>
-        <code>bg-{`{color}-{shade}`}</code> — 背景色。<code>shade</code> は <code>50, 100, ..., 900</code>(数字が大きいほど濃い)
+        <code>bg-{`{color}-{shade}`}</code>：背景色。<code>shade</code> は <code>50, 100, ..., 900</code>(数字が大きいほど濃い)
       </li>
       <li>
-        <code>text-{`{color}-{shade}`}</code> — 文字色
+        <code>text-{`{color}-{shade}`}</code>：文字色
       </li>
       <li>
-        <code>rounded</code> / <code>rounded-md</code> / <code>rounded-lg</code> / <code>rounded-full</code> — 角丸
+        <code>rounded</code> / <code>rounded-md</code> / <code>rounded-lg</code> / <code>rounded-full</code>：角丸
       </li>
       <li>
-        <code>border</code> / <code>border-2</code> / <code>border-{`{color}-{shade}`}</code> — 枠線
+        <code>border</code> / <code>border-2</code> / <code>border-{`{color}-{shade}`}</code>：枠線
       </li>
       <li>
-        <code>w-{`{n}`}</code> / <code>h-{`{n}`}</code> — width / height(<code>w-20</code> = <code>5rem</code> = <code>80px</code>)
+        <code>w-{`{n}`}</code> / <code>h-{`{n}`}</code>：width / height(<code>w-20</code> = <code>5rem</code> = <code>80px</code>)
       </li>
       <li>
-        <code>block</code> / <code>inline</code> / <code>inline-block</code> / <code>flex</code> / <code>grid</code> / <code>hidden</code> — display
+        <code>block</code> / <code>inline</code> / <code>inline-block</code> / <code>flex</code> / <code>grid</code> / <code>hidden</code>：display
       </li>
       <li>
         <code>p-[17px]</code> のように <code>[ ]</code> で囲うと <strong>任意の値</strong> も使える(エスケープハッチ)
