@@ -54,4 +54,18 @@
   .prose-narrow {
     max-width: 70ch;
   }
+
+  /*
+    インライン <code> に薄い灰色背景を付ける。
+    `:not(pre) > code` で「<pre> の直下ではない <code>」だけを対象にし、
+    DemoBlock のコードペイン内の <pre><code> には適用しない。
+  */
+  :not(pre) > code {
+    background: oklch(0.93 0.005 260);
+    color: oklch(0.3 0.06 260);
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+  }
 }
