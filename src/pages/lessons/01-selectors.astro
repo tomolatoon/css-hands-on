@@ -1,7 +1,7 @@
 ---
 import LessonLayout from "@/layouts/LessonLayout.astro";
 import LessonPanel from "@/components/LessonPanel.astro";
-import CodeBlock from "@/components/CodeBlock.astro";
+import DemoBlock from "@/components/DemoBlock.astro";
 import { LESSONS } from "@/content/lessons";
 
 const meta = LESSONS.find((l) => l.slug === "01-selectors")!;
@@ -27,7 +27,32 @@ const meta = LESSONS.find((l) => l.slug === "01-selectors")!;
     セレクタは「どの HTML 要素に当てるか」を表す照準です。下の Demo の各要素を見比べてみてください。
   </p>
 
-  <LessonPanel tone="demo" title="🖼️ Demo: 5種類のセレクタが当たっている">
+  <DemoBlock
+    title="🖼️ Demo: 5種類のセレクタが当たっている"
+    code={`[data-demo="selectors"] p {
+  color: slategray;
+}
+[data-demo="selectors"] .callout {
+  border-left: 4px solid crimson;
+  padding-left: 0.5rem;
+}
+[data-demo="selectors"] #hero {
+  background: lightyellow;
+}
+[data-demo="selectors"] [data-external]::after {
+  content: " ↗";
+}
+[data-demo="selectors"] button {
+  background: lavender;
+  border-radius: 4px;
+}
+[data-demo="selectors"] button:hover {
+  background: cornflowerblue;
+}
+[data-demo="selectors"] button:focus-visible {
+  outline: 2px solid royalblue;
+}`}
+  >
     <div class="space-y-2" data-demo="selectors">
       <p>① 要素セレクタ:この段落は <code>p</code> に当たっている</p>
       <p class="callout">② クラスセレクタ:この段落は <code>.callout</code> に当たっている</p>
@@ -43,25 +68,7 @@ const meta = LESSONS.find((l) => l.slug === "01-selectors")!;
         を hover/focus すると <code>:hover</code> / <code>:focus-visible</code> が当たる
       </p>
     </div>
-  </LessonPanel>
-
-  <LessonPanel tone="code" title="🧑‍💻 Demo を成立させている CSS">
-    <CodeBlock>{`[data-demo="selectors"] p { color: oklch(0.4 0.05 260); }
-[data-demo="selectors"] .callout {
-  border-left: 4px solid oklch(0.7 0.2 0);
-  padding-left: 0.5rem;
-}
-[data-demo="selectors"] #hero { background: oklch(0.95 0.05 80); }
-[data-demo="selectors"] [data-external]::after { content: " ↗"; }
-[data-demo="selectors"] button {
-  background: oklch(0.93 0.05 260);
-  border-radius: 4px;
-}
-[data-demo="selectors"] button:hover { background: oklch(0.82 0.12 260); }
-[data-demo="selectors"] button:focus-visible {
-  outline: 2px solid oklch(0.62 0.2 260);
-}`}</CodeBlock>
-  </LessonPanel>
+  </DemoBlock>
 
   <h2 class="text-xl font-semibold">2. 詳細度(Specificity)— 勝ち負けのルール</h2>
   <p class="text-slate-700">
@@ -71,26 +78,28 @@ const meta = LESSONS.find((l) => l.slug === "01-selectors")!;
     <code>.b.c</code> は <code>(0, 0, 2, 0)</code>。<strong>大きい桁が優先</strong>です。
   </p>
 
-  <LessonPanel tone="demo" title="🖼️ Demo: 3つの CSS が同じ要素を奪い合うと…">
-    <p
-      id="specificity-target"
-      class="target px-3 py-2"
-      style="border: 1px dashed oklch(0.7 0.05 260);"
-    >
-      この段落には3つの宣言が当たっている。さて、どの色になる?
-    </p>
-  </LessonPanel>
-
-  <LessonPanel tone="code" title="🧑‍💻 競合している3つの宣言">
-    <CodeBlock>{`/* (0, 0, 0, 1) — 要素 1 つ */
+  <DemoBlock
+    title="🖼️ Demo: 3つの CSS が同じ要素を奪い合うと…"
+    code={`/* (0, 0, 0, 1) — 要素 1 つ */
 p { color: gray; }
 
 /* (0, 0, 1, 0) — クラス 1 つ */
 .target { color: green; }
 
 /* (0, 1, 0, 0) — ID 1 つ ← 勝者 */
-#specificity-target { color: oklch(0.55 0.21 260); font-weight: 700; }`}</CodeBlock>
-  </LessonPanel>
+#specificity-target {
+  color: royalblue;
+  font-weight: 700;
+}`}
+  >
+    <p
+      id="specificity-target"
+      class="target px-3 py-2"
+      style="border: 1px dashed lightslategray;"
+    >
+      この段落には3つの宣言が当たっている。さて、どの色になる?
+    </p>
+  </DemoBlock>
 
   <LessonPanel tone="note" title="🧪 自分でやってみよう">
     <ol class="list-inside list-decimal space-y-1 text-sm">
@@ -116,51 +125,47 @@ p { color: gray; }
     これは「テキスト系は継承、レイアウト系は継承しない」と覚えると大体合います。
   </p>
 
-  <LessonPanel tone="demo" title="🖼️ Demo: 親の color が子の span に流れる">
+  <DemoBlock
+    title="🖼️ Demo: 親の color が子の span に流れる"
+    code={`.inherit-parent {
+  color: mediumvioletred; /* 継承される */
+  border: 2px solid pink; /* 継承されない */
+}
+
+/* span に何も指定しなくても
+   color は親から引き継がれる */`}
+  >
     <div class="inherit-parent space-y-1">
       <p>親の <code>color</code> は子の <span class="child">この span</span> にも適用される。</p>
       <p>でも <code>border</code> は継承しないので、span に枠は出ない(明示しない限り)。</p>
     </div>
-  </LessonPanel>
-
-  <LessonPanel tone="code" title="🧑‍💻 継承の挙動">
-    <CodeBlock>{`.inherit-parent {
-  color: oklch(0.5 0.18 320); /* テキスト色は継承される */
-  border: 2px solid pink;     /* border は継承されない */
-}
-
-/* span に何も指定しなくても color は引き継がれる */
-.inherit-parent .child { /* 明示は不要 */ }
-
-/* もし親と切り離したいなら 'unset' などで個別解除 */
-.inherit-parent .child.reset { color: unset; }`}</CodeBlock>
-  </LessonPanel>
+  </DemoBlock>
 
   <style>
     [data-demo="selectors"] p {
-      color: oklch(0.4 0.05 260);
+      color: slategray;
     }
     [data-demo="selectors"] .callout {
-      border-left: 4px solid oklch(0.7 0.2 0);
+      border-left: 4px solid crimson;
       padding-left: 0.5rem;
     }
     [data-demo="selectors"] #hero {
-      background: oklch(0.95 0.05 80);
+      background: lightyellow;
       padding: 0.25rem 0.5rem;
     }
     [data-demo="selectors"] [data-external]::after {
       content: " ↗";
     }
     [data-demo="selectors"] button {
-      background: oklch(0.93 0.05 260);
-      border: 1px solid oklch(0.85 0.07 260);
+      background: lavender;
+      border: 1px solid lightsteelblue;
       border-radius: 4px;
     }
     [data-demo="selectors"] button:hover {
-      background: oklch(0.82 0.12 260);
+      background: cornflowerblue;
     }
     [data-demo="selectors"] button:focus-visible {
-      outline: 2px solid oklch(0.62 0.2 260);
+      outline: 2px solid royalblue;
       outline-offset: 2px;
     }
 
@@ -168,12 +173,12 @@ p { color: gray; }
       color: green;
     }
     #specificity-target {
-      color: oklch(0.55 0.21 260);
+      color: royalblue;
       font-weight: 700;
     }
 
     .inherit-parent {
-      color: oklch(0.5 0.18 320);
+      color: mediumvioletred;
       border: 2px solid pink;
       padding: 0.5rem;
       border-radius: 6px;

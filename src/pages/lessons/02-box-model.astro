@@ -1,7 +1,7 @@
 ---
 import LessonLayout from "@/layouts/LessonLayout.astro";
 import LessonPanel from "@/components/LessonPanel.astro";
-import CodeBlock from "@/components/CodeBlock.astro";
+import DemoBlock from "@/components/DemoBlock.astro";
 import { LESSONS } from "@/content/lessons";
 
 const meta = LESSONS.find((l) => l.slug === "02-box-model")!;
@@ -29,7 +29,26 @@ const meta = LESSONS.find((l) => l.slug === "02-box-model")!;
     DevTools の Computed タブで色分けされて表示されるあれです。
   </p>
 
-  <LessonPanel tone="demo" title="🖼️ Demo: 4層を可視化">
+  <DemoBlock
+    title="🖼️ Demo: 4層を可視化"
+    code={`/* 内側から外側へ — 4層をそれぞれ色で区別 */
+.content-zone {
+  padding: 18px;
+  background: lightblue;   /* 青 */
+}
+.padding-zone {
+  padding: 18px;
+  background: palegreen;   /* 緑 */
+}
+.border-zone {
+  padding: 18px;
+  background: peachpuff;   /* 橙 */
+}
+.margin-zone {
+  padding: 18px;
+  background: lightyellow; /* 黄 */
+}`}
+  >
     <div class="box-demo">
       <div class="margin-zone">
         margin
@@ -42,7 +61,7 @@ const meta = LESSONS.find((l) => l.slug === "02-box-model")!;
         </div>
       </div>
     </div>
-  </LessonPanel>
+  </DemoBlock>
 
   <h2 class="text-xl font-semibold">2. <code>box-sizing</code> — width が何を指すか変える</h2>
   <p class="text-slate-700">
@@ -52,7 +71,21 @@ const meta = LESSONS.find((l) => l.slug === "02-box-model")!;
     モダンな CSS では <code>* &#123; box-sizing: border-box &#125;</code> を最初に書くのが定番です。
   </p>
 
-  <LessonPanel tone="demo" title="🖼️ Demo: 同じ width: 200px, padding: 16px なのに大きさが違う">
+  <DemoBlock
+    title="🖼️ Demo: 同じ width: 200px, padding: 16px なのに大きさが違う"
+    code={`.box {
+  width: 200px;
+  padding: 16px;
+  border: 4px solid royalblue;
+  background: aliceblue;
+}
+
+/* 実幅 = 200 + 16×2 + 4×2 = 240px */
+.content-box { box-sizing: content-box; }
+
+/* 実幅 = ぴったり 200px に収まる */
+.border-box  { box-sizing: border-box;  }`}
+  >
     <div class="flex flex-wrap gap-4">
       <div>
         <p class="mb-1 text-xs text-slate-500">box-sizing: content-box(デフォルト)</p>
@@ -63,18 +96,7 @@ const meta = LESSONS.find((l) => l.slug === "02-box-model")!;
         <div class="box border-box">中身が縮んで合計 200px に収まる</div>
       </div>
     </div>
-  </LessonPanel>
-
-  <LessonPanel tone="code" title="🧑‍💻 比較コード">
-    <CodeBlock>{`.box {
-  width: 200px;
-  padding: 16px;
-  border: 4px solid currentColor;
-}
-
-.content-box { box-sizing: content-box; } /* 実幅 240px */
-.border-box  { box-sizing: border-box;  } /* 実幅 200px */`}</CodeBlock>
-  </LessonPanel>
+  </DemoBlock>
 
   <h2 class="text-xl font-semibold">3. margin の相殺(collapse)</h2>
   <p class="text-slate-700">
@@ -83,7 +105,19 @@ const meta = LESSONS.find((l) => l.slug === "02-box-model")!;
     合計 48px ではなく <strong>32px</strong>になります。これは「縦の margin だけ」の挙動。
   </p>
 
-  <LessonPanel tone="demo" title="🖼️ Demo: 32 + 16 = 48 にならず 32 になる">
+  <DemoBlock
+    title="🖼️ Demo: 32 + 16 = 48 にならず 32 になる"
+    code={`.block-a {
+  background: lightsalmon;
+  margin-bottom: 32px; /* ← 大きい方が採用される */
+}
+.block-b {
+  background: skyblue;
+  margin-top: 16px;
+}
+/* 32 + 16 = 48 にはならず、32px になる
+   これを「margin の相殺(collapse)」と呼ぶ */`}
+  >
     <div class="collapse-demo">
       <div class="block-a">上のブロック (margin-bottom: 32px)</div>
       <div class="block-b">下のブロック (margin-top: 16px)</div>
@@ -91,7 +125,7 @@ const meta = LESSONS.find((l) => l.slug === "02-box-model")!;
     <p class="mt-2 text-xs text-slate-500">
       ※ 隙間に物差しを当てると、48px ではなく 32px しかない
     </p>
-  </LessonPanel>
+  </DemoBlock>
 
   <LessonPanel tone="note" title="🧪 自分でやってみよう">
     <ol class="list-inside list-decimal space-y-1 text-sm">
@@ -112,22 +146,22 @@ const meta = LESSONS.find((l) => l.slug === "02-box-model")!;
     }
     .margin-zone {
       padding: 18px;
-      background: oklch(0.95 0.08 60);
+      background: lightyellow;
       border-radius: 8px;
     }
     .border-zone {
       padding: 18px;
-      background: oklch(0.92 0.1 30);
+      background: peachpuff;
       border-radius: 6px;
     }
     .padding-zone {
       padding: 18px;
-      background: oklch(0.9 0.12 145);
+      background: palegreen;
       border-radius: 4px;
     }
     .content-zone {
       padding: 18px;
-      background: oklch(0.88 0.14 260);
+      background: lightblue;
       color: white;
       text-align: center;
       font-weight: 700;
@@ -136,8 +170,8 @@ const meta = LESSONS.find((l) => l.slug === "02-box-model")!;
 
     .box {
       padding: 16px;
-      border: 4px solid oklch(0.55 0.21 260);
-      background: oklch(0.95 0.05 260);
+      border: 4px solid royalblue;
+      background: aliceblue;
       width: 200px;
       font-size: 14px;
     }
@@ -149,17 +183,17 @@ const meta = LESSONS.find((l) => l.slug === "02-box-model")!;
     }
 
     .collapse-demo {
-      background: oklch(0.97 0.02 260);
+      background: whitesmoke;
       padding: 0;
-      border: 1px dashed oklch(0.7 0.05 260);
+      border: 1px dashed lightslategray;
     }
     .block-a {
-      background: oklch(0.85 0.13 30);
+      background: lightsalmon;
       padding: 8px;
       margin-bottom: 32px;
     }
     .block-b {
-      background: oklch(0.82 0.13 200);
+      background: skyblue;
       padding: 8px;
       margin-top: 16px;
     }

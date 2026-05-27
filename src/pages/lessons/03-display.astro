@@ -1,7 +1,7 @@
 ---
 import LessonLayout from "@/layouts/LessonLayout.astro";
 import LessonPanel from "@/components/LessonPanel.astro";
-import CodeBlock from "@/components/CodeBlock.astro";
+import DemoBlock from "@/components/DemoBlock.astro";
 import { LESSONS } from "@/content/lessons";
 
 const meta = LESSONS.find((l) => l.slug === "03-display")!;
@@ -28,12 +28,27 @@ const meta = LESSONS.find((l) => l.slug === "03-display")!;
     まずは <code>display</code> の <strong>外側</strong>の3つの基本値から見ましょう。
   </p>
 
-  <LessonPanel tone="demo" title="🖼️ Demo: 3つの span を block / inline / inline-block にしてみる">
-    <p class="text-sm text-slate-500">
-      ← それぞれの背景色が変わる箱が「箱の外形」。<code>width</code> と
-      <code>padding</code> がどう効くかに注目。
-    </p>
+  <DemoBlock
+    title="🖼️ Demo: 3つの span を block / inline / inline-block にしてみる"
+    code={`.chip {
+  background: lightsalmon;
+  padding: 6px 12px;
+  width: 80px; /* inline では効かない */
+  border-radius: 4px;
+}
 
+/* 縦に積まれる。width が効く */
+.chip.block  { display: block; }
+
+/* 横に流れる。width は無視される */
+.chip.inline { display: inline; }
+
+/* 横に並ぶ。かつ width が効く */
+.chip.ib     { display: inline-block; }`}
+  >
+    <p class="mb-2 text-xs text-slate-500">
+      背景色の付いた箱が「外形」。<code>width</code> と <code>padding</code> がどう効くかに注目。
+    </p>
     <div class="row">
       <h3>① display: block</h3>
       <span class="chip block">A</span>
@@ -54,19 +69,7 @@ const meta = LESSONS.find((l) => l.slug === "03-display")!;
       <span class="chip ib">B</span>
       <span class="chip ib">C</span>
     </div>
-  </LessonPanel>
-
-  <LessonPanel tone="code" title="🧑‍💻 同じクラス .chip に display だけ違うものをかけている">
-    <CodeBlock>{`.chip {
-  background: oklch(0.85 0.13 30);
-  padding: 6px 12px;
-  width: 80px;  /* inline では効かない */
-}
-
-.chip.block  { display: block; }
-.chip.inline { display: inline; }
-.chip.ib     { display: inline-block; }`}</CodeBlock>
-  </LessonPanel>
+  </DemoBlock>
 
   <h2 class="text-xl font-semibold">2. 整形コンテキスト(Formatting Context)</h2>
   <p class="text-slate-700">
@@ -78,7 +81,15 @@ const meta = LESSONS.find((l) => l.slug === "03-display")!;
   </p>
 
   <h2 class="text-xl font-semibold">3. <code>display: none</code> vs <code>visibility: hidden</code></h2>
-  <LessonPanel tone="demo" title="🖼️ Demo: 「見えない」の2種類">
+
+  <DemoBlock
+    title="🖼️ Demo: 「見えない」の2種類"
+    code={`/* レイアウトからも消える(隙間なし) */
+.hidden-display { display: none; }
+
+/* 場所は確保したまま消える(隙間あり) */
+.hidden-visibility { visibility: hidden; }`}
+  >
     <div class="hide-row">
       <span class="chip ib">前</span>
       <span class="chip ib hidden-display">none</span>
@@ -95,12 +106,7 @@ const meta = LESSONS.find((l) => l.slug === "03-display")!;
     <p class="mt-1 text-xs text-slate-500">
       ↑ <code>visibility:hidden</code> は<strong>箱は残る</strong>(隙間あり)
     </p>
-  </LessonPanel>
-
-  <LessonPanel tone="code" title="🧑‍💻 違いはこれだけ">
-    <CodeBlock>{`.hidden-display    { display: none; }       /* レイアウトからも消える */
-.hidden-visibility { visibility: hidden; } /* 場所は確保したまま消える */`}</CodeBlock>
-  </LessonPanel>
+  </DemoBlock>
 
   <LessonPanel tone="note" title="🧪 自分でやってみよう">
     <ol class="list-inside list-decimal space-y-1 text-sm">
@@ -123,21 +129,21 @@ const meta = LESSONS.find((l) => l.slug === "03-display")!;
     .row {
       margin-top: 1rem;
       padding: 0.75rem;
-      border: 1px dashed oklch(0.7 0.05 260);
+      border: 1px dashed lightslategray;
       border-radius: 6px;
     }
     .row h3 {
       font-size: 0.85rem;
-      color: oklch(0.45 0.05 260);
+      color: slategray;
       margin-bottom: 0.5rem;
     }
 
     .chip {
-      background: oklch(0.85 0.13 30);
+      background: lightsalmon;
       padding: 6px 12px;
       width: 80px;
       border-radius: 4px;
-      color: oklch(0.2 0.05 30);
+      color: dimgray;
       font-family: ui-monospace, monospace;
     }
     .chip.block {
@@ -153,9 +159,9 @@ const meta = LESSONS.find((l) => l.slug === "03-display")!;
     }
 
     .hide-row {
-      background: oklch(0.97 0.02 260);
+      background: whitesmoke;
       padding: 6px;
-      border: 1px solid oklch(0.85 0.05 260);
+      border: 1px solid lightsteelblue;
       border-radius: 4px;
     }
     .hidden-display {

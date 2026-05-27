@@ -1,0 +1,87 @@
+---
+interface Props {
+  title?: string;
+  code: string;
+  lang?: string;
+}
+const { title, code, lang = "CSS" } = Astro.props;
+---
+
+<div class="db">
+  {title && <div class="db-hd">{title}</div>}
+  <div class="db-bd">
+    <div class="db-pv">
+      <span class="db-tag db-tag-pv">▶ プレビュー</span>
+      <slot />
+    </div>
+    <div class="db-cd">
+      <span class="db-tag db-tag-cd">{lang}</span>
+      <pre class="db-pre"><code>{code}</code></pre>
+    </div>
+  </div>
+</div>
+
+<style>
+  .db {
+    border: 1px solid lightsteelblue;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .db-hd {
+    padding: 0.45rem 1rem;
+    background: lavender;
+    border-bottom: 1px solid lightsteelblue;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: darkslateblue;
+  }
+  .db-bd {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  @media (max-width: 580px) {
+    .db-bd {
+      grid-template-columns: 1fr;
+    }
+    .db-pv {
+      border-right: none;
+      border-bottom: 1px solid lightsteelblue;
+    }
+  }
+  .db-pv {
+    padding: 1rem;
+    background: floralwhite;
+    border-right: 1px solid lightsteelblue;
+  }
+  .db-cd {
+    padding: 1rem;
+    background: darkslategray;
+    overflow-x: auto;
+  }
+  .db-tag {
+    display: inline-block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-bottom: 0.6rem;
+  }
+  .db-tag-pv {
+    background: peachpuff;
+    color: chocolate;
+  }
+  .db-tag-cd {
+    background: slategray;
+    color: lightsteelblue;
+  }
+  .db-pre {
+    margin: 0;
+    font-family: ui-monospace, "Cascadia Mono", "Fira Code", monospace;
+    font-size: 0.775rem;
+    line-height: 1.7;
+    color: cornsilk;
+    white-space: pre;
+  }
+</style>
