@@ -74,13 +74,13 @@ const meta = LESSONS.find((l) => l.slug === "03-display")!;
     markup={`<div class="space-y-3">
   <div class="bg-slate-50 p-1.5 border border-slate-300 rounded">
     <span class="inline-block w-20 px-3 py-1.5 bg-amber-200 rounded mr-1">前</span>
-    <span class="inline-block w-20 px-3 py-1.5 bg-amber-200 rounded mr-1 hidden">none</span>
+    <span class="hidden">none</span>
     <span class="inline-block w-20 px-3 py-1.5 bg-amber-200 rounded mr-1">後</span>
   </div>
   <p class="text-xs text-slate-500">↑ <code>hidden</code>(<code>display:none</code>)は<strong>箱ごと消える</strong>(隙間なし)</p>
   <div class="bg-slate-50 p-1.5 border border-slate-300 rounded">
     <span class="inline-block w-20 px-3 py-1.5 bg-amber-200 rounded mr-1">前</span>
-    <span class="inline-block w-20 px-3 py-1.5 bg-amber-200 rounded mr-1 invisible">hidden</span>
+    <span class="invisible inline-block w-20 px-3 py-1.5 bg-amber-200 rounded mr-1">hidden</span>
     <span class="inline-block w-20 px-3 py-1.5 bg-amber-200 rounded mr-1">後</span>
   </div>
   <p class="text-xs text-slate-500">↑ <code>invisible</code>(<code>visibility:hidden</code>)は<strong>箱は残る</strong>(隙間あり)</p>
@@ -100,6 +100,12 @@ const meta = LESSONS.find((l) => l.slug === "03-display")!;
       <li>
         他にも <code>flex</code>, <code>grid</code>, <code>flow-root</code>, <code>contents</code> など面白い display 値があります。
         次回以降のレッスンで触れていきます。
+      </li>
+      <li>
+        ⚠ <strong>落とし穴</strong>: <code>hidden</code> を <code>inline-block</code> 等の他の <code>display:*</code>
+        ユーティリティと同じ要素に混ぜると、生成 CSS の順序次第で
+        後の方が勝ってしまうことがあります(class 属性の並び順は無関係)。
+        非表示にしたい時は <strong><code>class="hidden"</code> 単独</strong> で書くのが安全です。
       </li>
     </ol>
   </LessonPanel>
