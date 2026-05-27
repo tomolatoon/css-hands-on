@@ -1,0 +1,30 @@
+---
+const pathname = Astro.url.pathname;
+const isHome = pathname === "/" || pathname === "";
+---
+
+<header
+  class="sticky top-0 z-10 border-b border-brand-100 bg-white/80 backdrop-blur"
+>
+  <div
+    class="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-3"
+  >
+    <a
+      href="/"
+      class:list={[
+        "text-lg font-bold tracking-tight",
+        isHome ? "text-brand-700" : "text-slate-800 hover:text-brand-700",
+      ]}
+    >
+      CSS<span class="text-brand-500">.</span>hands-on
+    </a>
+    <nav class="flex items-center gap-1 text-sm">
+      <a
+        href="/"
+        class="rounded-md px-2.5 py-1 text-slate-600 hover:bg-brand-50 hover:text-brand-700"
+      >
+        目次
+      </a>
+    </nav>
+  </div>
+</header>

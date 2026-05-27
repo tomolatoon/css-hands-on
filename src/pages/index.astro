@@ -1,0 +1,67 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { LESSONS, type Lesson } from "@/content/lessons";
+import { card, pill } from "@/components/variants";
+
+const grouped = LESSONS.reduce<Record<string, Lesson[]>>((acc, l) => {
+  (acc[l.chapter] ??= []).push(l);
+  return acc;
+}, {});
+const chapterOrder = ["基礎", "レイアウト", "表現", "モダン"];
+
+const c = card({ tone: "neutral" });
+---
+
+<BaseLayout title="目次">
+  <section class="space-y-4">
+    <h1 class="text-4xl font-bold tracking-tight">
+      CSS<span class="text-brand-500">.</span>hands-on
+    </h1>
+    <p class="prose-narrow text-lg text-slate-600">
+      CSS の根本的な概念を、上から順にコードと一緒に確かめながら学ぶサイトです。
+      各レッスンには <strong>Demo / Code / 自分でやってみよう</strong> がセットになっています。
+    </p>
+  </section>
+
+  <section class="mt-10 space-y-8">
+    {
+      chapterOrder
+        .filter((ch) => grouped[ch]?.length)
+        .map((ch) => (
+          <div>
+            <h2 class="mb-3 flex items-center gap-2 text-xl font-semibold">
+              <span class={pill({ tone: "brand" })}>{ch}</span>
+            </h2>
+            <ul class="grid gap-3 sm:grid-cols-2">
+              {grouped[ch]!.map((l, i) => (
+                <li>
+                  <a
+                    href={`/lessons/${l.slug}`}
+                    class={`${c.root()} block transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md`}
+                  >
+                    <div class={c.header()}>
+                      <span class="font-mono text-xs text-slate-500">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span class="text-slate-800">{l.title}</span>
+                    </div>
+                    <div class={c.body()}>
+                      <p class="text-sm text-slate-600">{l.summary}</p>
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+    }
+    {
+      chapterOrder.filter((ch) => !grouped[ch]?.length).length > 0 && (
+        <p class="text-sm text-slate-500">
+          <span class={pill({ tone: "amber" })}>後日追加予定</span>{" "}
+          {chapterOrder.filter((ch) => !grouped[ch]?.length).join(" / ")}
+        </p>
+      )
+    }
+  </section>
+</BaseLayout>

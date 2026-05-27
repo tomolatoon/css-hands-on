@@ -1,0 +1,9 @@
+---
+interface Props {
+  lang?: string;
+}
+const { lang = "css" } = Astro.props;
+---
+
+<pre
+  class="overflow-x-auto px-4 py-3 font-mono text-[13px] leading-relaxed"><code data-lang={lang}><slot /></code></pre>

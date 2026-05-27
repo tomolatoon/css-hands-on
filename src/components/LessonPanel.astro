@@ -1,0 +1,18 @@
+---
+import { card } from "./variants";
+
+interface Props {
+  tone?: "neutral" | "demo" | "code" | "note";
+  title: string;
+}
+
+const { tone = "neutral", title } = Astro.props;
+const { root, header, body } = card({ tone });
+---
+
+<section class={root()}>
+  <header class={header()}>{title}</header>
+  <div class={body()}>
+    <slot />
+  </div>
+</section>

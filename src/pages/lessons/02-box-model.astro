@@ -1,0 +1,167 @@
+---
+import LessonLayout from "@/layouts/LessonLayout.astro";
+import LessonPanel from "@/components/LessonPanel.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import { LESSONS } from "@/content/lessons";
+
+const meta = LESSONS.find((l) => l.slug === "02-box-model")!;
+---
+
+<LessonLayout
+  slug={meta.slug}
+  title={meta.title}
+  summary={meta.summary}
+  chapter={meta.chapter}
+>
+  <LessonPanel tone="note" title="🎯 このレッスンで分かること">
+    <ul class="list-inside list-disc space-y-1 text-sm">
+      <li>全ての要素は <strong>content / padding / border / margin</strong> という入れ子の箱で出来ている</li>
+      <li><code>width</code> は何の幅を指すか?それを変える <code>box-sizing</code></li>
+      <li>margin が「相殺(collapsing)」する不思議な挙動</li>
+    </ul>
+  </LessonPanel>
+
+  <h2 class="text-xl font-semibold">1. 箱の4層構造</h2>
+  <p class="text-slate-700">
+    あらゆる要素はこの4層で構成されています(内側から):
+    <strong>content</strong>(中身)→ <strong>padding</strong>(内側余白)→
+    <strong>border</strong>(枠線)→ <strong>margin</strong>(外側余白)。
+    DevTools の Computed タブで色分けされて表示されるあれです。
+  </p>
+
+  <LessonPanel tone="demo" title="🖼️ Demo: 4層を可視化">
+    <div class="box-demo">
+      <div class="margin-zone">
+        margin
+        <div class="border-zone">
+          border
+          <div class="padding-zone">
+            padding
+            <div class="content-zone">content</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </LessonPanel>
+
+  <h2 class="text-xl font-semibold">2. <code>box-sizing</code> — width が何を指すか変える</h2>
+  <p class="text-slate-700">
+    デフォルト <code>content-box</code> では、<code>width: 200px</code> は <strong>中身だけ</strong>の 200px です。
+    padding と border はその外側に追加され、実際の見た目は <strong>200px より大きく</strong>なります。
+    <br />一方 <code>border-box</code> なら、padding/border を <strong>含めた</strong>サイズが 200px。
+    モダンな CSS では <code>* &#123; box-sizing: border-box &#125;</code> を最初に書くのが定番です。
+  </p>
+
+  <LessonPanel tone="demo" title="🖼️ Demo: 同じ width: 200px, padding: 16px なのに大きさが違う">
+    <div class="flex flex-wrap gap-4">
+      <div>
+        <p class="mb-1 text-xs text-slate-500">box-sizing: content-box(デフォルト)</p>
+        <div class="box content-box">200 + 16 + 16 + 4 + 4 = 240px</div>
+      </div>
+      <div>
+        <p class="mb-1 text-xs text-slate-500">box-sizing: border-box</p>
+        <div class="box border-box">中身が縮んで合計 200px に収まる</div>
+      </div>
+    </div>
+  </LessonPanel>
+
+  <LessonPanel tone="code" title="🧑‍💻 比較コード">
+    <CodeBlock>{`.box {
+  width: 200px;
+  padding: 16px;
+  border: 4px solid currentColor;
+}
+
+.content-box { box-sizing: content-box; } /* 実幅 240px */
+.border-box  { box-sizing: border-box;  } /* 実幅 200px */`}</CodeBlock>
+  </LessonPanel>
+
+  <h2 class="text-xl font-semibold">3. margin の相殺(collapse)</h2>
+  <p class="text-slate-700">
+    縦に並んだ要素同士の <strong>上下 margin は重なって大きい方だけ</strong>が採用されます。
+    たとえば下が <code>margin-bottom: 32px</code>、上が <code>margin-top: 16px</code> なら、
+    合計 48px ではなく <strong>32px</strong>になります。これは「縦の margin だけ」の挙動。
+  </p>
+
+  <LessonPanel tone="demo" title="🖼️ Demo: 32 + 16 = 48 にならず 32 になる">
+    <div class="collapse-demo">
+      <div class="block-a">上のブロック (margin-bottom: 32px)</div>
+      <div class="block-b">下のブロック (margin-top: 16px)</div>
+    </div>
+    <p class="mt-2 text-xs text-slate-500">
+      ※ 隙間に物差しを当てると、48px ではなく 32px しかない
+    </p>
+  </LessonPanel>
+
+  <LessonPanel tone="note" title="🧪 自分でやってみよう">
+    <ol class="list-inside list-decimal space-y-1 text-sm">
+      <li>
+        2つのブロックの間に <code>display: flow-root</code> な親や <code>padding</code> を挟むと、
+        相殺は<strong>起きなくなる</strong>。試してみよう。
+      </li>
+      <li>
+        Flex / Grid のアイテム間では、margin は<strong>そもそも相殺しない</strong>。
+        モダンなレイアウトで margin 相殺をあまり見ないのはこのため。
+      </li>
+    </ol>
+  </LessonPanel>
+
+  <style>
+    .box-demo {
+      max-width: 480px;
+    }
+    .margin-zone {
+      padding: 18px;
+      background: oklch(0.95 0.08 60);
+      border-radius: 8px;
+    }
+    .border-zone {
+      padding: 18px;
+      background: oklch(0.92 0.1 30);
+      border-radius: 6px;
+    }
+    .padding-zone {
+      padding: 18px;
+      background: oklch(0.9 0.12 145);
+      border-radius: 4px;
+    }
+    .content-zone {
+      padding: 18px;
+      background: oklch(0.88 0.14 260);
+      color: white;
+      text-align: center;
+      font-weight: 700;
+      border-radius: 2px;
+    }
+
+    .box {
+      padding: 16px;
+      border: 4px solid oklch(0.55 0.21 260);
+      background: oklch(0.95 0.05 260);
+      width: 200px;
+      font-size: 14px;
+    }
+    .content-box {
+      box-sizing: content-box;
+    }
+    .border-box {
+      box-sizing: border-box;
+    }
+
+    .collapse-demo {
+      background: oklch(0.97 0.02 260);
+      padding: 0;
+      border: 1px dashed oklch(0.7 0.05 260);
+    }
+    .block-a {
+      background: oklch(0.85 0.13 30);
+      padding: 8px;
+      margin-bottom: 32px;
+    }
+    .block-b {
+      background: oklch(0.82 0.13 200);
+      padding: 8px;
+      margin-top: 16px;
+    }
+  </style>
+</LessonLayout>

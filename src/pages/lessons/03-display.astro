@@ -1,0 +1,168 @@
+---
+import LessonLayout from "@/layouts/LessonLayout.astro";
+import LessonPanel from "@/components/LessonPanel.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import { LESSONS } from "@/content/lessons";
+
+const meta = LESSONS.find((l) => l.slug === "03-display")!;
+---
+
+<LessonLayout
+  slug={meta.slug}
+  title={meta.title}
+  summary={meta.summary}
+  chapter={meta.chapter}
+>
+  <LessonPanel tone="note" title="🎯 このレッスンで分かること">
+    <ul class="list-inside list-disc space-y-1 text-sm">
+      <li><code>block</code> / <code>inline</code> / <code>inline-block</code> の見た目と振る舞いの違い</li>
+      <li>「<strong>整形コンテキスト</strong>」とは何か(BFC / IFC)</li>
+      <li><code>display: none</code> と <code>visibility: hidden</code> の違い</li>
+    </ul>
+  </LessonPanel>
+
+  <h2 class="text-xl font-semibold">1. 3つの基本値を見比べる</h2>
+  <p class="text-slate-700">
+    要素には「<strong>外側の振る舞い</strong>」(親の中でどう並ぶか)と
+    「<strong>内側の振る舞い</strong>」(子をどう並べるか)があります。
+    まずは <code>display</code> の <strong>外側</strong>の3つの基本値から見ましょう。
+  </p>
+
+  <LessonPanel tone="demo" title="🖼️ Demo: 3つの span を block / inline / inline-block にしてみる">
+    <p class="text-sm text-slate-500">
+      ← それぞれの背景色が変わる箱が「箱の外形」。<code>width</code> と
+      <code>padding</code> がどう効くかに注目。
+    </p>
+
+    <div class="row">
+      <h3>① display: block</h3>
+      <span class="chip block">A</span>
+      <span class="chip block">B</span>
+      <span class="chip block">C</span>
+    </div>
+
+    <div class="row">
+      <h3>② display: inline(width が効かない)</h3>
+      <span class="chip inline">A</span>
+      <span class="chip inline">B</span>
+      <span class="chip inline">C</span>
+    </div>
+
+    <div class="row">
+      <h3>③ display: inline-block(横並びだが width が効く)</h3>
+      <span class="chip ib">A</span>
+      <span class="chip ib">B</span>
+      <span class="chip ib">C</span>
+    </div>
+  </LessonPanel>
+
+  <LessonPanel tone="code" title="🧑‍💻 同じクラス .chip に display だけ違うものをかけている">
+    <CodeBlock>{`.chip {
+  background: oklch(0.85 0.13 30);
+  padding: 6px 12px;
+  width: 80px;  /* inline では効かない */
+}
+
+.chip.block  { display: block; }
+.chip.inline { display: inline; }
+.chip.ib     { display: inline-block; }`}</CodeBlock>
+  </LessonPanel>
+
+  <h2 class="text-xl font-semibold">2. 整形コンテキスト(Formatting Context)</h2>
+  <p class="text-slate-700">
+    要素同士が <strong>どう並ぶか</strong> は、それを取り囲んでいる「整形コンテキスト」によって決まります。
+    <br />・<code>block</code> 同士は <strong>BFC(ブロック整形コンテキスト)</strong>の中で縦に積まれる
+    <br />・<code>inline</code> 要素は <strong>IFC(インライン整形コンテキスト)</strong>の中で横に流れる
+    <br />・<code>flex</code> / <code>grid</code> は別種の整形コンテキスト
+    <br />これを理解すると「なぜここで横並びにならないんだ…」が説明できるようになります。
+  </p>
+
+  <h2 class="text-xl font-semibold">3. <code>display: none</code> vs <code>visibility: hidden</code></h2>
+  <LessonPanel tone="demo" title="🖼️ Demo: 「見えない」の2種類">
+    <div class="hide-row">
+      <span class="chip ib">前</span>
+      <span class="chip ib hidden-display">none</span>
+      <span class="chip ib">後</span>
+    </div>
+    <p class="mt-1 text-xs text-slate-500">
+      ↑ <code>display:none</code> は<strong>箱ごと消える</strong>(隙間なし)
+    </p>
+    <div class="hide-row mt-3">
+      <span class="chip ib">前</span>
+      <span class="chip ib hidden-visibility">hidden</span>
+      <span class="chip ib">後</span>
+    </div>
+    <p class="mt-1 text-xs text-slate-500">
+      ↑ <code>visibility:hidden</code> は<strong>箱は残る</strong>(隙間あり)
+    </p>
+  </LessonPanel>
+
+  <LessonPanel tone="code" title="🧑‍💻 違いはこれだけ">
+    <CodeBlock>{`.hidden-display    { display: none; }       /* レイアウトからも消える */
+.hidden-visibility { visibility: hidden; } /* 場所は確保したまま消える */`}</CodeBlock>
+  </LessonPanel>
+
+  <LessonPanel tone="note" title="🧪 自分でやってみよう">
+    <ol class="list-inside list-decimal space-y-1 text-sm">
+      <li>
+        DevTools で <code>.chip.inline</code> の <strong>Computed</strong> サイズを見て、
+        <code>width: 80px</code> が <strong>無視されている</strong>こと(実際は中身ぶんの幅)を確認しよう。
+      </li>
+      <li>
+        アクセシビリティ的には、<code>display:none</code> はスクリーンリーダーからも<strong>消える</strong>。
+        フォーカス可能要素を隠す場合は注意が必要。
+      </li>
+      <li>
+        他にも <code>display: flow-root</code>, <code>display: contents</code> など面白い値があります。
+        次回以降のレッスンで触れていきます。
+      </li>
+    </ol>
+  </LessonPanel>
+
+  <style>
+    .row {
+      margin-top: 1rem;
+      padding: 0.75rem;
+      border: 1px dashed oklch(0.7 0.05 260);
+      border-radius: 6px;
+    }
+    .row h3 {
+      font-size: 0.85rem;
+      color: oklch(0.45 0.05 260);
+      margin-bottom: 0.5rem;
+    }
+
+    .chip {
+      background: oklch(0.85 0.13 30);
+      padding: 6px 12px;
+      width: 80px;
+      border-radius: 4px;
+      color: oklch(0.2 0.05 30);
+      font-family: ui-monospace, monospace;
+    }
+    .chip.block {
+      display: block;
+      margin-bottom: 4px;
+    }
+    .chip.inline {
+      display: inline;
+    }
+    .chip.ib {
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    .hide-row {
+      background: oklch(0.97 0.02 260);
+      padding: 6px;
+      border: 1px solid oklch(0.85 0.05 260);
+      border-radius: 4px;
+    }
+    .hidden-display {
+      display: none;
+    }
+    .hidden-visibility {
+      visibility: hidden;
+    }
+  </style>
+</LessonLayout>

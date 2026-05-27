@@ -1,0 +1,60 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import { getNeighbors } from "@/content/lessons";
+import { pill, button } from "@/components/variants";
+
+interface Props {
+  slug: string;
+  title: string;
+  summary: string;
+  chapter: string;
+}
+
+const { slug, title, summary, chapter } = Astro.props;
+const { prev, next } = getNeighbors(slug);
+---
+
+<BaseLayout title={title} description={summary}>
+  <article class="space-y-8">
+    <header class="space-y-3">
+      <div class="flex items-center gap-2">
+        <span class={pill({ tone: "brand" })}>{chapter}</span>
+        <span class="font-mono text-xs text-slate-500">{slug}</span>
+      </div>
+      <h1 class="text-3xl font-bold tracking-tight">{title}</h1>
+      <p class="prose-narrow text-slate-600">{summary}</p>
+    </header>
+
+    <div class="space-y-6">
+      <slot />
+    </div>
+
+    <nav
+      class="flex items-center justify-between gap-3 border-t border-brand-100 pt-6"
+    >
+      {
+        prev ? (
+          <a href={`/lessons/${prev.slug}`} class={button({ intent: "ghost" })}>
+            ← {prev.title}
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        next ? (
+          <a
+            href={`/lessons/${next.slug}`}
+            class={button({ intent: "primary" })}
+          >
+            {next.title} →
+          </a>
+        ) : (
+          <a href="/" class={button({ intent: "ghost" })}>
+            目次へ
+          </a>
+        )
+      }
+    </nav>
+  </article>
+</BaseLayout>
