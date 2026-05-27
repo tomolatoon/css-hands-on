@@ -29,18 +29,19 @@ const meta = LESSONS.find((l) => l.slug === "02-box-model")!;
     DevTools の Computed タブで色分けされて表示されるあれです。
   </p>
   <p class="text-slate-700">
-    下のデモでは、4 層を <strong>背景色を変えた入れ子 div</strong> で可視化しています。
-    外側から「黄=margin / 橙=border / 緑=padding / 青=content」と理解してください。
+    下のデモでは、入れ子のdivでごまかさず、<strong>ひとつの要素に実際の margin・border・padding を設定</strong>しています。
+    DevTools（検証ツール）でおなじみの色分け（外側から <span class="bg-red-200 px-1 rounded">margin(薄い赤)</span> / <span class="bg-yellow-300 px-1 rounded">border(黄)</span> / <span class="bg-green-200 px-1 rounded">padding(緑)</span> / <span class="bg-blue-300 px-1 rounded">content(青)</span>）に合わせて色を付けています。
+    DevToolsで中央の箱を選択して、リアルなボックスモデルと見比べてみてください。
   </p>
 
   <DemoBlock
-    title="🖼️ Demo: 4層を色付きの入れ子で可視化"
-    markup={`<div class="max-w-[480px]">
-  <div class="bg-yellow-100 p-5 rounded-lg">margin
-    <div class="bg-orange-200 p-5 rounded-md">border
-      <div class="bg-green-200 p-5 rounded">padding
-        <div class="bg-blue-300 p-5 rounded-sm text-center text-white font-bold">content</div>
-      </div>
+    title="🖼️ Demo: DevToolsカラーで実際のボックスモデルを確認"
+    markup={`<div class="max-w-[480px] bg-red-200 border border-dashed border-red-400">
+  <!-- ここが実際の margin / border / padding を持つ要素 -->
+  <div class="m-6 border-[12px] border-yellow-300 p-6 bg-green-200">
+    <!-- content領域だけを青く塗るための内側の箱 -->
+    <div class="bg-blue-300 py-3 text-center font-bold text-slate-800 rounded-sm">
+      content
     </div>
   </div>
 </div>`}
