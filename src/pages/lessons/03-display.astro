@@ -15,9 +15,9 @@ const meta = LESSONS.find((l) => l.slug === "03-display")!;
 >
   <LessonPanel tone="note" title="🎯 このレッスンで分かること">
     <ul class="list-inside list-disc space-y-1 text-sm">
-      <li><code>block</code> / <code>inline</code> / <code>inline-block</code> の見た目と振る舞いの違い</li>
+      <li>Tailwind の <code>block</code> / <code>inline</code> / <code>inline-block</code> の見た目と振る舞いの違い</li>
       <li>「<strong>整形コンテキスト</strong>」とは何か(BFC / IFC)</li>
-      <li><code>display: none</code> と <code>visibility: hidden</code> の違い</li>
+      <li><code>hidden</code>(<code>display: none</code>)と <code>invisible</code>(<code>visibility: hidden</code>)の違い</li>
     </ul>
   </LessonPanel>
 
@@ -25,59 +25,33 @@ const meta = LESSONS.find((l) => l.slug === "03-display")!;
   <p class="text-slate-700">
     要素には「<strong>外側の振る舞い</strong>」(親の中でどう並ぶか)と
     「<strong>内側の振る舞い</strong>」(子をどう並べるか)があります。
-    まずは <code>display</code> の <strong>外側</strong>の3つの基本値から見ましょう。
+    まずは Tailwind の <strong>外側</strong>の 3 つの基本ユーティリティから見ましょう。
+    箱の <strong>背景色が外形</strong>。<code>w-20</code>(= 80px)と <code>px-3 py-1.5</code> がどう効くかに注目。
   </p>
 
   <DemoBlock
-    title="🖼️ Demo: 3つの span を block / inline / inline-block にしてみる"
-    code={`.chip {
-  background: lightsalmon;
-  padding: 6px 12px;
-  width: 80px; /* inline では効かない */
-  border-radius: 4px;
-  color: dimgray;
-  font-family: ui-monospace, monospace;
-}
-
-/* 縦に積まれる。width が効く */
-.chip.block {
-  display: block;
-  margin-bottom: 4px;
-}
-
-/* 横に流れる。width は無視される */
-.chip.inline { display: inline; }
-
-/* 横に並ぶ。かつ width が効く */
-.chip.ib {
-  display: inline-block;
-  margin-right: 4px;
-}`}
-  >
-    <p class="mb-2 text-xs text-slate-500">
-      背景色の付いた箱が「外形」。<code>width</code> と <code>padding</code> がどう効くかに注目。
-    </p>
-    <div class="mt-4 p-3 border border-dashed border-slate-400 rounded-md">
-      <h3 class="text-sm text-slate-500 mb-2 font-mono">① display: block</h3>
-      <span class="chip block">A</span>
-      <span class="chip block">B</span>
-      <span class="chip block">C</span>
-    </div>
-
-    <div class="mt-4 p-3 border border-dashed border-slate-400 rounded-md">
-      <h3 class="text-sm text-slate-500 mb-2 font-mono">② display: inline(width が効かない)</h3>
-      <span class="chip inline">A</span>
-      <span class="chip inline">B</span>
-      <span class="chip inline">C</span>
-    </div>
-
-    <div class="mt-4 p-3 border border-dashed border-slate-400 rounded-md">
-      <h3 class="text-sm text-slate-500 mb-2 font-mono">③ display: inline-block(横並びだが width が効く)</h3>
-      <span class="chip ib">A</span>
-      <span class="chip ib">B</span>
-      <span class="chip ib">C</span>
-    </div>
-  </DemoBlock>
+    title="🖼️ Demo: block / inline / inline-block を見比べる"
+    markup={`<div class="space-y-4">
+  <div class="p-3 border border-dashed border-slate-400 rounded-md">
+    <h3 class="text-sm text-slate-500 mb-2 font-mono">① block — 縦に積まれる。w-20 が効く</h3>
+    <span class="block w-20 px-3 py-1.5 bg-amber-200 rounded mb-1">A</span>
+    <span class="block w-20 px-3 py-1.5 bg-amber-200 rounded mb-1">B</span>
+    <span class="block w-20 px-3 py-1.5 bg-amber-200 rounded mb-1">C</span>
+  </div>
+  <div class="p-3 border border-dashed border-slate-400 rounded-md">
+    <h3 class="text-sm text-slate-500 mb-2 font-mono">② inline — 横に流れる。w-20 は無視される</h3>
+    <span class="inline w-20 px-3 py-1.5 bg-amber-200 rounded">A</span>
+    <span class="inline w-20 px-3 py-1.5 bg-amber-200 rounded">B</span>
+    <span class="inline w-20 px-3 py-1.5 bg-amber-200 rounded">C</span>
+  </div>
+  <div class="p-3 border border-dashed border-slate-400 rounded-md">
+    <h3 class="text-sm text-slate-500 mb-2 font-mono">③ inline-block — 横に並ぶ。かつ w-20 が効く</h3>
+    <span class="inline-block w-20 px-3 py-1.5 bg-amber-200 rounded mr-1">A</span>
+    <span class="inline-block w-20 px-3 py-1.5 bg-amber-200 rounded mr-1">B</span>
+    <span class="inline-block w-20 px-3 py-1.5 bg-amber-200 rounded mr-1">C</span>
+  </div>
+</div>`}
+  />
 
   <h2 class="text-xl font-semibold">2. 整形コンテキスト(Formatting Context)</h2>
   <p class="text-slate-700">
@@ -88,83 +62,45 @@ const meta = LESSONS.find((l) => l.slug === "03-display")!;
     <br />これを理解すると「なぜここで横並びにならないんだ…」が説明できるようになります。
   </p>
 
-  <h2 class="text-xl font-semibold">3. <code>display: none</code> vs <code>visibility: hidden</code></h2>
+  <h2 class="text-xl font-semibold">3. <code>hidden</code> vs <code>invisible</code></h2>
+  <p class="text-slate-700">
+    Tailwind には 2 種類の「見えなくする」方法があります:
+    <strong><code>hidden</code></strong>(<code>display: none</code>)は要素を <strong>レイアウトからも消し去り</strong>、
+    <strong><code>invisible</code></strong>(<code>visibility: hidden</code>)は <strong>場所を確保したまま</strong>透明にします。
+  </p>
 
   <DemoBlock
-    title="🖼️ Demo: 「見えない」の2種類"
-    code={`/* レイアウトからも消える(隙間なし) */
-.hidden-display { display: none; }
-
-/* 場所は確保したまま消える(隙間あり) */
-.hidden-visibility { visibility: hidden; }`}
-  >
-    <div class="bg-slate-50 p-1.5 border border-slate-300 rounded">
-      <span class="chip ib">前</span>
-      <span class="chip ib hidden-display">none</span>
-      <span class="chip ib">後</span>
-    </div>
-    <p class="mt-1 text-xs text-slate-500">
-      ↑ <code>display:none</code> は<strong>箱ごと消える</strong>(隙間なし)
-    </p>
-    <div class="bg-slate-50 p-1.5 border border-slate-300 rounded mt-3">
-      <span class="chip ib">前</span>
-      <span class="chip ib hidden-visibility">hidden</span>
-      <span class="chip ib">後</span>
-    </div>
-    <p class="mt-1 text-xs text-slate-500">
-      ↑ <code>visibility:hidden</code> は<strong>箱は残る</strong>(隙間あり)
-    </p>
-  </DemoBlock>
+    title="🖼️ Demo: 「見えない」の 2 種類"
+    markup={`<div class="space-y-3">
+  <div class="bg-slate-50 p-1.5 border border-slate-300 rounded">
+    <span class="inline-block w-20 px-3 py-1.5 bg-amber-200 rounded mr-1">前</span>
+    <span class="inline-block w-20 px-3 py-1.5 bg-amber-200 rounded mr-1 hidden">none</span>
+    <span class="inline-block w-20 px-3 py-1.5 bg-amber-200 rounded mr-1">後</span>
+  </div>
+  <p class="text-xs text-slate-500">↑ <code>hidden</code>(<code>display:none</code>)は<strong>箱ごと消える</strong>(隙間なし)</p>
+  <div class="bg-slate-50 p-1.5 border border-slate-300 rounded">
+    <span class="inline-block w-20 px-3 py-1.5 bg-amber-200 rounded mr-1">前</span>
+    <span class="inline-block w-20 px-3 py-1.5 bg-amber-200 rounded mr-1 invisible">hidden</span>
+    <span class="inline-block w-20 px-3 py-1.5 bg-amber-200 rounded mr-1">後</span>
+  </div>
+  <p class="text-xs text-slate-500">↑ <code>invisible</code>(<code>visibility:hidden</code>)は<strong>箱は残る</strong>(隙間あり)</p>
+</div>`}
+  />
 
   <LessonPanel tone="note" title="🧪 自分でやってみよう">
     <ol class="list-inside list-decimal space-y-1 text-sm">
       <li>
-        DevTools で <code>.chip.inline</code> の <strong>Computed</strong> サイズを見て、
-        <code>width: 80px</code> が <strong>無視されている</strong>こと(実際は中身ぶんの幅)を確認しよう。
+        DevTools で <code>② inline</code> の chip の <strong>Computed</strong> サイズを見て、
+        <code>w-20</code>(=80px)が <strong>無視されている</strong>こと(実際は中身ぶんの幅)を確認しよう。
       </li>
       <li>
-        アクセシビリティ的には、<code>display:none</code> はスクリーンリーダーからも<strong>消える</strong>。
-        フォーカス可能要素を隠す場合は注意が必要。
+        アクセシビリティ的には、<code>hidden</code>(<code>display:none</code>)はスクリーンリーダーからも<strong>消える</strong>。
+        フォーカス可能要素を隠す場合は注意が必要(代わりに <code>sr-only</code> や <code>aria-hidden</code> を検討)。
       </li>
       <li>
-        他にも <code>display: flow-root</code>, <code>display: contents</code> など面白い値があります。
+        他にも <code>flex</code>, <code>grid</code>, <code>flow-root</code>, <code>contents</code> など面白い display 値があります。
         次回以降のレッスンで触れていきます。
-      </li>
-      <li>
-        DevTools で見ると CSS セレクタに <code>[data-astro-cid-XXXXXXXX]</code> が付いていますが、これは Astro の
-        <strong>Scoped CSS</strong> の仕組みです。詳しくは
-        <a class="text-brand-600 underline" href="/lessons/01-selectors/">01-selectors</a> の
-        最後の節を参照。
       </li>
     </ol>
   </LessonPanel>
-
-  <style>
-    .chip {
-      background: lightsalmon;
-      padding: 6px 12px;
-      width: 80px;
-      border-radius: 4px;
-      color: dimgray;
-      font-family: ui-monospace, monospace;
-    }
-    .chip.block {
-      display: block;
-      margin-bottom: 4px;
-    }
-    .chip.inline {
-      display: inline;
-    }
-    .chip.ib {
-      display: inline-block;
-      margin-right: 4px;
-    }
-
-    .hidden-display {
-      display: none;
-    }
-    .hidden-visibility {
-      visibility: hidden;
-    }
-  </style>
 </LessonLayout>

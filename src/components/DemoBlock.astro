@@ -1,10 +1,10 @@
 ---
 interface Props {
   title?: string;
-  code: string;
+  markup: string;
   lang?: string;
 }
-const { title, code, lang = "CSS" } = Astro.props;
+const { title, markup, lang = "HTML" } = Astro.props;
 ---
 
 <div class="db">
@@ -12,11 +12,11 @@ const { title, code, lang = "CSS" } = Astro.props;
   <div class="db-bd">
     <div class="db-pv">
       <span class="db-tag db-tag-pv">▶ プレビュー</span>
-      <slot />
+      <Fragment set:html={markup} />
     </div>
     <div class="db-cd">
       <span class="db-tag db-tag-cd">{lang}</span>
-      <pre class="db-pre"><code>{code}</code></pre>
+      <pre class="db-pre"><code>{markup}</code></pre>
     </div>
   </div>
 </div>

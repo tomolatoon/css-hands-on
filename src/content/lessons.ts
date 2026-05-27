@@ -11,9 +11,9 @@ export type Lesson = {
  */
 export const LESSONS: Lesson[] = [
   {
-    slug: "01-selectors",
-    title: "セレクタとカスケード",
-    summary: "どの要素にスタイルが当たるかと、ぶつかった時のルール",
+    slug: "01-tailwind-basics",
+    title: "Tailwind のはじめ方",
+    summary: "ユーティリティクラスは「1 つで 1 プロパティ」。積み重ねて使う",
     chapter: "基礎",
   },
   {
