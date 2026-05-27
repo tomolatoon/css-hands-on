@@ -11,22 +11,52 @@ export type Lesson = {
  */
 export const LESSONS: Lesson[] = [
   {
-    slug: "01-tailwind-basics",
+    slug: "basics/tailwind-basics",
     title: "Tailwind のはじめ方",
     summary: "ユーティリティクラスは「1 つで 1 プロパティ」。積み重ねて使う",
     chapter: "基礎",
   },
   {
-    slug: "02-box-model",
+    slug: "basics/box-model",
     title: "ボックスモデル",
     summary: "content / padding / border / margin と box-sizing",
     chapter: "基礎",
   },
   {
-    slug: "03-display",
+    slug: "basics/display",
     title: "display と整形コンテキスト",
     summary: "block / inline / inline-block の表示の違い",
     chapter: "基礎",
+  },
+  {
+    slug: "basics/positioning",
+    title: "Positioning (配置)",
+    summary: "relative, absolute, fixed, sticky で箱を自由自在に動かす",
+    chapter: "基礎",
+  },
+  {
+    slug: "basics/stacking-context",
+    title: "z-index と重ね合わせコンテキスト",
+    summary: "なぜ z-index が効かないのか？鬼門のレイヤー構造を理解する",
+    chapter: "基礎",
+  },
+  {
+    slug: "layout/flexbox",
+    title: "Flexbox の基本",
+    summary: "justify-*, items-*, gap による最強の1次元レイアウト",
+    chapter: "レイアウト",
+  },
+  {
+    slug: "layout/flex-items",
+    title: "Flex アイテムの応用",
+    summary: "flex-1, shrink-0, flex-wrap でレスポンシブに対応する",
+    chapter: "レイアウト",
+  },
+  {
+    slug: "layout/css-grid",
+    title: "CSS Grid (2次元レイアウト)",
+    summary: "複雑なレイアウトも grid-cols-* でシンプルに解決",
+    chapter: "レイアウト",
   },
 ];
 

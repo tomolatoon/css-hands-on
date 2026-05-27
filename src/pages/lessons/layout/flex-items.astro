@@ -1,0 +1,113 @@
+---
+import LessonLayout from "@/layouts/LessonLayout.astro";
+import LessonPanel from "@/components/LessonPanel.astro";
+import DemoBlock from "@/components/DemoBlock.astro";
+import { LESSONS } from "@/content/lessons";
+
+const meta = LESSONS.find((l) => l.slug === "07-flex-items")!;
+---
+
+<LessonLayout
+  slug={meta.slug}
+  title={meta.title}
+  summary={meta.summary}
+  chapter={meta.chapter}
+>
+  <LessonPanel tone="note" title="🎯 このレッスンで分かること">
+    <ul class="list-inside list-disc space-y-1 text-sm">
+      <li>余った空間を埋める魔法のクラス <code>flex-1</code></li>
+      <li>「絶対に縮めたくない」要素を守る <code>shrink-0</code></li>
+      <li>画面幅に合わせて折り返す <code>flex-wrap</code></li>
+    </ul>
+  </LessonPanel>
+
+  <h2 class="text-xl font-semibold">1. 空間を自動で埋める flex-1</h2>
+  <p class="text-slate-700">
+    親要素が <code>flex</code> のとき、子要素（アイテム）に <code>flex-1</code> を付けると、その要素は<strong>親の余った空間をすべて吸収して伸びます</strong>。
+    検索フォーム（入力欄だけを伸ばし、ボタンは固定幅にする）や、カードのコンテンツ領域を均等にする時などに大活躍します。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: flex-1 で検索窓を作る"
+    markup={`<div class="flex gap-2 bg-slate-100 p-4 rounded-lg border border-slate-300">
+  <!-- flex-1 が付いた要素は、利用可能な幅を最大限に広げる -->
+  <div class="flex-1 bg-white border border-slate-300 rounded px-3 py-2 text-slate-400">
+    検索キーワードを入力... (flex-1)
+  </div>
+  
+  <!-- 幅を指定していない（または固定幅の）要素は、中身のサイズを保つ -->
+  <button class="bg-brand-600 text-white font-bold px-6 py-2 rounded">
+    検索
+  </button>
+</div>`}
+  />
+
+  <p class="text-slate-700">
+    複数の要素に <code>flex-1</code> を付けると、残りの空間を<strong>均等に分け合い</strong>ます。
+    これを使えば「3等分」「4等分」のレイアウトが <code>width</code> や <code>%</code> を計算することなく一瞬で作れます。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: 全員に flex-1 を付けると均等分割される"
+    markup={`<div class="flex gap-4 bg-slate-100 p-4 rounded-lg border border-slate-300 text-center font-bold text-slate-700">
+  <div class="flex-1 bg-amber-200 py-4 rounded shadow-sm">1/3 (flex-1)</div>
+  <div class="flex-1 bg-amber-300 py-4 rounded shadow-sm">1/3 (flex-1)</div>
+  <div class="flex-1 bg-amber-400 py-4 rounded shadow-sm">1/3 (flex-1)</div>
+</div>`}
+  />
+
+  <h2 class="text-xl font-semibold">2. 縮ませない shrink-0</h2>
+  <p class="text-slate-700">
+    Flexbox は賢いので、親の幅が狭くなってくると<strong>中身のアイテムを自動的に縮小（shrink）させて</strong>無理やり1行に収めようとします。
+    しかし、「アイコン画像」など、<strong>絶対に形を崩したくない要素</strong>もありますよね。
+    そんな時に <code>shrink-0</code> (CSSでは <code>flex-shrink: 0</code>) を使います。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: 画面幅が狭くてもアイコンの丸を維持する"
+    markup={`<div class="flex gap-4 bg-slate-100 p-4 rounded-lg border border-slate-300 w-full max-w-[320px]">
+  <!-- shrink-0 があるので、どれだけ窮屈になっても 48x48 の円を維持する -->
+  <div class="w-12 h-12 bg-pink-400 rounded-full shrink-0 flex items-center justify-center text-white font-bold">
+    顔
+  </div>
+  
+  <div class="text-sm text-slate-700">
+    <strong>ユーザー名</strong><br />
+    このテキストが長くて右端が詰まってきても、左の顔アイコンは絶対に楕円形に潰れません。shrink-0 のおかげです。
+  </div>
+</div>`}
+  />
+
+  <h2 class="text-xl font-semibold">3. 折り返し flex-wrap</h2>
+  <p class="text-slate-700">
+    自動縮小（shrink）させず、親の幅に入り切らなくなった要素を<strong>下の行に押し出す（折り返す）</strong>のが <code>flex-wrap</code> です。
+    タグのリストや、レスポンシブなカード一覧などを簡単に作るのに必須のクラスです。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: flex-wrap による折り返し（タグ一覧）"
+    markup={`<!-- flex-wrap を付けると、幅が足りない時に自動で改行される -->
+<div class="flex flex-wrap gap-2 bg-slate-100 p-4 rounded-lg border border-slate-300 max-w-sm">
+  <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm">HTML</span>
+  <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm">CSS</span>
+  <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm">JavaScript</span>
+  <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm">Tailwind CSS</span>
+  <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm">React</span>
+  <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm">Astro</span>
+</div>`}
+  />
+
+  <LessonPanel tone="note" title="🧪 自分でやってみよう">
+    <ol class="list-inside list-decimal space-y-1 text-sm">
+      <li>
+        Demo 1 の <code>flex-1</code> を <code>w-64</code> などの固定幅に変えてみましょう。親が広がっても入力欄は広がらなくなります。
+      </li>
+      <li>
+        Demo 2 の丸い顔アイコンから <code>shrink-0</code> を消して、ブラウザの横幅をグッと狭くしてみましょう。丸いアイコンが縦長の楕円形に潰れてしまうはずです。
+      </li>
+      <li>
+        Demo 3 の <code>flex-wrap</code> を消してみましょう。タグが無理やり1行に押し込まれ、テキストがはみ出したり潰れたりする事故が起きます。
+      </li>
+    </ol>
+  </LessonPanel>
+</LessonLayout>

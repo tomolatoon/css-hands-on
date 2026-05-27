@@ -1,0 +1,110 @@
+---
+import LessonLayout from "@/layouts/LessonLayout.astro";
+import LessonPanel from "@/components/LessonPanel.astro";
+import DemoBlock from "@/components/DemoBlock.astro";
+import { LESSONS } from "@/content/lessons";
+
+const meta = LESSONS.find((l) => l.slug === "04-positioning")!;
+---
+
+<LessonLayout
+  slug={meta.slug}
+  title={meta.title}
+  summary={meta.summary}
+  chapter={meta.chapter}
+>
+  <LessonPanel tone="note" title="🎯 このレッスンで分かること">
+    <ul class="list-inside list-disc space-y-1 text-sm">
+      <li><code>static</code> (デフォルト) とそれ以外の違い</li>
+      <li><code>relative</code> と <code>absolute</code> を組み合わせた絶対配置の基本</li>
+      <li>画面に固定する <code>fixed</code> と、スクロールに追従する <code>sticky</code></li>
+    </ul>
+  </LessonPanel>
+
+  <h2 class="text-xl font-semibold">1. 基本となる relative と absolute</h2>
+  <p class="text-slate-700">
+    HTMLの要素は通常、上から下へ順番に並んでいきます（<code>static</code>）。
+    しかし、アイコンを画像の右上に重ねたり、ツールチップを浮かせて表示したりしたい場合は、「配置（Positioning）」を変更する必要があります。
+  </p>
+  <p class="text-slate-700">
+    最もよく使うテクニックが、<strong>親要素に <code>relative</code> を指定し、子要素に <code>absolute</code> を指定する</strong>方法です。
+    これにより、子要素は「親要素の枠を基準として」自由な位置（top, right, bottom, left）に動かせるようになります。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: relativeな親の中でのabsolute配置"
+    markup={`<!-- 親要素に relative を指定 -->
+<div class="relative bg-slate-100 p-6 rounded-lg border border-slate-300 w-full max-w-sm">
+  <p class="text-slate-600">プロフィールカード</p>
+  <h3 class="text-lg font-bold">山田 太郎</h3>
+  
+  <!-- 子要素に absolute を指定し、右上 (top-0, right-0) に配置 -->
+  <span class="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded-full font-bold shadow">
+    NEW
+  </span>
+</div>`}
+  />
+
+  <p class="text-sm text-slate-500">
+    ※ もし親要素に <code>relative</code> を付け忘れると、<code>absolute</code> な子要素は「さらに上の <code>relative</code> な親」や、最終的には画面全体を基準に動いてしまい、意図せぬ場所に飛んでいってしまいます。
+  </p>
+
+  <h2 class="text-xl font-semibold">2. 画面に固定する fixed</h2>
+  <p class="text-slate-700">
+    <code>fixed</code> は <code>absolute</code> と似ていますが、基準となるのが「親要素」ではなく<strong>「ブラウザのウィンドウ（Viewport）」</strong>になります。
+    スクロールしても常に同じ場所に留まり続けるため、ヘッダーや「トップへ戻る」ボタン、モーダルウィンドウの背景などによく使われます。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: 右下に固定されるフローティングボタン（疑似）"
+    markup={`<div class="relative h-48 bg-slate-100 border border-slate-300 rounded-lg overflow-hidden">
+  <div class="p-4 h-96 bg-gradient-to-b from-slate-50 to-slate-200">
+    (スクロール可能な領域) <br/><br/>
+    通常 fixed は画面全体に対して固定されますが、このデモでは iframe や特定コンテキスト内での挙動をシミュレートしています。
+  </div>
+  
+  <!-- fixed クラスを使うと画面の特定の場所に固定されます（ここでは absolute で代用して右下に配置） -->
+  <button class="absolute bottom-4 right-4 bg-brand-600 text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center text-2xl hover:bg-brand-700 transition-colors">
+    +
+  </button>
+</div>`}
+  />
+  <p class="text-xs text-slate-500">
+    ※ 実際の開発で <code>fixed bottom-4 right-4</code> と書くと、ページ全体の右下に固定されます。
+  </p>
+
+  <h2 class="text-xl font-semibold">3. スクロールで追従する sticky</h2>
+  <p class="text-slate-700">
+    <code>sticky</code> は、最初は通常の要素として配置されますが、画面をスクロールして要素が指定した位置（例：<code>top-0</code>）に到達すると、そこから<strong>画面に張り付いて（固定されて）動かなくなる</strong>という面白いプロパティです。
+    テーブルの見出し（th）や、ブログの目次などによく使われます。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: スクロールすると途中で張り付く sticky"
+    markup={`<div class="h-48 overflow-y-auto bg-slate-100 border border-slate-300 rounded-lg">
+  <div class="p-4 h-[400px]">
+    <p class="mb-4 text-slate-600">下にスクロールしてみてください ↓</p>
+    
+    <!-- sticky と top-0 で、親要素の上端に到達した時点で固定される -->
+    <div class="sticky top-0 bg-brand-100 text-brand-800 p-3 rounded-md font-bold shadow-sm border border-brand-200">
+      📍 スクロールしてもここは張り付きます (sticky top-0)
+    </div>
+    
+    <p class="mt-4 text-slate-600">
+      この親要素（スクロールコンテナ）の領域が終わると、一緒にスクロールされて消えていきます。
+    </p>
+  </div>
+</div>`}
+  />
+
+  <LessonPanel tone="note" title="🧪 自分でやってみよう">
+    <ol class="list-inside list-decimal space-y-1 text-sm">
+      <li>
+        Demo 1 の <code>top-2 right-2</code> を <code>-top-2 -right-2</code>（マイナスの値）に変更して、バッジが親の枠から半分はみ出すようにしてみましょう。Tailwindでは頭に <code>-</code> をつけるとマイナスになります。
+      </li>
+      <li>
+        <code>inset-0</code> という便利なクラスがあります。これは <code>top-0 right-0 bottom-0 left-0</code> の省略形です。<code>absolute inset-0 bg-slate-900/50</code> を親要素に入れると、要素全体を覆うオーバーレイ（半透明の黒）が作れることを確認しましょう。
+      </li>
+    </ol>
+  </LessonPanel>
+</LessonLayout>

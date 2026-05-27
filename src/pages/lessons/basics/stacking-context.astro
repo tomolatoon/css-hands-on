@@ -1,0 +1,125 @@
+---
+import LessonLayout from "@/layouts/LessonLayout.astro";
+import LessonPanel from "@/components/LessonPanel.astro";
+import DemoBlock from "@/components/DemoBlock.astro";
+import { LESSONS } from "@/content/lessons";
+
+const meta = LESSONS.find((l) => l.slug === "05-stacking-context")!;
+---
+
+<LessonLayout
+  slug={meta.slug}
+  title={meta.title}
+  summary={meta.summary}
+  chapter={meta.chapter}
+>
+  <LessonPanel tone="note" title="🎯 このレッスンで分かること">
+    <ul class="list-inside list-disc space-y-1 text-sm">
+      <li><code>z-index</code> を使った重なり順の制御</li>
+      <li>「<code>z-index: 9999</code> なのに一番手前に来ない！」理由（重ね合わせコンテキスト）</li>
+      <li>新しいコンテキストを作る <code>isolation</code> や <code>opacity</code> などのプロパティ</li>
+    </ul>
+  </LessonPanel>
+
+  <h2 class="text-xl font-semibold">1. 基本的な z-index の仕組み</h2>
+  <p class="text-slate-700">
+    <code>absolute</code> や <code>relative</code> などで要素を動かすと、要素同士が重なることがあります。
+    このとき、どちらが手前に来るかを制御するのが <code>z-index</code> です。
+    Tailwind では <code>z-10</code>, <code>z-20</code>, <code>z-50</code> のようなクラスを使います（数字が大きいほど手前）。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: z-index で重なり順を変える"
+    markup={`<div class="relative h-40 bg-slate-100 rounded-lg">
+  <!-- デフォルトでは後に書かれた要素が手前に来る -->
+  <div class="absolute top-4 left-4 w-24 h-24 bg-blue-400 rounded-md shadow-md flex items-center justify-center font-bold text-white z-20">
+    z-20 (青)
+  </div>
+  
+  <div class="absolute top-12 left-12 w-24 h-24 bg-red-400 rounded-md shadow-md flex items-center justify-center font-bold text-white z-10">
+    z-10 (赤)
+  </div>
+</div>`}
+  />
+
+  <h2 class="text-xl font-semibold">2. 罠: 重ね合わせコンテキスト (Stacking Context)</h2>
+  <p class="text-slate-700">
+    CSS最大の罠とも言えるのが「<strong>重ね合わせコンテキスト</strong>」です。
+    <code>z-index</code> はページ全体の絶対的なランキングではなく、<strong>「同じ親コンテキストの中でのランキング」</strong>に過ぎません。
+  </p>
+  <p class="text-slate-700">
+    もし親要素同士で「AよりBが手前」と決まっている場合、Aの中の子要素が <code>z-index: 9999</code> を持っていても、Bの手前に来ることは絶対にありません。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: z-[9999] なのに負ける現象"
+    markup={`<div class="relative h-64 bg-slate-100 rounded-lg p-4">
+  
+  <!-- コンテキストA: z-indexが 10 -->
+  <div class="relative z-10 bg-white p-4 border-2 border-slate-300 rounded-lg w-48 shadow">
+    <p class="text-sm font-bold mb-2">コンテキスト A (z-10)</p>
+    
+    <!-- 子要素は 9999 だが、親が z-10 なのでコンテキストB (z-20) には勝てない -->
+    <div class="absolute -right-8 top-12 bg-red-500 text-white p-2 rounded shadow-lg z-[9999]">
+      z-[9999] (Aの子)
+    </div>
+  </div>
+
+  <!-- コンテキストB: z-indexが 20 -->
+  <div class="relative z-20 bg-blue-100 p-4 border-2 border-blue-300 rounded-lg w-48 shadow mt-4 ml-24">
+    <p class="text-sm font-bold text-blue-800">コンテキスト B (z-20)</p>
+    <p class="text-xs text-blue-600 mt-2">親同士の戦いで勝っているので、Aの最強の子よりも手前に来る。</p>
+  </div>
+
+</div>`}
+  />
+
+  <h2 class="text-xl font-semibold">3. 意図せずコンテキストが作られるケース</h2>
+  <p class="text-slate-700">
+    <code>relative</code> + <code>z-index</code> 以外にも、<strong>新しい重ね合わせコンテキストを作ってしまうプロパティ</strong>が存在します。
+    これらが親に当たっていると、子要素の <code>z-index</code> が外の世界に効かなくなります。
+  </p>
+  <ul class="list-inside list-disc space-y-1 text-sm text-slate-700">
+    <li><code>opacity</code> が 1 未満（例: <code>opacity-90</code>）</li>
+    <li><code>transform</code> が設定されている（例: <code>translate-x-1</code>）</li>
+    <li><code>filter</code> が設定されている（例: <code>blur-sm</code>）</li>
+    <li>明示的にコンテキストを作る <code>isolation-isolate</code> クラス</li>
+  </ul>
+
+  <DemoBlock
+    title="🖼️ Demo: opacity がコンテキストを作る"
+    markup={`<div class="relative h-48 bg-slate-100 rounded-lg p-4">
+  
+  <!-- コンテキストを作らない普通の親 -->
+  <div class="bg-white p-4 border border-slate-300 rounded w-48 h-20 mb-4">
+    <div class="absolute left-32 top-8 bg-green-500 text-white p-2 rounded shadow-lg z-50">
+      z-50
+    </div>
+  </div>
+
+  <!-- opacity-90 によって新しいコンテキストが作られ、z-50 が親の中に閉じ込められる -->
+  <div class="bg-white p-4 border border-slate-300 rounded w-48 h-20 opacity-90">
+    <p class="text-xs">opacity-90 の親</p>
+    <div class="absolute left-32 top-32 bg-red-500 text-white p-2 rounded shadow-lg z-[9999]">
+      z-[9999]
+    </div>
+  </div>
+
+  <!-- 後から書かれた要素が優先されるため、opacityコンテキストのz-9999はこの青枠に負ける -->
+  <div class="absolute top-28 left-48 w-32 h-20 bg-blue-100 border-2 border-blue-400 rounded-md">
+    青枠 (z-indexなし)
+  </div>
+</div>`}
+  />
+
+  <LessonPanel tone="note" title="🧪 自分でやってみよう">
+    <ol class="list-inside list-decimal space-y-1 text-sm">
+      <li>
+        Demo 2 で、コンテキストA の親要素から <code>z-10</code> を外すとどうなるか考えてみましょう。（親同士が <code>relative</code> だけで <code>z-index</code> を持たなくなると、Aの子の <code>z-[9999]</code> が外の世界で効くようになり、Bの <code>z-20</code> に勝てるようになります）
+      </li>
+      <li>
+        <code>isolation-isolate</code> クラスは、親要素に `isolation: isolate` を適用し、強制的に新しい重ね合わせコンテキストを作ります。コンポーネントの中で <code>z-index</code> を完結させたい（外に影響を与えたり、外から影響を受けたりしたくない）時に非常に便利です。
+      </li>
+    </ol>
+  </LessonPanel>
+</LessonLayout>
