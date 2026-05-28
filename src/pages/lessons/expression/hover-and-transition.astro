@@ -1,0 +1,136 @@
+---
+import LessonLayout from "@/layouts/LessonLayout.astro";
+import LessonPanel from "@/components/LessonPanel.astro";
+import DemoBlock from "@/components/DemoBlock.astro";
+import { LESSONS } from "@/content/lessons";
+
+const meta = LESSONS.find((l) => l.slug === "expression/hover-and-transition")!;
+---
+
+<LessonLayout
+  slug={meta.slug}
+  title={meta.title}
+  summary={meta.summary}
+  chapter={meta.chapter}
+>
+  <LessonPanel tone="note" title="🎯 このレッスンで分かること">
+    <ul class="list-inside list-disc space-y-1 text-sm">
+      <li><code>hover:</code> バリアントでマウスオン時のスタイルを変える</li>
+      <li><code>transition</code> / <code>duration-*</code> / <code>ease-*</code> で変化を滑らかにする</li>
+      <li><code>focus:</code> / <code>active:</code> など他の状態バリアントも同じ仕組み</li>
+    </ul>
+  </LessonPanel>
+
+  <h2 class="text-xl font-semibold">1. hover: バリアント</h2>
+  <p class="text-slate-700">
+    Tailwind では <code>hover:bg-blue-700</code> のように「状態バリアント」を頭に付けることで、特定の状態のときだけ適用されるスタイルを書けます。
+    トランジションを付けないと瞬時に切り替わります。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: hover: だけ（瞬時切り替え）"
+    markup={`<div class="flex gap-4 p-6 bg-slate-50 rounded-lg">
+  <button class="px-5 py-2.5 bg-blue-600 hover:bg-blue-800 text-white font-medium rounded-lg">
+    ホバーしてみて
+  </button>
+  <button class="px-5 py-2.5 bg-slate-100 hover:bg-slate-300 text-slate-700 font-medium rounded-lg border border-slate-200">
+    こちらも
+  </button>
+</div>`}
+  />
+
+  <h2 class="text-xl font-semibold">2. transition で滑らかにする</h2>
+  <p class="text-slate-700">
+    <code>transition</code> クラスを追加すると、変化がアニメーションします。
+    <code>duration-*</code> で速さ（ミリ秒）、<code>ease-*</code> でイージング（加減速の曲線）を調整します。
+  </p>
+  <ul class="list-inside list-disc space-y-1 text-sm text-slate-700">
+    <li><code>duration-150</code> = 150ms（速め）/ <code>duration-300</code> = 300ms（標準）/ <code>duration-500</code> = 500ms（ゆっくり）</li>
+    <li><code>ease-in</code> = 最初ゆっくり / <code>ease-out</code> = 最後ゆっくり / <code>ease-in-out</code> = 両端ゆっくり</li>
+  </ul>
+
+  <DemoBlock
+    title="🖼️ Demo: transition + duration の違い"
+    markup={`<div class="flex flex-wrap gap-4 p-6 bg-slate-50 rounded-lg">
+  <button class="px-5 py-2.5 bg-violet-600 hover:bg-violet-400 text-white font-medium rounded-lg transition duration-150">
+    duration-150（速い）
+  </button>
+  <button class="px-5 py-2.5 bg-violet-600 hover:bg-violet-400 text-white font-medium rounded-lg transition duration-300">
+    duration-300（標準）
+  </button>
+  <button class="px-5 py-2.5 bg-violet-600 hover:bg-violet-400 text-white font-medium rounded-lg transition duration-700">
+    duration-700（遅い）
+  </button>
+</div>`}
+  />
+
+  <h2 class="text-xl font-semibold">3. よく使うホバーパターン</h2>
+  <p class="text-slate-700">
+    色の変化だけでなく、<code>hover:shadow-lg</code> や <code>hover:scale-105</code>（次のレッスンで詳しく）など、
+    様々なプロパティに <code>hover:</code> を組み合わせられます。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: 実用的なホバーパターン集"
+    markup={`<div class="flex flex-wrap gap-4 p-6 bg-slate-100 rounded-lg">
+  <!-- 色が変わるボタン -->
+  <button class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-lg transition-colors duration-200">
+    色が変わる
+  </button>
+
+  <!-- 影が大きくなるカード -->
+  <div class="bg-white px-5 py-3 rounded-lg shadow hover:shadow-lg transition-shadow duration-300 border border-slate-200 text-sm font-medium text-slate-700 cursor-pointer">
+    影が大きくなる
+  </div>
+
+  <!-- 文字色が変わるリンク -->
+  <a href="#" class="text-blue-600 hover:text-blue-900 underline underline-offset-2 transition-colors duration-150 font-medium">
+    リンクカラー変化
+  </a>
+
+  <!-- 背景色が変わるリスト項目 -->
+  <div class="bg-white rounded-lg border border-slate-200 overflow-hidden text-sm font-medium text-slate-700 w-40">
+    <div class="px-4 py-2 hover:bg-slate-50 transition-colors duration-150 cursor-pointer">項目 1</div>
+    <div class="px-4 py-2 hover:bg-slate-50 transition-colors duration-150 cursor-pointer border-t border-slate-100">項目 2</div>
+    <div class="px-4 py-2 hover:bg-slate-50 transition-colors duration-150 cursor-pointer border-t border-slate-100">項目 3</div>
+  </div>
+</div>`}
+  />
+
+  <h2 class="text-xl font-semibold">4. focus: と active: バリアント</h2>
+  <p class="text-slate-700">
+    <code>hover:</code> と同じ仕組みで、<code>focus:</code>（タブキーやクリックで要素がフォーカスされた時）や
+    <code>active:</code>（クリック中）のスタイルも書けます。アクセシブルなフォームやボタンに欠かせません。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: focus: と active: の動作確認"
+    markup={`<div class="flex flex-wrap gap-4 p-6 bg-slate-50 rounded-lg items-start">
+  <!-- フォーカス時にリングが出る入力欄 -->
+  <input
+    type="text"
+    placeholder="クリックしてみて (focus:)"
+    class="px-4 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-150"
+  />
+
+  <!-- クリック中に少し暗くなるボタン -->
+  <button class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-900 text-white font-medium rounded-lg transition-colors duration-100">
+    押してみて (active:)
+  </button>
+</div>`}
+  />
+
+  <LessonPanel tone="note" title="🧪 自分でやってみよう">
+    <ol class="list-inside list-decimal space-y-1 text-sm">
+      <li>
+        Demo 2 で <code>duration-300</code> のボタンの <code>ease-*</code> を <code>ease-in</code>、<code>ease-out</code>、<code>ease-in-out</code> に変えて、加減速の違いを感じてみましょう。
+      </li>
+      <li>
+        Demo 3 の「影が大きくなる」カードに <code>hover:border-slate-400</code> も追加して、影と枠線が同時に変化するようにしてみましょう。
+      </li>
+      <li>
+        Demo 4 の入力欄に <code>focus:bg-blue-50</code> を追加すると、フォーカス時に背景色も変わります。
+      </li>
+    </ol>
+  </LessonPanel>
+</LessonLayout>

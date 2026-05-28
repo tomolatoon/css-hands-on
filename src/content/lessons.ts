@@ -76,6 +76,24 @@ export const LESSONS: Lesson[] = [
     summary: "複雑なレイアウトも grid-cols-* でシンプルに解決",
     chapter: "レイアウト",
   },
+  {
+    slug: "expression/hover-and-transition",
+    title: "ホバーとトランジション",
+    summary: "hover: バリアントと transition-* で滑らかなインタラクションを作る",
+    chapter: "表現",
+  },
+  {
+    slug: "expression/transform",
+    title: "トランスフォーム",
+    summary: "scale / rotate / translate で要素を変形させる",
+    chapter: "表現",
+  },
+  {
+    slug: "expression/animation",
+    title: "プリセットアニメーション",
+    summary: "animate-spin / pulse / bounce / ping でローディングや通知を表現する",
+    chapter: "表現",
+  },
 ];
 
 export function getLessonIndex(slug: string): number {
