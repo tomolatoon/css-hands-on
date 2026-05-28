@@ -122,7 +122,7 @@ export const LESSONS: Lesson[] = [
   },
 ];
 
-export function getLessonIndex(slug: string): number {
+function getLessonIndex(slug: string): number {
   return LESSONS.findIndex((l) => l.slug === slug);
 }
 
