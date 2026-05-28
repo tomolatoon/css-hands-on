@@ -7,12 +7,7 @@ import { LESSONS } from "@/content/lessons";
 const meta = LESSONS.find((l) => l.slug === "layout/flex-items")!;
 ---
 
-<LessonLayout
-  slug={meta.slug}
-  title={meta.title}
-  summary={meta.summary}
-  chapter={meta.chapter}
->
+<LessonLayout slug={meta.slug} title={meta.title} summary={meta.summary} chapter={meta.chapter}>
   <LessonPanel tone="note" title="🎯 このレッスンで分かること">
     <ul class="list-inside list-disc space-y-1 text-sm">
       <li>余った空間を埋める魔法のクラス <code>flex-1</code></li>
@@ -23,10 +18,7 @@ const meta = LESSONS.find((l) => l.slug === "layout/flex-items")!;
 
   <h2 class="text-xl font-semibold">1. 空間を自動で埋める flex-1</h2>
   <p class="text-slate-700">
-    親要素が <code>flex</code> のとき、子要素（アイテム）に <code>flex-1</code> を付けると、その要素は<strong
-      >親の余った空間をすべて吸収して伸びます</strong
-    >。
-    検索フォーム（入力欄だけを伸ばし、ボタンは固定幅にする）や、カードのコンテンツ領域を均等にする時などに大活躍します。
+    親要素が <code>flex</code> のとき、子要素（アイテム）に <code>flex-1</code> を付けると、その要素は<strong>親の余った空間をすべて吸収して伸びます</strong>。 検索フォーム（入力欄だけを伸ばし、ボタンは固定幅にする）や、カードのコンテンツ領域を均等にする時などに大活躍します。
   </p>
 
   <DemoBlock
@@ -45,11 +37,7 @@ const meta = LESSONS.find((l) => l.slug === "layout/flex-items")!;
   />
 
   <p class="text-slate-700">
-    複数の要素に <code>flex-1</code> を付けると、残りの空間を<strong
-      >均等に分け合い</strong
-    >ます。 これを使えば「3等分」「4等分」のレイアウトが <code>width</code> や <code
-      >%</code
-    > を計算することなく一瞬で作れます。
+    複数の要素に <code>flex-1</code> を付けると、残りの空間を<strong>均等に分け合い</strong>ます。 これを使えば「3等分」「4等分」のレイアウトが <code>width</code> や <code>%</code> を計算することなく一瞬で作れます。
   </p>
 
   <DemoBlock
@@ -63,13 +51,7 @@ const meta = LESSONS.find((l) => l.slug === "layout/flex-items")!;
 
   <h2 class="text-xl font-semibold">2. 縮ませない shrink-0</h2>
   <p class="text-slate-700">
-    Flexbox は賢いので、親の幅が狭くなってくると<strong
-      >中身のアイテムを自動的に縮小（shrink）させて</strong
-    >無理やり1行に収めようとします。 しかし、「アイコン画像」など、<strong
-      >絶対に形を崩したくない要素</strong
-    >もありますよね。 そんな時に <code>shrink-0</code> (CSSでは <code
-      >flex-shrink: 0</code
-    >) を使います。
+    Flexbox は賢いので、親の幅が狭くなってくると<strong>中身のアイテムを自動的に縮小（shrink）させて</strong>無理やり1行に収めようとします。 しかし、「アイコン画像」など、<strong>絶対に形を崩したくない要素</strong>もありますよね。 そんな時に <code>shrink-0</code> (CSSでは <code>flex-shrink: 0</code>) を使います。
   </p>
 
   <DemoBlock
@@ -89,9 +71,7 @@ const meta = LESSONS.find((l) => l.slug === "layout/flex-items")!;
 
   <h2 class="text-xl font-semibold">3. 折り返し flex-wrap</h2>
   <p class="text-slate-700">
-    自動縮小（shrink）させず、親の幅に入り切らなくなった要素を<strong
-      >下の行に押し出す（折り返す）</strong
-    >のが <code>flex-wrap</code> です。 タグのリストや、レスポンシブなカード一覧などを簡単に作るのに必須のクラスです。
+    自動縮小（shrink）させず、親の幅に入り切らなくなった要素を<strong>下の行に押し出す（折り返す）</strong>のが <code>flex-wrap</code> です。 タグのリストや、レスポンシブなカード一覧などを簡単に作るのに必須のクラスです。
   </p>
 
   <DemoBlock

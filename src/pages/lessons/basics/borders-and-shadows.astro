@@ -7,18 +7,11 @@ import { LESSONS } from "@/content/lessons";
 const meta = LESSONS.find((l) => l.slug === "basics/borders-and-shadows")!;
 ---
 
-<LessonLayout
-  slug={meta.slug}
-  title={meta.title}
-  summary={meta.summary}
-  chapter={meta.chapter}
->
+<LessonLayout slug={meta.slug} title={meta.title} summary={meta.summary} chapter={meta.chapter}>
   <LessonPanel tone="note" title="🎯 このレッスンで分かること">
     <ul class="list-inside list-disc space-y-1 text-sm">
       <li>
-        <code>border</code> / <code>border-{`{n}`}</code> / <code
-          >border-{`{color}`}</code
-        > で枠線を引く
+        <code>border</code> / <code>border-{`{n}`}</code> / <code>border-{`{color}`}</code> で枠線を引く
       </li>
       <li><code>rounded-*</code> で角を丸める</li>
       <li><code>shadow-*</code> でドロップシャドウを付ける</li>
@@ -28,9 +21,7 @@ const meta = LESSONS.find((l) => l.slug === "basics/borders-and-shadows")!;
 
   <h2 class="text-xl font-semibold">1. ボーダー（枠線）</h2>
   <p class="text-slate-700">
-    <code>border</code> だけで 1px の枠線が付きます。<code>border-2</code> / <code
-      >border-4</code
-    > と数値を増やすと太くなります。
+    <code>border</code> だけで 1px の枠線が付きます。<code>border-2</code> / <code>border-4</code> と数値を増やすと太くなります。
     <code>border-{`{color}`}</code> で枠線の色を変えられます。
   </p>
 
@@ -47,11 +38,7 @@ const meta = LESSONS.find((l) => l.slug === "basics/borders-and-shadows")!;
 
   <h2 class="text-xl font-semibold">2. 角丸（rounded）</h2>
   <p class="text-slate-700">
-    <code>rounded</code>（小さい）から <code>rounded-3xl</code>（大きい）、<code
-      >rounded-full</code
-    >（完全に丸）まで段階的に設定できます。 ボタンやカードに <code
-      >rounded-lg</code
-    > 〜 <code>rounded-xl</code> がよく使われます。
+    <code>rounded</code>（小さい）から <code>rounded-3xl</code>（大きい）、<code>rounded-full</code>（完全に丸）まで段階的に設定できます。 ボタンやカードに <code>rounded-lg</code> 〜 <code>rounded-xl</code> がよく使われます。
   </p>
 
   <DemoBlock
@@ -68,9 +55,7 @@ const meta = LESSONS.find((l) => l.slug === "basics/borders-and-shadows")!;
 
   <h2 class="text-xl font-semibold">3. シャドウ（影）</h2>
   <p class="text-slate-700">
-    <code>shadow-sm</code>（ごく薄い）から <code>shadow-2xl</code
-    >（大きく濃い）まで段階的な影を付けられます。 カード UI
-    の「浮き上がり感」は主に <code>shadow-md</code> 〜 <code>shadow-lg</code> で表現します。
+    <code>shadow-sm</code>（ごく薄い）から <code>shadow-2xl</code>（大きく濃い）まで段階的な影を付けられます。 カード UI の「浮き上がり感」は主に <code>shadow-md</code> 〜 <code>shadow-lg</code> で表現します。
   </p>
 
   <DemoBlock
@@ -87,11 +72,7 @@ const meta = LESSONS.find((l) => l.slug === "basics/borders-and-shadows")!;
 
   <h2 class="text-xl font-semibold">4. リング（ring）</h2>
   <p class="text-slate-700">
-    <code>ring-*</code> はボックスの外側に「アウトライン」を描きます。<code
-      >border</code
-    > と違い要素のサイズに影響しません。 フォーカス状態の表示 (<code
-      >focus:ring-2</code
-    >) やボタンの強調に使います。
+    <code>ring-*</code> はボックスの外側に「アウトライン」を描きます。<code>border</code> と違い要素のサイズに影響しません。 フォーカス状態の表示 (<code>focus:ring-2</code>) やボタンの強調に使います。
     <code>ring-offset-2</code> を追加すると、要素と ring の間に隙間が生まれます。
   </p>
 
@@ -144,8 +125,7 @@ const meta = LESSONS.find((l) => l.slug === "basics/borders-and-shadows")!;
         Demo 5 のカードの <code>rounded-xl</code> を <code>rounded-none</code> に変えると、角張ったカードになります。
       </li>
       <li>
-        Demo 5
-        のグラデーション部分を好きな色に変えてオリジナルカードにしてみましょう（例:
+        Demo 5 のグラデーション部分を好きな色に変えてオリジナルカードにしてみましょう（例:
         <code>from-pink-400 to-rose-600</code>）。
       </li>
     </ol>

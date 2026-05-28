@@ -7,12 +7,7 @@ import { LESSONS } from "@/content/lessons";
 const meta = LESSONS.find((l) => l.slug === "basics/typography")!;
 ---
 
-<LessonLayout
-  slug={meta.slug}
-  title={meta.title}
-  summary={meta.summary}
-  chapter={meta.chapter}
->
+<LessonLayout slug={meta.slug} title={meta.title} summary={meta.summary} chapter={meta.chapter}>
   <LessonPanel tone="note" title="🎯 このレッスンで分かること">
     <ul class="list-inside list-disc space-y-1 text-sm">
       <li><code>text-{`{size}`}</code> でフォントサイズを変える</li>
@@ -28,9 +23,7 @@ const meta = LESSONS.find((l) => l.slug === "basics/typography")!;
 
   <h2 class="text-xl font-semibold">1. テキストサイズ</h2>
   <p class="text-slate-700">
-    Tailwind には <code>text-xs</code>（極小）から <code>text-9xl</code
-    >（超特大）まで段階的なサイズクラスが用意されています。
-    もっともよく使う範囲が <code>text-sm</code> 〜 <code>text-4xl</code> です。
+    Tailwind には <code>text-xs</code>（極小）から <code>text-9xl</code>（超特大）まで段階的なサイズクラスが用意されています。 もっともよく使う範囲が <code>text-sm</code> 〜 <code>text-4xl</code> です。
   </p>
 
   <DemoBlock
@@ -48,8 +41,7 @@ const meta = LESSONS.find((l) => l.slug === "basics/typography")!;
 
   <h2 class="text-xl font-semibold">2. フォントウェイト（太さ）</h2>
   <p class="text-slate-700">
-    <code>font-thin</code>（細い）から <code>font-black</code>（最太）まで 9
-    段階。 本文は <code>font-normal</code>、見出しは <code>font-semibold</code> か
+    <code>font-thin</code>（細い）から <code>font-black</code>（最太）まで 9 段階。 本文は <code>font-normal</code>、見出しは <code>font-semibold</code> か
     <code>font-bold</code> が定番です。
   </p>
 
@@ -68,11 +60,7 @@ const meta = LESSONS.find((l) => l.slug === "basics/typography")!;
 
   <h2 class="text-xl font-semibold">3. 行間（leading）と字間（tracking）</h2>
   <p class="text-slate-700">
-    <code>leading-*</code> は行と行の間隔（<code>line-height</code>）を、<code
-      >tracking-*</code
-    > は文字と文字の間隔（<code>letter-spacing</code>）を調整します。 長文には <code
-      >leading-relaxed</code
-    >、タイトルには <code>tracking-wide</code> が読みやすさを向上させます。
+    <code>leading-*</code> は行と行の間隔（<code>line-height</code>）を、<code>tracking-*</code> は文字と文字の間隔（<code>letter-spacing</code>）を調整します。 長文には <code>leading-relaxed</code>、タイトルには <code>tracking-wide</code> が読みやすさを向上させます。
   </p>
 
   <DemoBlock
@@ -126,14 +114,10 @@ const meta = LESSONS.find((l) => l.slug === "basics/typography")!;
         Demo 1 のどれか 1 行を <code>text-6xl</code> に変えて、どれだけ大きくなるか確認しましょう。
       </li>
       <li>
-        Demo 4 の <code>text-blue-600</code> を <code>text-blue-200</code> や <code
-          >text-blue-900</code
-        > に変えて、シェード番号と明暗の関係を体感してみましょう。
+        Demo 4 の <code>text-blue-600</code> を <code>text-blue-200</code> や <code>text-blue-900</code> に変えて、シェード番号と明暗の関係を体感してみましょう。
       </li>
       <li>
-        <code>font-bold</code> + <code>tracking-widest</code> + <code
-          >uppercase</code
-        > を組み合わせると、それっぽいロゴ文字になります。試してみましょう。
+        <code>font-bold</code> + <code>tracking-widest</code> + <code>uppercase</code> を組み合わせると、それっぽいロゴ文字になります。試してみましょう。
       </li>
     </ol>
   </LessonPanel>

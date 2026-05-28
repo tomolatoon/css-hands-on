@@ -7,34 +7,22 @@ import { LESSONS } from "@/content/lessons";
 const meta = LESSONS.find((l) => l.slug === "layout/css-grid")!;
 ---
 
-<LessonLayout
-  slug={meta.slug}
-  title={meta.title}
-  summary={meta.summary}
-  chapter={meta.chapter}
->
+<LessonLayout slug={meta.slug} title={meta.title} summary={meta.summary} chapter={meta.chapter}>
   <LessonPanel tone="note" title="🎯 このレッスンで分かること">
     <ul class="list-inside list-disc space-y-1 text-sm">
       <li>Flexbox（1次元）と Grid（2次元）の使い分け</li>
       <li><code>grid-cols-*</code> によるカラム（列）の分割</li>
       <li>
-        <code>col-span-*</code> と <code>row-span-*</code> を使ったダイナミックな配置（Bento
-        UI）
+        <code>col-span-*</code> と <code>row-span-*</code> を使ったダイナミックな配置（Bento UI）
       </li>
     </ul>
   </LessonPanel>
 
   <h2 class="text-xl font-semibold">1. Flexbox ではなく Grid を使うべき時</h2>
   <p class="text-slate-700">
-    前回の Flexbox は「1行（または1列）に並べる」ためのツールでした（1次元）。
-    対して <strong>CSS Grid</strong> は、「縦と横のマス目（方眼紙）」を定義して、そこに要素を配置していく<strong
-      >2次元のレイアウト</strong
-    >ツールです。
+    前回の Flexbox は「1行（または1列）に並べる」ためのツールでした（1次元）。 対して <strong>CSS Grid</strong> は、「縦と横のマス目（方眼紙）」を定義して、そこに要素を配置していく<strong>2次元のレイアウト</strong>ツールです。
   </p>
-  <p class="text-slate-700">
-    画像ギャラリーや、きっちり揃ったダッシュボード、複雑なページレイアウトを作る時は
-    Grid の方が圧倒的に簡単でコードもスッキリします。
-  </p>
+  <p class="text-slate-700">画像ギャラリーや、きっちり揃ったダッシュボード、複雑なページレイアウトを作る時は Grid の方が圧倒的に簡単でコードもスッキリします。</p>
 
   <DemoBlock
     title="🖼️ Demo: grid-cols-3 で簡単に3列にする"
@@ -51,16 +39,9 @@ const meta = LESSONS.find((l) => l.slug === "layout/css-grid")!;
 
   <h2 class="text-xl font-semibold">2. 複数マスをまたぐ（span）</h2>
   <p class="text-slate-700">
-    方眼紙のように区切ったマス目は、エクセルの「セルの結合」のように複数マスをまたいで（span）配置することができます。
-    横にまたぐ時は <code>col-span-{`{n}`}</code>、縦にまたぐ時は <code
-      >row-span-{`{n}`}</code
-    > を使います。
+    方眼紙のように区切ったマス目は、エクセルの「セルの結合」のように複数マスをまたいで（span）配置することができます。 横にまたぐ時は <code>col-span-{`{n}`}</code>、縦にまたぐ時は <code>row-span-{`{n}`}</code> を使います。
   </p>
-  <p class="text-slate-700">
-    Appleのウェブサイトなどでよく見かける「Bento
-    UI（お弁当箱のようなレイアウト）」は、この Grid Span
-    を使うと一瞬で作れます。
-  </p>
+  <p class="text-slate-700">Appleのウェブサイトなどでよく見かける「Bento UI（お弁当箱のようなレイアウト）」は、この Grid Span を使うと一瞬で作れます。</p>
 
   <DemoBlock
     title="🖼️ Demo: col-span と row-span で作る Bento UI"
@@ -98,14 +79,10 @@ const meta = LESSONS.find((l) => l.slug === "layout/css-grid")!;
   <LessonPanel tone="note" title="🧪 自分でやってみよう">
     <ol class="list-inside list-decimal space-y-1 text-sm">
       <li>
-        Demo 1 の <code>grid-cols-3</code> を <code>grid-cols-2</code> や <code
-          >grid-cols-6</code
-        > に変更して、マスの数と折り返しがどう変化するか確認しましょう。
+        Demo 1 の <code>grid-cols-3</code> を <code>grid-cols-2</code> や <code>grid-cols-6</code> に変更して、マスの数と折り返しがどう変化するか確認しましょう。
       </li>
       <li>
-        Demo 2 の一番下の「Feature E」の <code>col-span-4</code> を <code
-          >col-span-3</code
-        > に変更すると、右側にポッカリと1マス分の空洞ができるはずです。
+        Demo 2 の一番下の「Feature E」の <code>col-span-4</code> を <code>col-span-3</code> に変更すると、右側にポッカリと1マス分の空洞ができるはずです。
       </li>
     </ol>
   </LessonPanel>

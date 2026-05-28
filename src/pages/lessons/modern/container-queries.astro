@@ -7,12 +7,7 @@ import { LESSONS } from "@/content/lessons";
 const meta = LESSONS.find((l) => l.slug === "modern/container-queries")!;
 ---
 
-<LessonLayout
-  slug={meta.slug}
-  title={meta.title}
-  summary={meta.summary}
-  chapter={meta.chapter}
->
+<LessonLayout slug={meta.slug} title={meta.title} summary={meta.summary} chapter={meta.chapter}>
   <LessonPanel tone="note" title="🎯 このレッスンで分かること">
     <ul class="list-inside list-disc space-y-1 text-sm">
       <li>メディアクエリとコンテナクエリの違い</li>
@@ -25,15 +20,10 @@ const meta = LESSONS.find((l) => l.slug === "modern/container-queries")!;
 
   <h2 class="text-xl font-semibold">1. メディアクエリとの違い</h2>
   <p class="text-slate-700">
-    <strong>メディアクエリ</strong>（<code>sm:</code> / <code>md:</code>）は <strong
-      >ブラウザ全体の幅</strong
-    > を基準にします。 対して <strong>コンテナクエリ</strong>（<code>@sm:</code> /
+    <strong>メディアクエリ</strong>（<code>sm:</code> / <code>md:</code>）は <strong>ブラウザ全体の幅</strong> を基準にします。 対して <strong>コンテナクエリ</strong>（<code>@sm:</code> /
     <code>@md:</code>）は <strong>直近の親コンテナの幅</strong> を基準にします。
   </p>
-  <p class="text-slate-700">
-    これにより、「どこに置かれても自分のコンテナ幅に合わせてレイアウトを変えるコンポーネント」が作れます。
-    サイドバーに置いても、メインエリアに置いても、それぞれ適切なレイアウトを選択できます。
-  </p>
+  <p class="text-slate-700">これにより、「どこに置かれても自分のコンテナ幅に合わせてレイアウトを変えるコンポーネント」が作れます。 サイドバーに置いても、メインエリアに置いても、それぞれ適切なレイアウトを選択できます。</p>
 
   <h2 class="text-xl font-semibold">2. 基本的な使い方</h2>
   <p class="text-slate-700">コンテナクエリを使うには 2 ステップだけです:</p>
@@ -83,14 +73,9 @@ const meta = LESSONS.find((l) => l.slug === "modern/container-queries")!;
   />
 
   <h2 class="text-xl font-semibold">3. コンテナクエリのブレークポイント</h2>
-  <p class="text-slate-700">
-    Tailwind のコンテナクエリのブレークポイント (デフォルト値)
-    は以下のとおりです。
-  </p>
+  <p class="text-slate-700">Tailwind のコンテナクエリのブレークポイント (デフォルト値) は以下のとおりです。</p>
   <div class="overflow-x-auto">
-    <table
-      class="w-full overflow-hidden rounded-lg border border-slate-200 text-left text-sm"
-    >
+    <table class="w-full overflow-hidden rounded-lg border border-slate-200 text-left text-sm">
       <thead class="bg-slate-100 text-slate-600">
         <tr>
           <th class="border-b border-slate-200 px-4 py-2">バリアント</th>
@@ -98,42 +83,18 @@ const meta = LESSONS.find((l) => l.slug === "modern/container-queries")!;
         </tr>
       </thead>
       <tbody class="text-slate-700">
-        <tr class="border-b border-slate-100"
-          ><td class="px-4 py-2"><code>@xs:</code></td><td class="px-4 py-2"
-            >320px〜</td
-          ></tr
-        >
-        <tr class="border-b border-slate-100"
-          ><td class="px-4 py-2"><code>@sm:</code></td><td class="px-4 py-2"
-            >384px〜</td
-          ></tr
-        >
-        <tr class="border-b border-slate-100"
-          ><td class="px-4 py-2"><code>@md:</code></td><td class="px-4 py-2"
-            >448px〜</td
-          ></tr
-        >
-        <tr class="border-b border-slate-100"
-          ><td class="px-4 py-2"><code>@lg:</code></td><td class="px-4 py-2"
-            >512px〜</td
-          ></tr
-        >
-        <tr
-          ><td class="px-4 py-2"><code>@xl:</code></td><td class="px-4 py-2"
-            >576px〜</td
-          ></tr
-        >
+        <tr class="border-b border-slate-100"><td class="px-4 py-2"><code>@xs:</code></td><td class="px-4 py-2">320px〜</td></tr>
+        <tr class="border-b border-slate-100"><td class="px-4 py-2"><code>@sm:</code></td><td class="px-4 py-2">384px〜</td></tr>
+        <tr class="border-b border-slate-100"><td class="px-4 py-2"><code>@md:</code></td><td class="px-4 py-2">448px〜</td></tr>
+        <tr class="border-b border-slate-100"><td class="px-4 py-2"><code>@lg:</code></td><td class="px-4 py-2">512px〜</td></tr>
+        <tr><td class="px-4 py-2"><code>@xl:</code></td><td class="px-4 py-2">576px〜</td></tr>
       </tbody>
     </table>
   </div>
 
   <h2 class="text-xl font-semibold">4. メディアクエリとの使い分け</h2>
   <p class="text-slate-700">
-    「コンポーネントが再利用される場所が変わっても同じ動きをしてほしい」→ <strong
-      >コンテナクエリ</strong
-    >。 「ページ全体のナビゲーションやレイアウトを画面幅で切り替えたい」→ <strong
-      >メディアクエリ</strong
-    >。 両者は競合せず、組み合わせて使えます。
+    「コンポーネントが再利用される場所が変わっても同じ動きをしてほしい」→ <strong>コンテナクエリ</strong>。 「ページ全体のナビゲーションやレイアウトを画面幅で切り替えたい」→ <strong>メディアクエリ</strong>。 両者は競合せず、組み合わせて使えます。
   </p>
 
   <LessonPanel tone="note" title="🧪 自分でやってみよう">
@@ -142,9 +103,7 @@ const meta = LESSONS.find((l) => l.slug === "modern/container-queries")!;
         Demo のカードで <code>w-48</code> を <code>w-96</code> に変えると、狭いコンテナでも横並びになります。コンテナ幅の違いを体感しましょう。
       </li>
       <li>
-        <code>@container</code> を親から外すと、コンテナクエリが機能しなくなりカードは常に縦積みになります。<code
-          >@container</code
-        > の役割を確認しましょう。
+        <code>@container</code> を親から外すと、コンテナクエリが機能しなくなりカードは常に縦積みになります。<code>@container</code> の役割を確認しましょう。
       </li>
       <li>
         <code>@md:</code> を使うと「コンテナが 448px 以上」でスタイルを変えられます。テキストサイズを

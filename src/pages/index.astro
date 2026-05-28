@@ -18,8 +18,7 @@ const c = card({ tone: "neutral" });
       CSS<span class="text-brand-500">.</span>hands-on
     </h1>
     <p class="prose-narrow text-lg text-slate-600">
-      CSS の根本的な概念を、上から順にコードと一緒に確かめながら学ぶサイトです。
-      各レッスンには <strong>Demo / Code / 自分でやってみよう</strong> がセットになっています。
+      CSS の根本的な概念を、上から順にコードと一緒に確かめながら学ぶサイトです。 各レッスンには <strong>Demo / Code / 自分でやってみよう</strong> がセットになっています。
     </p>
   </section>
 
@@ -35,14 +34,9 @@ const c = card({ tone: "neutral" });
             <ul class="grid gap-3 sm:grid-cols-2">
               {grouped[ch]!.map((l, i) => (
                 <li>
-                  <a
-                    href={`/lessons/${l.slug}`}
-                    class={`${c.root()} block transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md`}
-                  >
+                  <a href={`/lessons/${l.slug}`} class={`${c.root()} block transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md`}>
                     <div class={c.header()}>
-                      <span class="font-mono text-xs text-slate-500">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
+                      <span class="font-mono text-xs text-slate-500">{String(i + 1).padStart(2, "0")}</span>
                       <span class="text-slate-800">{l.title}</span>
                     </div>
                     <div class={c.body()}>
@@ -58,8 +52,7 @@ const c = card({ tone: "neutral" });
     {
       chapterOrder.filter((ch) => !grouped[ch]?.length).length > 0 && (
         <p class="text-sm text-slate-500">
-          <span class={pill({ tone: "amber" })}>後日追加予定</span>{" "}
-          {chapterOrder.filter((ch) => !grouped[ch]?.length).join(" / ")}
+          <span class={pill({ tone: "amber" })}>後日追加予定</span> {chapterOrder.filter((ch) => !grouped[ch]?.length).join(" / ")}
         </p>
       )
     }

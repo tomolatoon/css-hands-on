@@ -7,18 +7,12 @@ import { LESSONS } from "@/content/lessons";
 const meta = LESSONS.find((l) => l.slug === "modern/responsive")!;
 ---
 
-<LessonLayout
-  slug={meta.slug}
-  title={meta.title}
-  summary={meta.summary}
-  chapter={meta.chapter}
->
+<LessonLayout slug={meta.slug} title={meta.title} summary={meta.summary} chapter={meta.chapter}>
   <LessonPanel tone="note" title="🎯 このレッスンで分かること">
     <ul class="list-inside list-disc space-y-1 text-sm">
       <li>Tailwind の「モバイルファースト」という考え方</li>
       <li>
-        <code>sm:</code> / <code>md:</code> / <code>lg:</code> / <code>xl:</code
-        > のブレークポイント
+        <code>sm:</code> / <code>md:</code> / <code>lg:</code> / <code>xl:</code> のブレークポイント
       </li>
       <li>
         <code>flex-col md:flex-row</code> のような定番レスポンシブパターン
@@ -28,14 +22,10 @@ const meta = LESSONS.find((l) => l.slug === "modern/responsive")!;
 
   <h2 class="text-xl font-semibold">1. モバイルファーストとは</h2>
   <p class="text-slate-700">
-    Tailwind のブレークポイントは <strong>モバイルファースト</strong> で設計されています。
-    プレフィックスなしのクラスは「すべての画面サイズに適用」、<code>sm:</code> は「sm
-    以上に適用」という意味です。
+    Tailwind のブレークポイントは <strong>モバイルファースト</strong> で設計されています。 プレフィックスなしのクラスは「すべての画面サイズに適用」、<code>sm:</code> は「sm 以上に適用」という意味です。
   </p>
   <div class="overflow-x-auto">
-    <table
-      class="w-full overflow-hidden rounded-lg border border-slate-200 text-left text-sm"
-    >
+    <table class="w-full overflow-hidden rounded-lg border border-slate-200 text-left text-sm">
       <thead class="bg-slate-100 text-slate-600">
         <tr>
           <th class="border-b border-slate-200 px-4 py-2">プレフィックス</th>
@@ -75,8 +65,7 @@ const meta = LESSONS.find((l) => l.slug === "modern/responsive")!;
 
   <h2 class="text-xl font-semibold">2. 定番パターン：縦並び → 横並び</h2>
   <p class="text-slate-700">
-    もっとも頻出のパターンが <code>flex-col md:flex-row</code> です。 モバイルでは縦積み、タブレット以上では横並びに切り替えます。
-    ブラウザの幅を変えてみてください。
+    もっとも頻出のパターンが <code>flex-col md:flex-row</code> です。 モバイルでは縦積み、タブレット以上では横並びに切り替えます。 ブラウザの幅を変えてみてください。
   </p>
 
   <DemoBlock
@@ -90,8 +79,7 @@ const meta = LESSONS.find((l) => l.slug === "modern/responsive")!;
 
   <h2 class="text-xl font-semibold">3. グリッドのカラム数を変える</h2>
   <p class="text-slate-700">
-    <code>grid-cols-1 sm:grid-cols-2 lg:grid-cols-4</code> のように書くと、 画面が広くなるにつれてカラム数が増えるグリッドが作れます。
-    カードリストやギャラリーで頻繁に使います。
+    <code>grid-cols-1 sm:grid-cols-2 lg:grid-cols-4</code> のように書くと、 画面が広くなるにつれてカラム数が増えるグリッドが作れます。 カードリストやギャラリーで頻繁に使います。
   </p>
 
   <DemoBlock
@@ -106,8 +94,7 @@ const meta = LESSONS.find((l) => l.slug === "modern/responsive")!;
 
   <h2 class="text-xl font-semibold">4. テキストサイズや表示を切り替える</h2>
   <p class="text-slate-700">
-    テキストサイズや <code>hidden</code> / <code>block</code> の切り替えもブレークポイントで制御できます。
-    ナビゲーションの「ハンバーガーメニュー (モバイル) / フルメニュー (デスクトップ)」はこの組み合わせが基本です。
+    テキストサイズや <code>hidden</code> / <code>block</code> の切り替えもブレークポイントで制御できます。 ナビゲーションの「ハンバーガーメニュー (モバイル) / フルメニュー (デスクトップ)」はこの組み合わせが基本です。
   </p>
 
   <DemoBlock
@@ -132,17 +119,12 @@ const meta = LESSONS.find((l) => l.slug === "modern/responsive")!;
 
   <LessonPanel tone="note" title="🧪 自分でやってみよう">
     <ol class="list-inside list-decimal space-y-1 text-sm">
+      <li>ブラウザの開発者ツール（F12）でデバイスエミュレーションをオンにし、iPhone と iPad の画面幅で Demo 2・3 がどう変わるか確認しましょう。</li>
       <li>
-        ブラウザの開発者ツール（F12）でデバイスエミュレーションをオンにし、iPhone
-        と iPad の画面幅で Demo 2・3 がどう変わるか確認しましょう。
+        Demo 3 の <code>lg:grid-cols-4</code> を <code>lg:grid-cols-3</code> に変えると、大画面でも 3 列になります。
       </li>
       <li>
-        Demo 3 の <code>lg:grid-cols-4</code> を <code>lg:grid-cols-3</code> に変えると、大画面でも
-        3 列になります。
-      </li>
-      <li>
-        <code>md:hidden</code> を使うと「タブレット以上で隠す」要素を作れます。Demo
-        4 で試してみましょう。
+        <code>md:hidden</code> を使うと「タブレット以上で隠す」要素を作れます。Demo 4 で試してみましょう。
       </li>
     </ol>
   </LessonPanel>

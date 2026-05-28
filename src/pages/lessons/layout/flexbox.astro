@@ -7,18 +7,12 @@ import { LESSONS } from "@/content/lessons";
 const meta = LESSONS.find((l) => l.slug === "layout/flexbox")!;
 ---
 
-<LessonLayout
-  slug={meta.slug}
-  title={meta.title}
-  summary={meta.summary}
-  chapter={meta.chapter}
->
+<LessonLayout slug={meta.slug} title={meta.title} summary={meta.summary} chapter={meta.chapter}>
   <LessonPanel tone="note" title="🎯 このレッスンで分かること">
     <ul class="list-inside list-disc space-y-1 text-sm">
       <li><code>flex</code> クラスで始まる1次元レイアウトの基礎</li>
       <li>
-        横並び (<code>flex-row</code>) と縦並び (<code>flex-col</code>)
-        の切り替え
+        横並び (<code>flex-row</code>) と縦並び (<code>flex-col</code>) の切り替え
       </li>
       <li>
         <code>justify-*</code> (主軸) と <code>items-*</code> (交差軸) での配置
@@ -29,16 +23,10 @@ const meta = LESSONS.find((l) => l.slug === "layout/flexbox")!;
 
   <h2 class="text-xl font-semibold">1. フレックスボックス(Flexbox)の基本</h2>
   <p class="text-slate-700">
-    CSSでレイアウトを組むための強力なツールが「Flexbox」です。 親要素に <code
-      >flex</code
-    > クラスを付けるだけで、中にある子要素（フレックスアイテム）が自動的に<strong
-      >横並び</strong
-    >になります。
+    CSSでレイアウトを組むための強力なツールが「Flexbox」です。 親要素に <code>flex</code> クラスを付けるだけで、中にある子要素（フレックスアイテム）が自動的に<strong>横並び</strong>になります。
   </p>
   <p class="text-slate-700">
-    <code>flex-col</code> を追加すると縦並びに切り替えることができます。 基本的には「1行（または1列）に要素をどう並べるか」という<strong
-      >1次元のレイアウト</strong
-    >を得意としています。
+    <code>flex-col</code> を追加すると縦並びに切り替えることができます。 基本的には「1行（または1列）に要素をどう並べるか」という<strong>1次元のレイアウト</strong>を得意としています。
   </p>
 
   <DemoBlock
@@ -68,8 +56,7 @@ const meta = LESSONS.find((l) => l.slug === "layout/flexbox")!;
 
   <h2 class="text-xl font-semibold">2. 配置の制御: justify-* と items-*</h2>
   <p class="text-slate-700">
-    Flexboxが便利な最大の理由は、要素の配置（揃え方）を直感的に指定できることです。
-    並んでいる方向（主軸）の配置を決める <code>justify-*</code> と、それと直角に交わる方向（交差軸）の配置を決める
+    Flexboxが便利な最大の理由は、要素の配置（揃え方）を直感的に指定できることです。 並んでいる方向（主軸）の配置を決める <code>justify-*</code> と、それと直角に交わる方向（交差軸）の配置を決める
     <code>items-*</code> を使います。
   </p>
 
@@ -129,9 +116,7 @@ const meta = LESSONS.find((l) => l.slug === "layout/flexbox")!;
   <LessonPanel tone="note" title="🧪 自分でやってみよう">
     <ol class="list-inside list-decimal space-y-1 text-sm">
       <li>
-        Demo 2 の「Perfect Center」の親要素の <code>justify-center</code> を <code
-          >justify-end</code
-        > に変更してみましょう。右端に移動します。
+        Demo 2 の「Perfect Center」の親要素の <code>justify-center</code> を <code>justify-end</code> に変更してみましょう。右端に移動します。
       </li>
       <li>
         同じく <code>items-center</code> を <code>items-start</code> に変更すると、上端に張り付きます。

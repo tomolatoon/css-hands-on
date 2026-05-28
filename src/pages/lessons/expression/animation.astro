@@ -7,12 +7,7 @@ import { LESSONS } from "@/content/lessons";
 const meta = LESSONS.find((l) => l.slug === "expression/animation")!;
 ---
 
-<LessonLayout
-  slug={meta.slug}
-  title={meta.title}
-  summary={meta.summary}
-  chapter={meta.chapter}
->
+<LessonLayout slug={meta.slug} title={meta.title} summary={meta.summary} chapter={meta.chapter}>
   <LessonPanel tone="note" title="🎯 このレッスンで分かること">
     <ul class="list-inside list-disc space-y-1 text-sm">
       <li><code>animate-spin</code> で連続回転（ローディングスピナー）</li>
@@ -54,11 +49,7 @@ const meta = LESSONS.find((l) => l.slug === "expression/animation")!;
   />
 
   <h2 class="text-xl font-semibold">2. animate-pulse（明滅）</h2>
-  <p class="text-slate-700">
-    不透明度が 1 → 0.5 → 1
-    と繰り返しフェードします。コンテンツ読み込み中に使う「スケルトン
-    UI」の定番パターンです。
-  </p>
+  <p class="text-slate-700">不透明度が 1 → 0.5 → 1 と繰り返しフェードします。コンテンツ読み込み中に使う「スケルトン UI」の定番パターンです。</p>
 
   <DemoBlock
     title="🖼️ Demo: animate-pulse でスケルトン UI"
@@ -81,9 +72,7 @@ const meta = LESSONS.find((l) => l.slug === "expression/animation")!;
   />
 
   <h2 class="text-xl font-semibold">3. animate-bounce（バウンス）</h2>
-  <p class="text-slate-700">
-    要素が上下に跳ねるように動き続けます。「下にスクロールしてください」を示す矢印や、通知アイコンの強調に使います。
-  </p>
+  <p class="text-slate-700">要素が上下に跳ねるように動き続けます。「下にスクロールしてください」を示す矢印や、通知アイコンの強調に使います。</p>
 
   <DemoBlock
     title="🖼️ Demo: animate-bounce の使いどころ"
@@ -107,8 +96,7 @@ const meta = LESSONS.find((l) => l.slug === "expression/animation")!;
 
   <h2 class="text-xl font-semibold">4. animate-ping（広がるリング）</h2>
   <p class="text-slate-700">
-    要素が徐々に拡大・透明化して消えるループを繰り返します。「オンライン状態」や「ライブ配信中」のバッジ演出に使います。
-    通常は <code>relative</code> な親に対して <code>absolute</code> で重ねて使います。
+    要素が徐々に拡大・透明化して消えるループを繰り返します。「オンライン状態」や「ライブ配信中」のバッジ演出に使います。 通常は <code>relative</code> な親に対して <code>absolute</code> で重ねて使います。
   </p>
 
   <DemoBlock
@@ -143,17 +131,13 @@ const meta = LESSONS.find((l) => l.slug === "expression/animation")!;
   <LessonPanel tone="note" title="🧪 自分でやってみよう">
     <ol class="list-inside list-decimal space-y-1 text-sm">
       <li>
-        Demo 1 のスピナーで <code>border-t-blue-600</code> を <code
-          >border-t-pink-500</code
-        > に変えて色を変えましょう。
+        Demo 1 のスピナーで <code>border-t-blue-600</code> を <code>border-t-pink-500</code> に変えて色を変えましょう。
       </li>
       <li>
         Demo 2 のスケルトン UI で <code>animate-pulse</code> を外すと、普通のグレーブロックになります。アニメーションが印象にどれだけ影響するか確認しましょう。
       </li>
       <li>
-        <code>animate-ping</code> の LIVE バッジで <code>bg-red-400</code> を <code
-          >bg-blue-400</code
-        >、<code>bg-red-500</code> を <code>bg-blue-500</code> に変えると「ライブ」から「録画」風の青バッジになります。
+        <code>animate-ping</code> の LIVE バッジで <code>bg-red-400</code> を <code>bg-blue-400</code>、<code>bg-red-500</code> を <code>bg-blue-500</code> に変えると「ライブ」から「録画」風の青バッジになります。
       </li>
     </ol>
   </LessonPanel>

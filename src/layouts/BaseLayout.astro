@@ -7,8 +7,7 @@ interface Props {
   description?: string;
 }
 
-const { title, description = "CSS の基本概念を段階的に学ぶ Hands-on" } =
-  Astro.props;
+const { title, description = "CSS の基本概念を段階的に学ぶ Hands-on" } = Astro.props;
 ---
 
 <!doctype html>
@@ -25,10 +24,6 @@ const { title, description = "CSS の基本概念を段階的に学ぶ Hands-on"
     <main class="mx-auto w-full max-w-5xl px-4 py-10">
       <slot />
     </main>
-    <footer
-      class="border-t border-brand-100 px-4 py-6 text-center text-xs text-slate-500"
-    >
-      CSS hands-on &middot; Astro + Tailwind v4 + tailwind-variants
-    </footer>
+    <footer class="border-t border-brand-100 px-4 py-6 text-center text-xs text-slate-500">CSS hands-on &middot; Astro + Tailwind v4 + tailwind-variants</footer>
   </body>
 </html>

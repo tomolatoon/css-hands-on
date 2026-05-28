@@ -7,12 +7,7 @@ import { LESSONS } from "@/content/lessons";
 const meta = LESSONS.find((l) => l.slug === "basics/stacking-context")!;
 ---
 
-<LessonLayout
-  slug={meta.slug}
-  title={meta.title}
-  summary={meta.summary}
-  chapter={meta.chapter}
->
+<LessonLayout slug={meta.slug} title={meta.title} summary={meta.summary} chapter={meta.chapter}>
   <LessonPanel tone="note" title="🎯 このレッスンで分かること">
     <ul class="list-inside list-disc space-y-1 text-sm">
       <li><code>z-index</code> を使った重なり順の制御</li>
@@ -27,9 +22,7 @@ const meta = LESSONS.find((l) => l.slug === "basics/stacking-context")!;
 
   <h2 class="text-xl font-semibold">1. 基本的な z-index の仕組み</h2>
   <p class="text-slate-700">
-    <code>absolute</code> や <code>relative</code> などで要素を動かすと、要素同士が重なることがあります。
-    このとき、どちらが手前に来るかを制御するのが <code>z-index</code> です。 Tailwind
-    では <code>z-10</code>, <code>z-20</code>, <code>z-50</code> のようなクラスを使います（数字が大きいほど手前）。
+    <code>absolute</code> や <code>relative</code> などで要素を動かすと、要素同士が重なることがあります。 このとき、どちらが手前に来るかを制御するのが <code>z-index</code> です。 Tailwind では <code>z-10</code>, <code>z-20</code>, <code>z-50</code> のようなクラスを使います（数字が大きいほど手前）。
   </p>
 
   <DemoBlock
@@ -46,19 +39,13 @@ const meta = LESSONS.find((l) => l.slug === "basics/stacking-context")!;
 </div>`}
   />
 
-  <h2 class="text-xl font-semibold">
-    2. 罠: 重ね合わせコンテキスト (Stacking Context)
-  </h2>
+  <h2 class="text-xl font-semibold">2. 罠: 重ね合わせコンテキスト (Stacking Context)</h2>
   <p class="text-slate-700">
     CSS最大の罠とも言えるのが「<strong>重ね合わせコンテキスト</strong>」です。
-    <code>z-index</code> はページ全体の絶対的なランキングではなく、<strong
-      >「同じ親コンテキストの中でのランキング」</strong
-    >に過ぎません。
+    <code>z-index</code> はページ全体の絶対的なランキングではなく、<strong>「同じ親コンテキストの中でのランキング」</strong>に過ぎません。
   </p>
   <p class="text-slate-700">
-    もし親要素同士で「AよりBが手前」と決まっている場合、Aの中の子要素が <code
-      >z-index: 9999</code
-    > を持っていても、Bの手前に来ることは絶対にありません。
+    もし親要素同士で「AよりBが手前」と決まっている場合、Aの中の子要素が <code>z-index: 9999</code> を持っていても、Bの手前に来ることは絶対にありません。
   </p>
 
   <DemoBlock
@@ -87,9 +74,7 @@ const meta = LESSONS.find((l) => l.slug === "basics/stacking-context")!;
 
   <h2 class="text-xl font-semibold">3. 意図せずコンテキストが作られるケース</h2>
   <p class="text-slate-700">
-    <code>relative</code> + <code>z-index</code> 以外にも、<strong
-      >新しい重ね合わせコンテキストを作ってしまうプロパティ</strong
-    >が存在します。 これらが親に当たっていると、子要素の <code>z-index</code> が外の世界に効かなくなります。
+    <code>relative</code> + <code>z-index</code> 以外にも、<strong>新しい重ね合わせコンテキストを作ってしまうプロパティ</strong>が存在します。 これらが親に当たっていると、子要素の <code>z-index</code> が外の世界に効かなくなります。
   </p>
   <ul class="list-inside list-disc space-y-1 text-sm text-slate-700">
     <li><code>opacity</code> が 1 未満（例: <code>opacity-90</code>）</li>

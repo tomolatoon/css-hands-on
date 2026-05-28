@@ -29,9 +29,7 @@ const { prev, next } = getNeighbors(slug);
       <slot />
     </div>
 
-    <nav
-      class="flex items-center justify-between gap-3 border-t border-brand-100 pt-6"
-    >
+    <nav class="flex items-center justify-between gap-3 border-t border-brand-100 pt-6">
       {
         prev ? (
           <a href={`/lessons/${prev.slug}`} class={button({ intent: "ghost" })}>
@@ -43,10 +41,7 @@ const { prev, next } = getNeighbors(slug);
       }
       {
         next ? (
-          <a
-            href={`/lessons/${next.slug}`}
-            class={button({ intent: "primary" })}
-          >
+          <a href={`/lessons/${next.slug}`} class={button({ intent: "primary" })}>
             {next.title} →
           </a>
         ) : (
