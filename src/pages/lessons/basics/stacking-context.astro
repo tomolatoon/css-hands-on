@@ -1,16 +1,17 @@
----
+﻿---
 import LessonLayout from "@/layouts/LessonLayout.astro";
 import LessonPanel from "@/components/LessonPanel.astro";
+import LessonObjectives from "@/components/LessonObjectives.astro";
+import TryItYourself from "@/components/TryItYourself.astro";
 import DemoBlock from "@/components/DemoBlock.astro";
 import { html } from "@/lib/html";
-import { LESSONS } from "@/content/lessons";
+import { getLesson } from "@/content/lessons";
 
-const meta = LESSONS.find((l) => l.slug === "basics/stacking-context")!;
+const meta = getLesson("basics/stacking-context");
 ---
 
 <LessonLayout slug={meta.slug} title={meta.title} summary={meta.summary} chapter={meta.chapter}>
-  <LessonPanel tone="note" title="🎯 このレッスンで分かること">
-    <ul class="list-inside list-disc space-y-1 text-sm">
+  <LessonObjectives>
       <li><code>z-index</code> を使った重なり順の制御</li>
       <li>
         「<code>z-index: 9999</code> なのに一番手前に来ない！」理由（重ね合わせコンテキスト）
@@ -18,8 +19,7 @@ const meta = LESSONS.find((l) => l.slug === "basics/stacking-context")!;
       <li>
         新しいコンテキストを作る <code>isolation</code> や <code>opacity</code> などのプロパティ
       </li>
-    </ul>
-  </LessonPanel>
+  </LessonObjectives>
 
   <h2 class="text-xl font-semibold">1. 基本的な z-index の仕組み</h2>
   <p class="text-slate-700">
@@ -110,8 +110,7 @@ const meta = LESSONS.find((l) => l.slug === "basics/stacking-context")!;
     `}
   />
 
-  <LessonPanel tone="note" title="🧪 自分でやってみよう">
-    <ol class="list-inside list-decimal space-y-1 text-sm">
+  <TryItYourself>
       <li>
         Demo 2 で、コンテキストA の親要素から <code>z-10</code> を外すとどうなるか考えてみましょう。（親同士が
         <code>relative</code> だけで <code>z-index</code> を持たなくなると、Aの子の
@@ -121,6 +120,5 @@ const meta = LESSONS.find((l) => l.slug === "basics/stacking-context")!;
         <code>isolation-isolate</code> クラスは、親要素に `isolation: isolate` を適用し、強制的に新しい重ね合わせコンテキストを作ります。コンポーネントの中で
         <code>z-index</code> を完結させたい（外に影響を与えたり、外から影響を受けたりしたくない）時に非常に便利です。
       </li>
-    </ol>
-  </LessonPanel>
+  </TryItYourself>
 </LessonLayout>

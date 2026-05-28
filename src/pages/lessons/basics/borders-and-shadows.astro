@@ -1,24 +1,24 @@
----
+﻿---
 import LessonLayout from "@/layouts/LessonLayout.astro";
 import LessonPanel from "@/components/LessonPanel.astro";
+import LessonObjectives from "@/components/LessonObjectives.astro";
+import TryItYourself from "@/components/TryItYourself.astro";
 import DemoBlock from "@/components/DemoBlock.astro";
 import { html } from "@/lib/html";
-import { LESSONS } from "@/content/lessons";
+import { getLesson } from "@/content/lessons";
 
-const meta = LESSONS.find((l) => l.slug === "basics/borders-and-shadows")!;
+const meta = getLesson("basics/borders-and-shadows");
 ---
 
 <LessonLayout slug={meta.slug} title={meta.title} summary={meta.summary} chapter={meta.chapter}>
-  <LessonPanel tone="note" title="🎯 このレッスンで分かること">
-    <ul class="list-inside list-disc space-y-1 text-sm">
+  <LessonObjectives>
       <li>
         <code>border</code> / <code>border-{`{n}`}</code> / <code>border-{`{color}`}</code> で枠線を引く
       </li>
       <li><code>rounded-*</code> で角を丸める</li>
       <li><code>shadow-*</code> でドロップシャドウを付ける</li>
       <li><code>ring-*</code> でフォーカスリングやアウトラインを表現する</li>
-    </ul>
-  </LessonPanel>
+  </LessonObjectives>
 
   <h2 class="text-xl font-semibold">1. ボーダー（枠線）</h2>
   <p class="text-slate-700">
@@ -117,8 +117,7 @@ const meta = LESSONS.find((l) => l.slug === "basics/borders-and-shadows")!;
     `}
   />
 
-  <LessonPanel tone="note" title="🧪 自分でやってみよう">
-    <ol class="list-inside list-decimal space-y-1 text-sm">
+  <TryItYourself>
       <li>
         Demo 3 で <code>shadow-md</code> の要素を <code>shadow-none</code> にすると影が消えます。影の有無でどれだけ印象が変わるか確認しましょう。
       </li>
@@ -129,6 +128,5 @@ const meta = LESSONS.find((l) => l.slug === "basics/borders-and-shadows")!;
         Demo 5 のグラデーション部分を好きな色に変えてオリジナルカードにしてみましょう（例:
         <code>from-pink-400 to-rose-600</code>）。
       </li>
-    </ol>
-  </LessonPanel>
+  </TryItYourself>
 </LessonLayout>

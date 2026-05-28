@@ -1,23 +1,23 @@
----
+﻿---
 import LessonLayout from "@/layouts/LessonLayout.astro";
 import LessonPanel from "@/components/LessonPanel.astro";
+import LessonObjectives from "@/components/LessonObjectives.astro";
+import TryItYourself from "@/components/TryItYourself.astro";
 import DemoBlock from "@/components/DemoBlock.astro";
 import { html } from "@/lib/html";
-import { LESSONS } from "@/content/lessons";
+import { getLesson } from "@/content/lessons";
 
-const meta = LESSONS.find((l) => l.slug === "modern/container-queries")!;
+const meta = getLesson("modern/container-queries");
 ---
 
 <LessonLayout slug={meta.slug} title={meta.title} summary={meta.summary} chapter={meta.chapter}>
-  <LessonPanel tone="note" title="🎯 このレッスンで分かること">
-    <ul class="list-inside list-disc space-y-1 text-sm">
+  <LessonObjectives>
       <li>メディアクエリとコンテナクエリの違い</li>
       <li><code>@container</code> クラスでコンテナを定義する</li>
       <li>
         <code>@sm:</code> / <code>@md:</code> でコンテナ幅に応じてスタイルを変える
       </li>
-    </ul>
-  </LessonPanel>
+  </LessonObjectives>
 
   <h2 class="text-xl font-semibold">1. メディアクエリとの違い</h2>
   <p class="text-slate-700">
@@ -106,8 +106,7 @@ const meta = LESSONS.find((l) => l.slug === "modern/container-queries")!;
     「コンポーネントが再利用される場所が変わっても同じ動きをしてほしい」→ <strong> コンテナクエリ </strong>。 「ページ全体のナビゲーションやレイアウトを画面幅で切り替えたい」→ <strong> メディアクエリ </strong>。 両者は競合せず、組み合わせて使えます。
   </p>
 
-  <LessonPanel tone="note" title="🧪 自分でやってみよう">
-    <ol class="list-inside list-decimal space-y-1 text-sm">
+  <TryItYourself>
       <li>
         Demo のカードで <code>w-48</code> を <code>w-96</code> に変えると、狭いコンテナでも横並びになります。コンテナ幅の違いを体感しましょう。
       </li>
@@ -118,6 +117,5 @@ const meta = LESSONS.find((l) => l.slug === "modern/container-queries")!;
         <code>@md:</code> を使うと「コンテナが 448px 以上」でスタイルを変えられます。テキストサイズを
         <code>@md:text-lg</code> で切り替えてみましょう。
       </li>
-    </ol>
-  </LessonPanel>
+  </TryItYourself>
 </LessonLayout>

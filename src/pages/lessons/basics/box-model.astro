@@ -1,16 +1,17 @@
----
+﻿---
 import LessonLayout from "@/layouts/LessonLayout.astro";
 import LessonPanel from "@/components/LessonPanel.astro";
+import LessonObjectives from "@/components/LessonObjectives.astro";
+import TryItYourself from "@/components/TryItYourself.astro";
 import DemoBlock from "@/components/DemoBlock.astro";
 import { html } from "@/lib/html";
-import { LESSONS } from "@/content/lessons";
+import { getLesson } from "@/content/lessons";
 
-const meta = LESSONS.find((l) => l.slug === "basics/box-model")!;
+const meta = getLesson("basics/box-model");
 ---
 
 <LessonLayout slug={meta.slug} title={meta.title} summary={meta.summary} chapter={meta.chapter}>
-  <LessonPanel tone="note" title="🎯 このレッスンで分かること">
-    <ul class="list-inside list-disc space-y-1 text-sm">
+  <LessonObjectives>
       <li>
         全ての要素は <strong>content / padding / border / margin</strong> という入れ子の箱で出来ている
       </li>
@@ -18,8 +19,7 @@ const meta = LESSONS.find((l) => l.slug === "basics/box-model")!;
         <code>w-*</code>(<code>width</code>)は何の幅を指すか?それを変える <code>box-content</code> / <code> box-border </code>
       </li>
       <li>margin が「相殺(collapsing)」する不思議な挙動</li>
-    </ul>
-  </LessonPanel>
+  </LessonObjectives>
 
   <h2 class="text-xl font-semibold">1. 箱の4層構造</h2>
   <p class="text-slate-700">
@@ -86,8 +86,7 @@ const meta = LESSONS.find((l) => l.slug === "basics/box-model")!;
   />
   <p class="text-xs text-slate-500">※ 隙間に物差しを当てると、48px ではなく 32px しかない。</p>
 
-  <LessonPanel tone="note" title="🧪 自分でやってみよう">
-    <ol class="list-inside list-decimal space-y-1 text-sm">
+  <TryItYourself>
       <li>
         2つのブロックの間に「枠線のある親 div」や「padding がある親」を挟むと、 相殺は<strong> 起きなくなる </strong>(<code>border</code> や <code>p-*</code> を親に追加して試そう)。
       </li>
@@ -97,6 +96,5 @@ const meta = LESSONS.find((l) => l.slug === "basics/box-model")!;
       <li>
         Demo 2 の最初の box の合計サイズを DevTools で計測してみよう。 Computed タブの「box model」セクションで <code>content: 200 × ?</code> / <code>padding: 16</code> / <code> border: 4 </code> が一目で分かる。
       </li>
-    </ol>
-  </LessonPanel>
+  </TryItYourself>
 </LessonLayout>

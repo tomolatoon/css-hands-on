@@ -122,6 +122,12 @@ export const LESSONS: Lesson[] = [
   },
 ];
 
+export function getLesson(slug: string): Lesson {
+  const lesson = LESSONS.find((l) => l.slug === slug);
+  if (!lesson) throw new Error(`Lesson not found: ${slug}`);
+  return lesson;
+}
+
 function getLessonIndex(slug: string): number {
   return LESSONS.findIndex((l) => l.slug === slug);
 }

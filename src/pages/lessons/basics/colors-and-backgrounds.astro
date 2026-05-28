@@ -1,16 +1,17 @@
----
+﻿---
 import LessonLayout from "@/layouts/LessonLayout.astro";
 import LessonPanel from "@/components/LessonPanel.astro";
+import LessonObjectives from "@/components/LessonObjectives.astro";
+import TryItYourself from "@/components/TryItYourself.astro";
 import DemoBlock from "@/components/DemoBlock.astro";
 import { html } from "@/lib/html";
-import { LESSONS } from "@/content/lessons";
+import { getLesson } from "@/content/lessons";
 
-const meta = LESSONS.find((l) => l.slug === "basics/colors-and-backgrounds")!;
+const meta = getLesson("basics/colors-and-backgrounds");
 ---
 
 <LessonLayout slug={meta.slug} title={meta.title} summary={meta.summary} chapter={meta.chapter}>
-  <LessonPanel tone="note" title="🎯 このレッスンで分かること">
-    <ul class="list-inside list-disc space-y-1 text-sm">
+  <LessonObjectives>
       <li><code>bg-{`{color}`}-{`{shade}`}</code> で背景色を指定する</li>
       <li>
         <code>bg-{`{color}`}/{`{opacity}`}</code> で透明度付きカラーを使う
@@ -18,8 +19,7 @@ const meta = LESSONS.find((l) => l.slug === "basics/colors-and-backgrounds")!;
       <li>
         <code>bg-gradient-to-*</code> + <code>from-* / to-* / via-*</code> でグラデーションを作る
       </li>
-    </ul>
-  </LessonPanel>
+  </LessonObjectives>
 
   <h2 class="text-xl font-semibold">1. カラーパレットとシェード</h2>
   <p class="text-slate-700">
@@ -131,8 +131,7 @@ const meta = LESSONS.find((l) => l.slug === "basics/colors-and-backgrounds")!;
     `}
   />
 
-  <LessonPanel tone="note" title="🧪 自分でやってみよう">
-    <ol class="list-inside list-decimal space-y-1 text-sm">
+  <TryItYourself>
       <li>
         Demo 1 の <code>sky</code> を <code>rose</code> や <code>emerald</code> に変えて、他の色系統のシェードを確認しましょう。
       </li>
@@ -142,6 +141,5 @@ const meta = LESSONS.find((l) => l.slug === "basics/colors-and-backgrounds")!;
       <li>
         Demo 3 の最後のグラデーションで <code>to-br</code> を <code> to-t </code>（上方向）に変えると向きが反転します。確認してみましょう。
       </li>
-    </ol>
-  </LessonPanel>
+  </TryItYourself>
 </LessonLayout>

@@ -1,23 +1,23 @@
----
+﻿---
 import LessonLayout from "@/layouts/LessonLayout.astro";
 import LessonPanel from "@/components/LessonPanel.astro";
+import LessonObjectives from "@/components/LessonObjectives.astro";
+import TryItYourself from "@/components/TryItYourself.astro";
 import DemoBlock from "@/components/DemoBlock.astro";
 import { html } from "@/lib/html";
-import { LESSONS } from "@/content/lessons";
+import { getLesson } from "@/content/lessons";
 
-const meta = LESSONS.find((l) => l.slug === "modern/dark-mode")!;
+const meta = getLesson("modern/dark-mode");
 ---
 
 <LessonLayout slug={meta.slug} title={meta.title} summary={meta.summary} chapter={meta.chapter}>
-  <LessonPanel tone="note" title="🎯 このレッスンで分かること">
-    <ul class="list-inside list-disc space-y-1 text-sm">
+  <LessonObjectives>
       <li><code>dark:</code> バリアントでダークテーマ用スタイルを書く</li>
       <li>
         OS の設定（<code>prefers-color-scheme</code>）で自動切り替えされる仕組み
       </li>
       <li>ライト・ダーク両対応のカードを設計するコツ</li>
-    </ul>
-  </LessonPanel>
+  </LessonObjectives>
 
   <h2 class="text-xl font-semibold">1. dark: バリアントとは</h2>
   <p class="text-slate-700">
@@ -104,8 +104,7 @@ const meta = LESSONS.find((l) => l.slug === "modern/dark-mode")!;
     `}
   />
 
-  <LessonPanel tone="note" title="🧪 自分でやってみよう">
-    <ol class="list-inside list-decimal space-y-1 text-sm">
+  <TryItYourself>
       <li>OS のダークモード設定を切り替えて、Demo 1 のカードの配色が変わることを確認しましょう。</li>
       <li>
         Demo 1 のカードに <code>dark:shadow-slate-900/50</code> を追加すると、ダークモードでの影の色も調整できます。
@@ -113,6 +112,5 @@ const meta = LESSONS.find((l) => l.slug === "modern/dark-mode")!;
       <li>
         <code>dark:</code> なしで書かれた既存のデモ (例: typography レッスン) は、ダークモードでは読みにくくなります。<code> dark:text-slate-200 </code> を追加するとどう変わるか試してみましょう。
       </li>
-    </ol>
-  </LessonPanel>
+  </TryItYourself>
 </LessonLayout>

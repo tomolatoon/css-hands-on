@@ -1,16 +1,17 @@
----
+﻿---
 import LessonLayout from "@/layouts/LessonLayout.astro";
 import LessonPanel from "@/components/LessonPanel.astro";
+import LessonObjectives from "@/components/LessonObjectives.astro";
+import TryItYourself from "@/components/TryItYourself.astro";
 import DemoBlock from "@/components/DemoBlock.astro";
 import { html } from "@/lib/html";
-import { LESSONS } from "@/content/lessons";
+import { getLesson } from "@/content/lessons";
 
-const meta = LESSONS.find((l) => l.slug === "modern/responsive")!;
+const meta = getLesson("modern/responsive");
 ---
 
 <LessonLayout slug={meta.slug} title={meta.title} summary={meta.summary} chapter={meta.chapter}>
-  <LessonPanel tone="note" title="🎯 このレッスンで分かること">
-    <ul class="list-inside list-disc space-y-1 text-sm">
+  <LessonObjectives>
       <li>Tailwind の「モバイルファースト」という考え方</li>
       <li>
         <code>sm:</code> / <code>md:</code> / <code>lg:</code> / <code>xl:</code> のブレークポイント
@@ -18,8 +19,7 @@ const meta = LESSONS.find((l) => l.slug === "modern/responsive")!;
       <li>
         <code>flex-col md:flex-row</code> のような定番レスポンシブパターン
       </li>
-    </ul>
-  </LessonPanel>
+  </LessonObjectives>
 
   <h2 class="text-xl font-semibold">1. モバイルファーストとは</h2>
   <p class="text-slate-700">
@@ -118,8 +118,7 @@ const meta = LESSONS.find((l) => l.slug === "modern/responsive")!;
     `}
   />
 
-  <LessonPanel tone="note" title="🧪 自分でやってみよう">
-    <ol class="list-inside list-decimal space-y-1 text-sm">
+  <TryItYourself>
       <li>ブラウザの開発者ツール（F12）でデバイスエミュレーションをオンにし、iPhone と iPad の画面幅で Demo 2・3 がどう変わるか確認しましょう。</li>
       <li>
         Demo 3 の <code>lg:grid-cols-4</code> を <code>lg:grid-cols-3</code> に変えると、大画面でも 3 列になります。
@@ -127,6 +126,5 @@ const meta = LESSONS.find((l) => l.slug === "modern/responsive")!;
       <li>
         <code>md:hidden</code> を使うと「タブレット以上で隠す」要素を作れます。Demo 4 で試してみましょう。
       </li>
-    </ol>
-  </LessonPanel>
+  </TryItYourself>
 </LessonLayout>

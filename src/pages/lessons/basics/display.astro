@@ -1,16 +1,17 @@
----
+﻿---
 import LessonLayout from "@/layouts/LessonLayout.astro";
 import LessonPanel from "@/components/LessonPanel.astro";
+import LessonObjectives from "@/components/LessonObjectives.astro";
+import TryItYourself from "@/components/TryItYourself.astro";
 import DemoBlock from "@/components/DemoBlock.astro";
 import { html } from "@/lib/html";
-import { LESSONS } from "@/content/lessons";
+import { getLesson } from "@/content/lessons";
 
-const meta = LESSONS.find((l) => l.slug === "basics/display")!;
+const meta = getLesson("basics/display");
 ---
 
 <LessonLayout slug={meta.slug} title={meta.title} summary={meta.summary} chapter={meta.chapter}>
-  <LessonPanel tone="note" title="🎯 このレッスンで分かること">
-    <ul class="list-inside list-disc space-y-1 text-sm">
+  <LessonObjectives>
       <li>
         Tailwind の <code>block</code> / <code>inline</code> / <code>inline-block</code> の見た目と振る舞いの違い
       </li>
@@ -18,8 +19,7 @@ const meta = LESSONS.find((l) => l.slug === "basics/display")!;
       <li>
         <code>hidden</code>(<code>display: none</code>)と <code>invisible</code>(<code> visibility: hidden </code>)の違い
       </li>
-    </ul>
-  </LessonPanel>
+  </LessonObjectives>
 
   <h2 class="text-xl font-semibold">1. 3つの基本値を見比べる</h2>
   <p class="text-slate-700">
@@ -106,8 +106,7 @@ const meta = LESSONS.find((l) => l.slug === "basics/display")!;
     `}
   />
 
-  <LessonPanel tone="note" title="🧪 自分でやってみよう">
-    <ol class="list-inside list-decimal space-y-1 text-sm">
+  <TryItYourself>
       <li>
         DevTools で <code>② inline</code> の chip の <strong>Computed</strong> サイズを見て、
         <code>w-20</code>(=80px)が <strong> 無視されている </strong>こと(実際は中身ぶんの幅)を確認しよう。
@@ -123,6 +122,5 @@ const meta = LESSONS.find((l) => l.slug === "basics/display")!;
         ⚠ <strong>落とし穴</strong>: <code>hidden</code> を <code>inline-block</code> 等の他の <code> display:* </code>
         ユーティリティと同じ要素に混ぜると、生成 CSS の順序次第で 後の方が勝ってしまうことがあります(class 属性の並び順は無関係)。 レスポンシブで表示を切り替えるなら、<code> class="hidden md:inline-block" </code> のようにプレフィックスを使いましょう。
       </li>
-    </ol>
-  </LessonPanel>
+  </TryItYourself>
 </LessonLayout>

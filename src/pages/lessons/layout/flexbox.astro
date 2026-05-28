@@ -1,16 +1,17 @@
----
+﻿---
 import LessonLayout from "@/layouts/LessonLayout.astro";
 import LessonPanel from "@/components/LessonPanel.astro";
+import LessonObjectives from "@/components/LessonObjectives.astro";
+import TryItYourself from "@/components/TryItYourself.astro";
 import DemoBlock from "@/components/DemoBlock.astro";
 import { html } from "@/lib/html";
-import { LESSONS } from "@/content/lessons";
+import { getLesson } from "@/content/lessons";
 
-const meta = LESSONS.find((l) => l.slug === "layout/flexbox")!;
+const meta = getLesson("layout/flexbox");
 ---
 
 <LessonLayout slug={meta.slug} title={meta.title} summary={meta.summary} chapter={meta.chapter}>
-  <LessonPanel tone="note" title="🎯 このレッスンで分かること">
-    <ul class="list-inside list-disc space-y-1 text-sm">
+  <LessonObjectives>
       <li><code>flex</code> クラスで始まる1次元レイアウトの基礎</li>
       <li>
         横並び (<code>flex-row</code>) と縦並び (<code>flex-col</code>) の切り替え
@@ -19,8 +20,7 @@ const meta = LESSONS.find((l) => l.slug === "layout/flexbox")!;
         <code>justify-*</code> (主軸) と <code>items-*</code> (交差軸) での配置
       </li>
       <li>最強の余白管理 <code>gap</code></li>
-    </ul>
-  </LessonPanel>
+  </LessonObjectives>
 
   <h2 class="text-xl font-semibold">1. フレックスボックス(Flexbox)の基本</h2>
   <p class="text-slate-700">
@@ -118,8 +118,7 @@ const meta = LESSONS.find((l) => l.slug === "layout/flexbox")!;
     ※ <code>flex-1</code> は次のレッスンで解説しますが「均等に幅を分ける」魔法のクラスです。
   </p>
 
-  <LessonPanel tone="note" title="🧪 自分でやってみよう">
-    <ol class="list-inside list-decimal space-y-1 text-sm">
+  <TryItYourself>
       <li>
         Demo 2 の「Perfect Center」の親要素の <code>justify-center</code> を <code> justify-end </code> に変更してみましょう。右端に移動します。
       </li>
@@ -129,6 +128,5 @@ const meta = LESSONS.find((l) => l.slug === "layout/flexbox")!;
       <li>
         Demo 3 の <code>gap-4</code> を <code>gap-8</code> に変更して、隙間が広がることを確認しましょう。
       </li>
-    </ol>
-  </LessonPanel>
+  </TryItYourself>
 </LessonLayout>
