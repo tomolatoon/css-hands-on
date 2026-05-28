@@ -27,14 +27,16 @@ const meta = LESSONS.find((l) => l.slug === "modern/dark-mode")!;
 
   <DemoBlock
     title="🖼️ Demo: ライト / ダーク両対応カード"
-    markup={html`<div class="mx-auto max-w-xs rounded-xl border border-slate-200 bg-white p-5 shadow-md dark:border-slate-700 dark:bg-slate-800">
-      <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100">カードタイトル</h3>
-      <p class="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">OS をダークモードに切り替えると、このカードも自動的にダーク配色になります。</p>
-      <div class="mt-4 flex gap-2">
-        <button class="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400">アクション</button>
-        <button class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-700">キャンセル</button>
+    markup={html`
+      <div class="mx-auto max-w-xs rounded-xl border border-slate-200 bg-white p-5 shadow-md dark:border-slate-700 dark:bg-slate-800">
+        <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100">カードタイトル</h3>
+        <p class="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">OS をダークモードに切り替えると、このカードも自動的にダーク配色になります。</p>
+        <div class="mt-4 flex gap-2">
+          <button class="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400">アクション</button>
+          <button class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-700">キャンセル</button>
+        </div>
       </div>
-    </div>`}
+    `}
   />
 
   <h2 class="text-xl font-semibold">2. よく使う dark: のペア</h2>
@@ -42,40 +44,42 @@ const meta = LESSONS.find((l) => l.slug === "modern/dark-mode")!;
 
   <DemoBlock
     title="🖼️ Demo: ライト / ダークの定番カラーペア"
-    markup={html`<div class="space-y-3 rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
-      <div class="flex items-center justify-between">
-        <span class="text-sm text-slate-500 dark:text-slate-400">背景</span>
-        <div class="flex gap-2">
-          <div class="flex h-6 w-8 items-center justify-center rounded border border-slate-200 bg-white text-xs text-slate-400">L</div>
-          <div class="flex h-6 w-8 items-center justify-center rounded bg-slate-900 text-xs text-slate-300">D</div>
+    markup={html`
+      <div class="space-y-3 rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+        <div class="flex items-center justify-between">
+          <span class="text-sm text-slate-500 dark:text-slate-400">背景</span>
+          <div class="flex gap-2">
+            <div class="flex h-6 w-8 items-center justify-center rounded border border-slate-200 bg-white text-xs text-slate-400">L</div>
+            <div class="flex h-6 w-8 items-center justify-center rounded bg-slate-900 text-xs text-slate-300">D</div>
+          </div>
+          <code class="text-xs text-slate-600 dark:text-slate-300">bg-white dark:bg-slate-900</code>
         </div>
-        <code class="text-xs text-slate-600 dark:text-slate-300">bg-white dark:bg-slate-900</code>
-      </div>
-      <div class="flex items-center justify-between">
-        <span class="text-sm text-slate-500 dark:text-slate-400">カード背景</span>
-        <div class="flex gap-2">
-          <div class="flex h-6 w-8 items-center justify-center rounded border border-slate-200 bg-slate-50 text-xs text-slate-400">L</div>
-          <div class="flex h-6 w-8 items-center justify-center rounded bg-slate-800 text-xs text-slate-300">D</div>
+        <div class="flex items-center justify-between">
+          <span class="text-sm text-slate-500 dark:text-slate-400">カード背景</span>
+          <div class="flex gap-2">
+            <div class="flex h-6 w-8 items-center justify-center rounded border border-slate-200 bg-slate-50 text-xs text-slate-400">L</div>
+            <div class="flex h-6 w-8 items-center justify-center rounded bg-slate-800 text-xs text-slate-300">D</div>
+          </div>
+          <code class="text-xs text-slate-600 dark:text-slate-300"> bg-slate-50 dark:bg-slate-800 </code>
         </div>
-        <code class="text-xs text-slate-600 dark:text-slate-300">bg-slate-50 dark:bg-slate-800</code>
-      </div>
-      <div class="flex items-center justify-between">
-        <span class="text-sm text-slate-500 dark:text-slate-400">本文テキスト</span>
-        <div class="flex gap-2">
-          <div class="flex h-6 w-8 items-center justify-center rounded border border-slate-200 bg-white text-xs text-slate-700">Aa</div>
-          <div class="flex h-6 w-8 items-center justify-center rounded bg-slate-800 text-xs text-slate-100">Aa</div>
+        <div class="flex items-center justify-between">
+          <span class="text-sm text-slate-500 dark:text-slate-400">本文テキスト</span>
+          <div class="flex gap-2">
+            <div class="flex h-6 w-8 items-center justify-center rounded border border-slate-200 bg-white text-xs text-slate-700">Aa</div>
+            <div class="flex h-6 w-8 items-center justify-center rounded bg-slate-800 text-xs text-slate-100">Aa</div>
+          </div>
+          <code class="text-xs text-slate-600 dark:text-slate-300"> text-slate-700 dark:text-slate-200 </code>
         </div>
-        <code class="text-xs text-slate-600 dark:text-slate-300">text-slate-700 dark:text-slate-200</code>
-      </div>
-      <div class="flex items-center justify-between">
-        <span class="text-sm text-slate-500 dark:text-slate-400">補助テキスト</span>
-        <div class="flex gap-2">
-          <div class="flex h-6 w-8 items-center justify-center rounded border border-slate-200 bg-white text-xs text-slate-400">Aa</div>
-          <div class="flex h-6 w-8 items-center justify-center rounded bg-slate-800 text-xs text-slate-400">Aa</div>
+        <div class="flex items-center justify-between">
+          <span class="text-sm text-slate-500 dark:text-slate-400">補助テキスト</span>
+          <div class="flex gap-2">
+            <div class="flex h-6 w-8 items-center justify-center rounded border border-slate-200 bg-white text-xs text-slate-400">Aa</div>
+            <div class="flex h-6 w-8 items-center justify-center rounded bg-slate-800 text-xs text-slate-400">Aa</div>
+          </div>
+          <code class="text-xs text-slate-600 dark:text-slate-300"> text-slate-500 dark:text-slate-400 </code>
         </div>
-        <code class="text-xs text-slate-600 dark:text-slate-300">text-slate-500 dark:text-slate-400</code>
       </div>
-    </div>`}
+    `}
   />
 
   <h2 class="text-xl font-semibold">3. dark: と他のバリアントの組み合わせ</h2>
@@ -86,16 +90,18 @@ const meta = LESSONS.find((l) => l.slug === "modern/dark-mode")!;
 
   <DemoBlock
     title="🖼️ Demo: dark: + hover: の組み合わせ"
-    markup={html`<div class="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800">
-      <div class="cursor-pointer rounded-lg border border-slate-200 bg-white px-4 py-3 transition-colors hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-700 dark:hover:bg-slate-600">
-        <p class="text-sm font-medium text-slate-700 dark:text-slate-200">リスト項目 1</p>
-        <p class="text-xs text-slate-400 dark:text-slate-400">サブテキスト</p>
+    markup={html`
+      <div class="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800">
+        <div class="cursor-pointer rounded-lg border border-slate-200 bg-white px-4 py-3 transition-colors hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-700 dark:hover:bg-slate-600">
+          <p class="text-sm font-medium text-slate-700 dark:text-slate-200">リスト項目 1</p>
+          <p class="text-xs text-slate-400 dark:text-slate-400">サブテキスト</p>
+        </div>
+        <div class="cursor-pointer rounded-lg border border-slate-200 bg-white px-4 py-3 transition-colors hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-700 dark:hover:bg-slate-600">
+          <p class="text-sm font-medium text-slate-700 dark:text-slate-200">リスト項目 2</p>
+          <p class="text-xs text-slate-400 dark:text-slate-400">サブテキスト</p>
+        </div>
       </div>
-      <div class="cursor-pointer rounded-lg border border-slate-200 bg-white px-4 py-3 transition-colors hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-700 dark:hover:bg-slate-600">
-        <p class="text-sm font-medium text-slate-700 dark:text-slate-200">リスト項目 2</p>
-        <p class="text-xs text-slate-400 dark:text-slate-400">サブテキスト</p>
-      </div>
-    </div>`}
+    `}
   />
 
   <LessonPanel tone="note" title="🧪 自分でやってみよう">
@@ -105,7 +111,7 @@ const meta = LESSONS.find((l) => l.slug === "modern/dark-mode")!;
         Demo 1 のカードに <code>dark:shadow-slate-900/50</code> を追加すると、ダークモードでの影の色も調整できます。
       </li>
       <li>
-        <code>dark:</code> なしで書かれた既存のデモ (例: typography レッスン) は、ダークモードでは読みにくくなります。<code>dark:text-slate-200</code> を追加するとどう変わるか試してみましょう。
+        <code>dark:</code> なしで書かれた既存のデモ (例: typography レッスン) は、ダークモードでは読みにくくなります。<code> dark:text-slate-200 </code> を追加するとどう変わるか試してみましょう。
       </li>
     </ol>
   </LessonPanel>

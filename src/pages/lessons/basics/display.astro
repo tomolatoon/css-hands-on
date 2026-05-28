@@ -16,45 +16,47 @@ const meta = LESSONS.find((l) => l.slug === "basics/display")!;
       </li>
       <li>「<strong>整形コンテキスト</strong>」とは何か(BFC / IFC)</li>
       <li>
-        <code>hidden</code>(<code>display: none</code>)と <code>invisible</code>(<code>visibility: hidden</code>)の違い
+        <code>hidden</code>(<code>display: none</code>)と <code>invisible</code>(<code> visibility: hidden </code>)の違い
       </li>
     </ul>
   </LessonPanel>
 
   <h2 class="text-xl font-semibold">1. 3つの基本値を見比べる</h2>
   <p class="text-slate-700">
-    要素には「<strong>外側の振る舞い</strong>」(親の中でどう並ぶか)と 「<strong>内側の振る舞い</strong>」(子をどう並べるか)があります。 まずは Tailwind の「<strong>外側</strong>」を決める 3 つの基本クラスを見てみましょう。 箱の <strong>背景色が外形</strong>。<code>w-20</code>(= 80px)と <code>px-3 py-1.5</code> がどう効くかに注目。
+    要素には「<strong>外側の振る舞い</strong>」(親の中でどう並ぶか)と 「<strong> 内側の振る舞い </strong>」(子をどう並べるか)があります。 まずは Tailwind の「<strong>外側</strong>」を決める 3 つの基本クラスを見てみましょう。 箱の <strong>背景色が外形</strong>。<code>w-20</code>(= 80px)と <code> px-3 py-1.5 </code> がどう効くかに注目。
   </p>
 
   <DemoBlock
     title="🖼️ Demo: block / inline / inline-block を見比べる"
-    markup={html`<div class="space-y-4">
-      <div class="rounded-md border border-dashed border-slate-400 p-3">
-        <h3 class="mb-2 font-mono text-sm text-slate-500">① block：縦に積まれる。w-20 が効く</h3>
-        <span class="mb-1 block w-20 rounded bg-amber-200 px-3 py-1.5">A</span>
-        <span class="mb-1 block w-20 rounded bg-amber-200 px-3 py-1.5">B</span>
-        <span class="mb-1 block w-20 rounded bg-amber-200 px-3 py-1.5">C</span>
+    markup={html`
+      <div class="space-y-4">
+        <div class="rounded-md border border-dashed border-slate-400 p-3">
+          <h3 class="mb-2 font-mono text-sm text-slate-500">① block：縦に積まれる。w-20 が効く</h3>
+          <span class="mb-1 block w-20 rounded bg-amber-200 px-3 py-1.5">A</span>
+          <span class="mb-1 block w-20 rounded bg-amber-200 px-3 py-1.5">B</span>
+          <span class="mb-1 block w-20 rounded bg-amber-200 px-3 py-1.5">C</span>
+        </div>
+        <div class="rounded-md border border-dashed border-slate-400 p-3">
+          <h3 class="mb-2 font-mono text-sm text-slate-500">② inline：横に流れる。w-20 は無視される</h3>
+          <span class="inline w-20 rounded bg-amber-200 px-3 py-1.5">A</span>
+          <span class="inline w-20 rounded bg-amber-200 px-3 py-1.5">B</span>
+          <span class="inline w-20 rounded bg-amber-200 px-3 py-1.5">C</span>
+        </div>
+        <div class="rounded-md border border-dashed border-slate-400 p-3">
+          <h3 class="mb-2 font-mono text-sm text-slate-500">③ inline-block：横に並ぶ。かつ w-20 が効く</h3>
+          <span class="mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5">A</span>
+          <span class="mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5">B</span>
+          <span class="mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5">C</span>
+        </div>
       </div>
-      <div class="rounded-md border border-dashed border-slate-400 p-3">
-        <h3 class="mb-2 font-mono text-sm text-slate-500">② inline：横に流れる。w-20 は無視される</h3>
-        <span class="inline w-20 rounded bg-amber-200 px-3 py-1.5">A</span>
-        <span class="inline w-20 rounded bg-amber-200 px-3 py-1.5">B</span>
-        <span class="inline w-20 rounded bg-amber-200 px-3 py-1.5">C</span>
-      </div>
-      <div class="rounded-md border border-dashed border-slate-400 p-3">
-        <h3 class="mb-2 font-mono text-sm text-slate-500">③ inline-block：横に並ぶ。かつ w-20 が効く</h3>
-        <span class="mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5">A</span>
-        <span class="mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5">B</span>
-        <span class="mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5">C</span>
-      </div>
-    </div>`}
+    `}
   />
 
   <h2 class="text-xl font-semibold">2. 整形コンテキスト(Formatting Context)</h2>
   <p class="text-slate-700">
     要素同士が <strong>どう並ぶか</strong> は、それを取り囲んでいる「整形コンテキスト」によって決まります。
-    <br />・<code>block</code> 同士は <strong>BFC(ブロック整形コンテキスト)</strong>の中で縦に積まれる
-    <br />・<code>inline</code> 要素は <strong>IFC(インライン整形コンテキスト)</strong>の中で横に流れる
+    <br />・<code>block</code> 同士は <strong> BFC(ブロック整形コンテキスト) </strong>の中で縦に積まれる
+    <br />・<code>inline</code> 要素は <strong> IFC(インライン整形コンテキスト) </strong>の中で横に流れる
     <br />・<code>flex</code> / <code>grid</code> は別種の整形コンテキスト
     <br />これを理解すると「なぜここで横並びにならないんだ…」が説明できるようになります。
   </p>
@@ -64,44 +66,62 @@ const meta = LESSONS.find((l) => l.slug === "basics/display")!;
   </h2>
   <p class="text-slate-700">
     Tailwind には 2 種類の「見えなくする」方法があります。
-    <strong><code>hidden</code></strong>(<code>display: none</code>)は要素を <strong>レイアウトからも消し去り</strong>、
-    <strong><code>invisible</code></strong>(<code>visibility: hidden</code>)は <strong>場所を確保したまま</strong>透明にします。
+    <strong><code>hidden</code></strong>(<code>display: none</code>)は要素を <strong> レイアウトからも消し去り </strong>、
+    <strong><code>invisible</code></strong>(<code>visibility: hidden</code>)は <strong> 場所を確保したまま </strong>透明にします。
   </p>
 
   <DemoBlock
     title="🖼️ Demo: 「見えない」の 2 種類"
-    markup={html`<div class="space-y-3">
-      <div class="rounded border border-slate-300 bg-slate-50 p-1.5">
-        <span class="mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5">前</span>
-        <span class="hidden">none</span>
-        <span class="mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5">後</span>
+    markup={html`
+      <div class="space-y-3">
+        <div class="rounded border border-slate-300 bg-slate-50 p-1.5">
+          <span class="mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5">前</span>
+          <span class="hidden">none</span>
+          <span class="mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5">後</span>
+        </div>
+        <p class="text-xs text-slate-500">
+          ↑
+          <code>hidden</code>
+          (
+          <code>display:none</code>
+          )は
+          <strong>箱ごと消える</strong>
+          (隙間なし)
+        </p>
+        <div class="rounded border border-slate-300 bg-slate-50 p-1.5">
+          <span class="mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5">前</span>
+          <span class="invisible mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5"> hidden </span>
+          <span class="mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5">後</span>
+        </div>
+        <p class="text-xs text-slate-500">
+          ↑
+          <code>invisible</code>
+          (
+          <code>visibility:hidden</code>
+          )は
+          <strong>箱は残る</strong>
+          (隙間あり)
+        </p>
       </div>
-      <p class="text-xs text-slate-500">↑ <code>hidden</code>(<code>display:none</code>)は<strong>箱ごと消える</strong>(隙間なし)</p>
-      <div class="rounded border border-slate-300 bg-slate-50 p-1.5">
-        <span class="mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5">前</span>
-        <span class="invisible mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5">hidden</span>
-        <span class="mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5">後</span>
-      </div>
-      <p class="text-xs text-slate-500">↑ <code>invisible</code>(<code>visibility:hidden</code>)は<strong>箱は残る</strong>(隙間あり)</p>
-    </div>`}
+    `}
   />
 
   <LessonPanel tone="note" title="🧪 自分でやってみよう">
     <ol class="list-inside list-decimal space-y-1 text-sm">
       <li>
         DevTools で <code>② inline</code> の chip の <strong>Computed</strong> サイズを見て、
-        <code>w-20</code>(=80px)が <strong>無視されている</strong>こと(実際は中身ぶんの幅)を確認しよう。
+        <code>w-20</code>(=80px)が <strong> 無視されている </strong>こと(実際は中身ぶんの幅)を確認しよう。
       </li>
       <li>
-        アクセシビリティ的には、<code>hidden</code>(<code>display:none</code>)はスクリーンリーダーからも<strong>消える</strong>。 フォーカス可能要素を隠す場合は注意が必要(代わりに <code>sr-only</code> や
+        アクセシビリティ的には、<code>hidden</code>(<code> display:none </code>)はスクリーンリーダーからも<strong>消える</strong>。 フォーカス可能要素を隠す場合は注意が必要(代わりに <code>sr-only</code> や
         <code>aria-hidden</code> を検討)。
       </li>
       <li>
         他にも <code>flex</code>, <code>grid</code>, <code>flow-root</code>, <code>contents</code> など面白い display 値があります。 次回以降のレッスンで触れていきます。
       </li>
       <li>
-        ⚠ <strong>落とし穴</strong>: <code>hidden</code> を <code>inline-block</code> 等の他の <code>display:*</code>
-        ユーティリティと同じ要素に混ぜると、生成 CSS の順序次第で 後の方が勝ってしまうことがあります(class 属性の並び順は無関係)。 レスポンシブで表示を切り替えるなら、<code>class="hidden md:inline-block"</code> のようにプレフィックスを使いましょう。
+        ⚠ <strong>落とし穴</strong>: <code>hidden</code> を <code>inline-block</code> 等の他の <code> display:* </code>
+        ユーティリティと同じ要素に混ぜると、生成 CSS の順序次第で 後の方が勝ってしまうことがあります(class 属性の並び順は無関係)。 レスポンシブで表示を切り替えるなら、<code> class="hidden md:inline-block" </code> のようにプレフィックスを使いましょう。
       </li>
     </ol>
   </LessonPanel>

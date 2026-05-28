@@ -23,49 +23,51 @@ const meta = LESSONS.find((l) => l.slug === "basics/colors-and-backgrounds")!;
 
   <h2 class="text-xl font-semibold">1. カラーパレットとシェード</h2>
   <p class="text-slate-700">
-    Tailwind のカラーパレットは <code>slate</code> / <code>red</code> / <code>blue</code> / <code>emerald</code> など約 20 系統の色を持ちます。 各色には <code>50</code>（最も薄い）〜 <code>950</code>（最も濃い）のシェードが用意されています。 色名とシェード番号を組み合わせて <code>bg-sky-200</code>、<code>bg-sky-600</code> のように使います。
+    Tailwind のカラーパレットは <code>slate</code> / <code>red</code> / <code>blue</code> / <code> emerald </code> など約 20 系統の色を持ちます。 各色には <code>50</code>（最も薄い）〜 <code> 950 </code>（最も濃い）のシェードが用意されています。 色名とシェード番号を組み合わせて <code> bg-sky-200 </code>、<code>bg-sky-600</code> のように使います。
   </p>
 
   <DemoBlock
     title="🖼️ Demo: シェードの違い（sky 系）"
-    markup={html`<div class="flex flex-wrap gap-2 rounded-lg border border-slate-200 bg-slate-50 p-4">
-      <div class="flex flex-col items-center gap-1">
-        <div class="h-12 w-12 rounded border border-slate-200 bg-sky-100"></div>
-        <span class="text-xs text-slate-500">100</span>
+    markup={html`
+      <div class="flex flex-wrap gap-2 rounded-lg border border-slate-200 bg-slate-50 p-4">
+        <div class="flex flex-col items-center gap-1">
+          <div class="h-12 w-12 rounded border border-slate-200 bg-sky-100"></div>
+          <span class="text-xs text-slate-500">100</span>
+        </div>
+        <div class="flex flex-col items-center gap-1">
+          <div class="h-12 w-12 rounded border border-slate-200 bg-sky-200"></div>
+          <span class="text-xs text-slate-500">200</span>
+        </div>
+        <div class="flex flex-col items-center gap-1">
+          <div class="h-12 w-12 rounded bg-sky-300"></div>
+          <span class="text-xs text-slate-500">300</span>
+        </div>
+        <div class="flex flex-col items-center gap-1">
+          <div class="h-12 w-12 rounded bg-sky-400"></div>
+          <span class="text-xs text-slate-500">400</span>
+        </div>
+        <div class="flex flex-col items-center gap-1">
+          <div class="h-12 w-12 rounded bg-sky-500"></div>
+          <span class="text-xs text-slate-500">500</span>
+        </div>
+        <div class="flex flex-col items-center gap-1">
+          <div class="h-12 w-12 rounded bg-sky-600"></div>
+          <span class="text-xs text-slate-500">600</span>
+        </div>
+        <div class="flex flex-col items-center gap-1">
+          <div class="h-12 w-12 rounded bg-sky-700"></div>
+          <span class="text-xs text-slate-500">700</span>
+        </div>
+        <div class="flex flex-col items-center gap-1">
+          <div class="h-12 w-12 rounded bg-sky-800"></div>
+          <span class="text-xs text-slate-500">800</span>
+        </div>
+        <div class="flex flex-col items-center gap-1">
+          <div class="h-12 w-12 rounded bg-sky-900"></div>
+          <span class="text-xs text-slate-500">900</span>
+        </div>
       </div>
-      <div class="flex flex-col items-center gap-1">
-        <div class="h-12 w-12 rounded border border-slate-200 bg-sky-200"></div>
-        <span class="text-xs text-slate-500">200</span>
-      </div>
-      <div class="flex flex-col items-center gap-1">
-        <div class="h-12 w-12 rounded bg-sky-300"></div>
-        <span class="text-xs text-slate-500">300</span>
-      </div>
-      <div class="flex flex-col items-center gap-1">
-        <div class="h-12 w-12 rounded bg-sky-400"></div>
-        <span class="text-xs text-slate-500">400</span>
-      </div>
-      <div class="flex flex-col items-center gap-1">
-        <div class="h-12 w-12 rounded bg-sky-500"></div>
-        <span class="text-xs text-slate-500">500</span>
-      </div>
-      <div class="flex flex-col items-center gap-1">
-        <div class="h-12 w-12 rounded bg-sky-600"></div>
-        <span class="text-xs text-slate-500">600</span>
-      </div>
-      <div class="flex flex-col items-center gap-1">
-        <div class="h-12 w-12 rounded bg-sky-700"></div>
-        <span class="text-xs text-slate-500">700</span>
-      </div>
-      <div class="flex flex-col items-center gap-1">
-        <div class="h-12 w-12 rounded bg-sky-800"></div>
-        <span class="text-xs text-slate-500">800</span>
-      </div>
-      <div class="flex flex-col items-center gap-1">
-        <div class="h-12 w-12 rounded bg-sky-900"></div>
-        <span class="text-xs text-slate-500">900</span>
-      </div>
-    </div>`}
+    `}
   />
 
   <h2 class="text-xl font-semibold">2. 透明度付きカラー（/ 記法）</h2>
@@ -76,32 +78,34 @@ const meta = LESSONS.find((l) => l.slug === "basics/colors-and-backgrounds")!;
 
   <DemoBlock
     title="🖼️ Demo: 透明度付き背景"
-    markup={html`<div class="relative overflow-hidden rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 p-4">
-      <p class="mb-3 text-sm font-semibold text-white">背景の上に重ねたオーバーレイ</p>
-      <div class="flex gap-3">
-        <div class="flex-1 rounded-lg bg-white/10 p-3 text-center">
-          <p class="text-xs font-medium text-white">white/10</p>
-          <p class="mt-1 text-xs text-white/60">10%</p>
-        </div>
-        <div class="flex-1 rounded-lg bg-white/25 p-3 text-center">
-          <p class="text-xs font-medium text-white">white/25</p>
-          <p class="mt-1 text-xs text-white/60">25%</p>
-        </div>
-        <div class="flex-1 rounded-lg bg-white/50 p-3 text-center">
-          <p class="text-xs font-medium text-white">white/50</p>
-          <p class="mt-1 text-xs text-white/60">50%</p>
-        </div>
-        <div class="flex-1 rounded-lg bg-white/75 p-3 text-center">
-          <p class="text-xs font-medium text-slate-800">white/75</p>
-          <p class="mt-1 text-xs text-slate-500">75%</p>
+    markup={html`
+      <div class="relative overflow-hidden rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 p-4">
+        <p class="mb-3 text-sm font-semibold text-white">背景の上に重ねたオーバーレイ</p>
+        <div class="flex gap-3">
+          <div class="flex-1 rounded-lg bg-white/10 p-3 text-center">
+            <p class="text-xs font-medium text-white">white/10</p>
+            <p class="mt-1 text-xs text-white/60">10%</p>
+          </div>
+          <div class="flex-1 rounded-lg bg-white/25 p-3 text-center">
+            <p class="text-xs font-medium text-white">white/25</p>
+            <p class="mt-1 text-xs text-white/60">25%</p>
+          </div>
+          <div class="flex-1 rounded-lg bg-white/50 p-3 text-center">
+            <p class="text-xs font-medium text-white">white/50</p>
+            <p class="mt-1 text-xs text-white/60">50%</p>
+          </div>
+          <div class="flex-1 rounded-lg bg-white/75 p-3 text-center">
+            <p class="text-xs font-medium text-slate-800">white/75</p>
+            <p class="mt-1 text-xs text-slate-500">75%</p>
+          </div>
         </div>
       </div>
-    </div>`}
+    `}
   />
 
   <h2 class="text-xl font-semibold">3. グラデーション</h2>
   <p class="text-slate-700">
-    <code>bg-gradient-to-{`{方向}`}</code> でグラデーションの向きを指定し、<code>from-*</code> と <code>to-*</code> で開始・終了色を決めます。 中間色を追加したい場合は <code>via-*</code> を使います。
+    <code>bg-gradient-to-{`{方向}`}</code> でグラデーションの向きを指定し、<code>from-*</code> と <code> to-* </code> で開始・終了色を決めます。 中間色を追加したい場合は <code>via-*</code> を使います。
   </p>
   <ul class="list-inside list-disc space-y-1 text-sm text-slate-700">
     <li>
@@ -112,17 +116,19 @@ const meta = LESSONS.find((l) => l.slug === "basics/colors-and-backgrounds")!;
 
   <DemoBlock
     title="🖼️ Demo: グラデーションのパターン"
-    markup={html`<div class="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
-      <div class="flex h-14 items-center rounded-lg bg-gradient-to-r from-pink-500 to-orange-400 px-4">
-        <span class="text-sm font-semibold text-white">from-pink-500 to-orange-400 (右方向)</span>
+    markup={html`
+      <div class="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
+        <div class="flex h-14 items-center rounded-lg bg-gradient-to-r from-pink-500 to-orange-400 px-4">
+          <span class="text-sm font-semibold text-white">from-pink-500 to-orange-400 (右方向)</span>
+        </div>
+        <div class="flex h-14 items-center rounded-lg bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-500 px-4">
+          <span class="text-sm font-semibold text-white"> from-emerald-400 via-cyan-400 to-blue-500 (中間色あり) </span>
+        </div>
+        <div class="flex h-14 items-center rounded-lg bg-gradient-to-br from-violet-600 to-indigo-400 px-4">
+          <span class="text-sm font-semibold text-white"> from-violet-600 to-indigo-400 (右下方向) </span>
+        </div>
       </div>
-      <div class="flex h-14 items-center rounded-lg bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-500 px-4">
-        <span class="text-sm font-semibold text-white">from-emerald-400 via-cyan-400 to-blue-500 (中間色あり)</span>
-      </div>
-      <div class="flex h-14 items-center rounded-lg bg-gradient-to-br from-violet-600 to-indigo-400 px-4">
-        <span class="text-sm font-semibold text-white">from-violet-600 to-indigo-400 (右下方向)</span>
-      </div>
-    </div>`}
+    `}
   />
 
   <LessonPanel tone="note" title="🧪 自分でやってみよう">
@@ -134,7 +140,7 @@ const meta = LESSONS.find((l) => l.slug === "basics/colors-and-backgrounds")!;
         Demo 2 の <code>bg-white/50</code> を <code>bg-black/30</code> に変えると、暗いオーバーレイが作れます。
       </li>
       <li>
-        Demo 3 の最後のグラデーションで <code>to-br</code> を <code>to-t</code>（上方向）に変えると向きが反転します。確認してみましょう。
+        Demo 3 の最後のグラデーションで <code>to-br</code> を <code> to-t </code>（上方向）に変えると向きが反転します。確認してみましょう。
       </li>
     </ol>
   </LessonPanel>

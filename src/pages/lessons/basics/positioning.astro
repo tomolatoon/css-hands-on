@@ -26,19 +26,23 @@ const meta = LESSONS.find((l) => l.slug === "basics/positioning")!;
     HTMLの要素は通常、上から下へ順番に並んでいきます（<code>static</code>）。 しかし、アイコンを画像の右上に重ねたり、ツールチップを浮かせて表示したりしたい場合は、「配置（Positioning）」を変更する必要があります。
   </p>
   <p class="text-slate-700">
-    最もよく使うテクニックが、<strong>親要素に <code>relative</code> を指定し、子要素に <code>absolute</code> を指定する</strong>方法です。 これにより、子要素は「親要素の枠を基準として」自由な位置（top, right, bottom, left）に動かせるようになります。
+    最もよく使うテクニックが、<strong>
+      親要素に <code>relative</code> を指定し、子要素に <code>absolute</code> を指定する
+    </strong>方法です。 これにより、子要素は「親要素の枠を基準として」自由な位置（top, right, bottom, left）に動かせるようになります。
   </p>
 
   <DemoBlock
     title="🖼️ Demo: relativeな親の中でのabsolute配置"
-    markup={html`<!-- 親要素に relative を指定 -->
+    markup={html`
+      <!-- 親要素に relative を指定 -->
       <div class="relative w-full max-w-sm rounded-lg border border-slate-300 bg-slate-100 p-6">
         <p class="text-slate-600">プロフィールカード</p>
         <h3 class="text-lg font-bold">山田 太郎</h3>
 
         <!-- 子要素に absolute を指定し、右上 (top-0, right-0) に配置 -->
         <span class="absolute top-2 right-2 rounded-full bg-red-500 px-2 py-1 text-xs font-bold text-white shadow"> NEW </span>
-      </div>`}
+      </div>
+    `}
   />
 
   <p class="text-sm text-slate-500">
@@ -48,22 +52,26 @@ const meta = LESSONS.find((l) => l.slug === "basics/positioning")!;
 
   <h2 class="text-xl font-semibold">2. 画面に固定する fixed</h2>
   <p class="text-slate-700">
-    <code>fixed</code> は <code>absolute</code> と似ていますが、基準となるのが「親要素」ではなく<strong>「ブラウザのウィンドウ（Viewport）」</strong>になります。 スクロールしても常に同じ場所に留まり続けるため、ヘッダーや「トップへ戻る」ボタン、モーダルウィンドウの背景などによく使われます。
+    <code>fixed</code> は <code>absolute</code> と似ていますが、基準となるのが「親要素」ではなく<strong> 「ブラウザのウィンドウ（Viewport）」 </strong>になります。 スクロールしても常に同じ場所に留まり続けるため、ヘッダーや「トップへ戻る」ボタン、モーダルウィンドウの背景などによく使われます。
   </p>
 
   <DemoBlock
     title="🖼️ Demo: 右下に固定されるフローティングボタン（疑似）"
-    markup={html`<div class="relative h-48 overflow-hidden rounded-lg border border-slate-300">
-      <div class="h-full overflow-y-auto bg-slate-100">
-        <div class="h-96 bg-gradient-to-b from-slate-50 to-slate-200 p-4">
-          (スクロール可能な領域) <br /><br />
-          通常 fixed は画面全体に対して固定されますが、このデモでは iframe や特定コンテキスト内での挙動をシミュレートしています。
+    markup={html`
+      <div class="relative h-48 overflow-hidden rounded-lg border border-slate-300">
+        <div class="h-full overflow-y-auto bg-slate-100">
+          <div class="h-96 bg-gradient-to-b from-slate-50 to-slate-200 p-4">
+            (スクロール可能な領域)
+            <br />
+            <br />
+            通常 fixed は画面全体に対して固定されますが、このデモでは iframe や特定コンテキスト内での挙動をシミュレートしています。
+          </div>
         </div>
-      </div>
 
-      <!-- fixed クラスを使うと画面の特定の場所に固定されます（ここでは absolute で代用して右下に配置） -->
-      <button class="absolute right-4 bottom-4 flex h-12 w-12 items-center justify-center rounded-full bg-brand-600 text-2xl text-white shadow-lg transition-colors hover:bg-brand-700">+</button>
-    </div>`}
+        <!-- fixed クラスを使うと画面の特定の場所に固定されます（ここでは absolute で代用して右下に配置） -->
+        <button class="absolute right-4 bottom-4 flex h-12 w-12 items-center justify-center rounded-full bg-brand-600 text-2xl text-white shadow-lg transition-colors hover:bg-brand-700">+</button>
+      </div>
+    `}
   />
   <p class="text-xs text-slate-500">
     ※ 実際の開発で <code>fixed bottom-4 right-4</code> と書くと、ページ全体の右下に固定されます。
@@ -71,31 +79,33 @@ const meta = LESSONS.find((l) => l.slug === "basics/positioning")!;
 
   <h2 class="text-xl font-semibold">3. スクロールで追従する sticky</h2>
   <p class="text-slate-700">
-    <code>sticky</code> は、最初は通常の要素として配置されますが、画面をスクロールして要素が指定した位置（例：<code>top-0</code>）に到達すると、そこから<strong>画面に張り付いて（固定されて）動かなくなる</strong>という面白いプロパティです。 テーブルの見出し（th）や、ブログの目次などによく使われます。
+    <code>sticky</code> は、最初は通常の要素として配置されますが、画面をスクロールして要素が指定した位置（例：<code> top-0 </code>）に到達すると、そこから<strong> 画面に張り付いて（固定されて）動かなくなる </strong>という面白いプロパティです。 テーブルの見出し（th）や、ブログの目次などによく使われます。
   </p>
 
   <DemoBlock
     title="🖼️ Demo: スクロールすると途中で張り付く sticky"
-    markup={html`<div class="h-48 overflow-y-auto rounded-lg border border-slate-300 bg-slate-100">
-      <div class="h-[400px] p-4">
-        <p class="mb-4 text-slate-600">下にスクロールしてみてください ↓</p>
+    markup={html`
+      <div class="h-48 overflow-y-auto rounded-lg border border-slate-300 bg-slate-100">
+        <div class="h-[400px] p-4">
+          <p class="mb-4 text-slate-600">下にスクロールしてみてください ↓</p>
 
-        <!-- sticky と top-0 で、親要素の上端に到達した時点で固定される -->
-        <div class="text-brand-800 border-brand-200 sticky top-0 rounded-md border bg-brand-100 p-3 font-bold shadow-sm">📍 スクロールしてもここは張り付きます (sticky top-0)</div>
+          <!-- sticky と top-0 で、親要素の上端に到達した時点で固定される -->
+          <div class="text-brand-800 border-brand-200 sticky top-0 rounded-md border bg-brand-100 p-3 font-bold shadow-sm">📍 スクロールしてもここは張り付きます (sticky top-0)</div>
 
-        <p class="mt-4 text-slate-600">この親要素（スクロールコンテナ）の領域が終わると、一緒にスクロールされて消えていきます。</p>
+          <p class="mt-4 text-slate-600">この親要素（スクロールコンテナ）の領域が終わると、一緒にスクロールされて消えていきます。</p>
+        </div>
       </div>
-    </div>`}
+    `}
   />
 
   <LessonPanel tone="note" title="🧪 自分でやってみよう">
     <ol class="list-inside list-decimal space-y-1 text-sm">
       <li>
-        Demo 1 の <code>top-2 right-2</code> を <code>-top-2 -right-2</code>（マイナスの値）に変更して、バッジが親の枠から半分はみ出すようにしてみましょう。Tailwindでは頭に
+        Demo 1 の <code>top-2 right-2</code> を <code> -top-2 -right-2 </code>（マイナスの値）に変更して、バッジが親の枠から半分はみ出すようにしてみましょう。Tailwindでは頭に
         <code>-</code> をつけるとマイナスになります。
       </li>
       <li>
-        <code>inset-0</code> という便利なクラスがあります。これは <code>top-0 right-0 bottom-0 left-0</code> の省略形です。<code>absolute inset-0 bg-slate-900/50</code> を親要素に入れると、要素全体を覆うオーバーレイ（半透明の黒）が作れることを確認しましょう。
+        <code>inset-0</code> という便利なクラスがあります。これは <code> top-0 right-0 bottom-0 left-0 </code> の省略形です。<code>absolute inset-0 bg-slate-900/50</code> を親要素に入れると、要素全体を覆うオーバーレイ（半透明の黒）が作れることを確認しましょう。
       </li>
     </ol>
   </LessonPanel>

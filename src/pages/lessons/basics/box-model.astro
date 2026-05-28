@@ -15,7 +15,7 @@ const meta = LESSONS.find((l) => l.slug === "basics/box-model")!;
         全ての要素は <strong>content / padding / border / margin</strong> という入れ子の箱で出来ている
       </li>
       <li>
-        <code>w-*</code>(<code>width</code>)は何の幅を指すか?それを変える <code>box-content</code> / <code>box-border</code>
+        <code>w-*</code>(<code>width</code>)は何の幅を指すか?それを変える <code>box-content</code> / <code> box-border </code>
       </li>
       <li>margin が「相殺(collapsing)」する不思議な挙動</li>
     </ul>
@@ -28,66 +28,74 @@ const meta = LESSONS.find((l) => l.slug === "basics/box-model")!;
     <strong>border</strong>(枠線)→ <strong>margin</strong>(外側余白)。 DevTools の Computed タブで色分けされて表示されるあれです。
   </p>
   <p class="text-slate-700">
-    下のデモでは、入れ子のdivでごまかさず、<strong>ひとつの要素に実際の margin・border・padding を設定</strong>しています。 DevTools（検証ツール）でおなじみの色分け（外側から <span class="rounded bg-red-200 px-1">margin(薄い赤)</span> / <span class="rounded bg-yellow-300 px-1">border(黄)</span> / <span class="rounded bg-green-200 px-1">padding(緑)</span> / <span class="rounded bg-blue-300 px-1">content(青)</span>）に合わせて色を付けています。 DevToolsで中央の箱を選択して、リアルなボックスモデルと見比べてみてください。
+    下のデモでは、入れ子のdivでごまかさず、<strong> ひとつの要素に実際の margin・border・padding を設定 </strong>しています。 DevTools（検証ツール）でおなじみの色分け（外側から <span class="rounded bg-red-200 px-1"> margin(薄い赤) </span> / <span class="rounded bg-yellow-300 px-1">border(黄)</span> / <span class="rounded bg-green-200 px-1"> padding(緑) </span> / <span class="rounded bg-blue-300 px-1"> content(青) </span>）に合わせて色を付けています。 DevToolsで中央の箱を選択して、リアルなボックスモデルと見比べてみてください。
   </p>
 
   <DemoBlock
     title="🖼️ Demo: DevToolsカラーで実際のボックスモデルを確認"
-    markup={html`<div class="max-w-[480px] border border-dashed border-red-400 bg-red-200">
-      <!-- ここが実際の margin / border / padding を持つ要素 -->
-      <div class="m-6 border-[12px] border-yellow-300 bg-green-200 p-6">
-        <!-- content領域だけを青く塗るための内側の箱 -->
-        <div class="rounded-sm bg-blue-300 py-3 text-center font-bold text-slate-800">content</div>
+    markup={html`
+      <div class="max-w-[480px] border border-dashed border-red-400 bg-red-200">
+        <!-- ここが実際の margin / border / padding を持つ要素 -->
+        <div class="m-6 border-[12px] border-yellow-300 bg-green-200 p-6">
+          <!-- content領域だけを青く塗るための内側の箱 -->
+          <div class="rounded-sm bg-blue-300 py-3 text-center font-bold text-slate-800">content</div>
+        </div>
       </div>
-    </div>`}
+    `}
   />
 
   <h2 class="text-xl font-semibold">
     2. <code>box-sizing</code>：幅は何を指すか
   </h2>
   <p class="text-slate-700">
-    デフォルトの CSS では <code>w-[200px]</code> は <strong>中身だけ</strong>の 200px です(<code>box-content</code>)。 padding と border はその外側に追加され、実際の見た目は <strong>200px より大きく</strong>なります。
-    <br />一方 <code>box-border</code> なら、padding / border を <strong>含めた</strong>サイズが 200px。 Tailwind はベースCSS(Preflight)によって全要素を <code>box-border</code> にリセットしています。 なので、<strong>明示的に <code>box-content</code> を指定しない限り content-box にはなりません</strong>。
+    デフォルトの CSS では <code>w-[200px]</code> は <strong>中身だけ</strong>の 200px です(<code> box-content </code>)。 padding と border はその外側に追加され、実際の見た目は <strong> 200px より大きく </strong>なります。
+    <br />一方 <code>box-border</code> なら、padding / border を <strong>含めた</strong>サイズが 200px。 Tailwind はベースCSS(Preflight)によって全要素を <code>box-border</code> にリセットしています。 なので、<strong>
+      明示的に <code>box-content</code> を指定しない限り content-box にはなりません
+    </strong>。
   </p>
 
   <DemoBlock
     title="🖼️ Demo: 同じ w-[200px] / p-4 / border-4 でも box-sizing で大きさが違う"
-    markup={html`<div class="flex flex-wrap gap-4">
-      <div>
-        <p class="mb-1 text-xs text-slate-500">box-content(content-box)</p>
-        <div class="box-content w-[200px] border-4 border-blue-500 bg-blue-50 p-4 text-sm">200 + 16×2 + 4×2 = 240px</div>
+    markup={html`
+      <div class="flex flex-wrap gap-4">
+        <div>
+          <p class="mb-1 text-xs text-slate-500">box-content(content-box)</p>
+          <div class="box-content w-[200px] border-4 border-blue-500 bg-blue-50 p-4 text-sm">200 + 16×2 + 4×2 = 240px</div>
+        </div>
+        <div>
+          <p class="mb-1 text-xs text-slate-500">box-border(border-box)</p>
+          <div class="box-border w-[200px] border-4 border-blue-500 bg-blue-50 p-4 text-sm">中身が縮んで合計 200px に収まる</div>
+        </div>
       </div>
-      <div>
-        <p class="mb-1 text-xs text-slate-500">box-border(border-box)</p>
-        <div class="box-border w-[200px] border-4 border-blue-500 bg-blue-50 p-4 text-sm">中身が縮んで合計 200px に収まる</div>
-      </div>
-    </div>`}
+    `}
   />
 
   <h2 class="text-xl font-semibold">3. margin の相殺(collapse)</h2>
   <p class="text-slate-700">
-    縦に並んだ要素同士の <strong>上下 margin は重なって大きい方だけ</strong>が採用されます。 たとえば下が <code>mb-8</code>(32px)、上が <code>mt-4</code>(16px)なら、 合計 48px ではなく <strong>32px</strong>になります。これは「縦の margin だけ」の挙動。
+    縦に並んだ要素同士の <strong>上下 margin は重なって大きい方だけ</strong>が採用されます。 たとえば下が <code>mb-8</code>(32px)、上が <code>mt-4</code>(16px)なら、 合計 48px ではなく <strong> 32px </strong>になります。これは「縦の margin だけ」の挙動。
   </p>
 
   <DemoBlock
     title="🖼️ Demo: mb-8(32px) + mt-4(16px) = 48 にならず 32 になる"
-    markup={html`<div class="border border-dashed border-slate-400 bg-slate-50">
-      <div class="mb-8 bg-amber-300 p-2">上のブロック (mb-8 = margin-bottom: 32px)</div>
-      <div class="mt-4 bg-sky-300 p-2">下のブロック (mt-4 = margin-top: 16px)</div>
-    </div>`}
+    markup={html`
+      <div class="border border-dashed border-slate-400 bg-slate-50">
+        <div class="mb-8 bg-amber-300 p-2">上のブロック (mb-8 = margin-bottom: 32px)</div>
+        <div class="mt-4 bg-sky-300 p-2">下のブロック (mt-4 = margin-top: 16px)</div>
+      </div>
+    `}
   />
   <p class="text-xs text-slate-500">※ 隙間に物差しを当てると、48px ではなく 32px しかない。</p>
 
   <LessonPanel tone="note" title="🧪 自分でやってみよう">
     <ol class="list-inside list-decimal space-y-1 text-sm">
       <li>
-        2つのブロックの間に「枠線のある親 div」や「padding がある親」を挟むと、 相殺は<strong>起きなくなる</strong>(<code>border</code> や <code>p-*</code> を親に追加して試そう)。
+        2つのブロックの間に「枠線のある親 div」や「padding がある親」を挟むと、 相殺は<strong> 起きなくなる </strong>(<code>border</code> や <code>p-*</code> を親に追加して試そう)。
       </li>
       <li>
         Flex / Grid のアイテム間では、margin は<strong>そもそも相殺しない</strong>。 モダンなレイアウト(<code>flex</code> / <code>grid</code>)で margin 相殺をあまり見ないのはこのため。
       </li>
       <li>
-        Demo 2 の最初の box の合計サイズを DevTools で計測してみよう。 Computed タブの「box model」セクションで <code>content: 200 × ?</code> / <code>padding: 16</code> / <code>border: 4</code> が一目で分かる。
+        Demo 2 の最初の box の合計サイズを DevTools で計測してみよう。 Computed タブの「box model」セクションで <code>content: 200 × ?</code> / <code>padding: 16</code> / <code> border: 4 </code> が一目で分かる。
       </li>
     </ol>
   </LessonPanel>

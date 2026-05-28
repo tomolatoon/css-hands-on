@@ -28,25 +28,27 @@ const meta = LESSONS.find((l) => l.slug === "expression/animation")!;
 
   <DemoBlock
     title="🖼️ Demo: animate-spin でローディングスピナー"
-    markup={html`<div class="flex flex-wrap items-center justify-center gap-8 rounded-lg bg-slate-50 p-8">
-      <!-- シンプルなスピナー -->
-      <div class="flex flex-col items-center gap-3">
-        <div class="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-blue-600"></div>
-        <span class="text-xs text-slate-500">円弧スピナー</span>
-      </div>
+    markup={html`
+      <div class="flex flex-wrap items-center justify-center gap-8 rounded-lg bg-slate-50 p-8">
+        <!-- シンプルなスピナー -->
+        <div class="flex flex-col items-center gap-3">
+          <div class="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-blue-600"></div>
+          <span class="text-xs text-slate-500">円弧スピナー</span>
+        </div>
 
-      <!-- 小サイズ -->
-      <div class="flex flex-col items-center gap-3">
-        <div class="h-5 w-5 animate-spin rounded-full border-2 border-slate-200 border-t-violet-500"></div>
-        <span class="text-xs text-slate-500">小サイズ</span>
-      </div>
+        <!-- 小サイズ -->
+        <div class="flex flex-col items-center gap-3">
+          <div class="h-5 w-5 animate-spin rounded-full border-2 border-slate-200 border-t-violet-500"></div>
+          <span class="text-xs text-slate-500">小サイズ</span>
+        </div>
 
-      <!-- ボタン内のスピナー -->
-      <button class="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white">
-        <div class="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"></div>
-        読み込み中...
-      </button>
-    </div>`}
+        <!-- ボタン内のスピナー -->
+        <button class="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white">
+          <div class="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"></div>
+          読み込み中...
+        </button>
+      </div>
+    `}
   />
 
   <h2 class="text-xl font-semibold">2. animate-pulse（明滅）</h2>
@@ -54,22 +56,24 @@ const meta = LESSONS.find((l) => l.slug === "expression/animation")!;
 
   <DemoBlock
     title="🖼️ Demo: animate-pulse でスケルトン UI"
-    markup={html`<div class="mx-auto max-w-sm rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div class="mb-4 flex items-center gap-3">
-        <!-- アバタープレースホルダ -->
-        <div class="h-10 w-10 animate-pulse rounded-full bg-slate-200"></div>
-        <div class="flex-1 space-y-2">
-          <div class="h-3 w-3/4 animate-pulse rounded-full bg-slate-200"></div>
-          <div class="h-2 w-1/2 animate-pulse rounded-full bg-slate-200"></div>
+    markup={html`
+      <div class="mx-auto max-w-sm rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="mb-4 flex items-center gap-3">
+          <!-- アバタープレースホルダ -->
+          <div class="h-10 w-10 animate-pulse rounded-full bg-slate-200"></div>
+          <div class="flex-1 space-y-2">
+            <div class="h-3 w-3/4 animate-pulse rounded-full bg-slate-200"></div>
+            <div class="h-2 w-1/2 animate-pulse rounded-full bg-slate-200"></div>
+          </div>
+        </div>
+        <!-- テキストプレースホルダ -->
+        <div class="space-y-2">
+          <div class="h-3 animate-pulse rounded-full bg-slate-200"></div>
+          <div class="h-3 w-5/6 animate-pulse rounded-full bg-slate-200"></div>
+          <div class="h-3 w-4/6 animate-pulse rounded-full bg-slate-200"></div>
         </div>
       </div>
-      <!-- テキストプレースホルダ -->
-      <div class="space-y-2">
-        <div class="h-3 animate-pulse rounded-full bg-slate-200"></div>
-        <div class="h-3 w-5/6 animate-pulse rounded-full bg-slate-200"></div>
-        <div class="h-3 w-4/6 animate-pulse rounded-full bg-slate-200"></div>
-      </div>
-    </div>`}
+    `}
   />
 
   <h2 class="text-xl font-semibold">3. animate-bounce（バウンス）</h2>
@@ -77,22 +81,24 @@ const meta = LESSONS.find((l) => l.slug === "expression/animation")!;
 
   <DemoBlock
     title="🖼️ Demo: animate-bounce の使いどころ"
-    markup={html`<div class="flex flex-wrap items-end justify-center gap-10 rounded-lg bg-slate-50 p-8">
-      <!-- スクロール促進の矢印 -->
-      <div class="flex flex-col items-center gap-2">
-        <span class="mb-1 text-xs text-slate-500">スクロール促進</span>
-        <div class="flex h-8 w-8 animate-bounce items-center justify-center rounded-full bg-blue-600 text-lg font-bold text-white">↓</div>
-      </div>
+    markup={html`
+      <div class="flex flex-wrap items-end justify-center gap-10 rounded-lg bg-slate-50 p-8">
+        <!-- スクロール促進の矢印 -->
+        <div class="flex flex-col items-center gap-2">
+          <span class="mb-1 text-xs text-slate-500">スクロール促進</span>
+          <div class="flex h-8 w-8 animate-bounce items-center justify-center rounded-full bg-blue-600 text-lg font-bold text-white">↓</div>
+        </div>
 
-      <!-- 通知バッジ -->
-      <div class="flex flex-col items-center gap-2">
-        <span class="mb-1 text-xs text-slate-500">通知アイコン</span>
-        <div class="relative inline-block">
-          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-200 text-xl">🔔</div>
-          <div class="absolute -top-1 -right-1 flex h-4 w-4 animate-bounce items-center justify-center rounded-full bg-red-500 text-xs font-bold text-white">3</div>
+        <!-- 通知バッジ -->
+        <div class="flex flex-col items-center gap-2">
+          <span class="mb-1 text-xs text-slate-500">通知アイコン</span>
+          <div class="relative inline-block">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-200 text-xl">🔔</div>
+            <div class="absolute -top-1 -right-1 flex h-4 w-4 animate-bounce items-center justify-center rounded-full bg-red-500 text-xs font-bold text-white">3</div>
+          </div>
         </div>
       </div>
-    </div>`}
+    `}
   />
 
   <h2 class="text-xl font-semibold">4. animate-ping（広がるリング）</h2>
@@ -102,31 +108,33 @@ const meta = LESSONS.find((l) => l.slug === "expression/animation")!;
 
   <DemoBlock
     title="🖼️ Demo: animate-ping でオンラインバッジ"
-    markup={html`<div class="flex flex-wrap items-center justify-center gap-10 rounded-lg bg-slate-50 p-8">
-      <!-- オンライン状態バッジ -->
-      <div class="flex items-center gap-3">
-        <div class="relative">
-          <div class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-200 text-xl">😀</div>
-          <span class="absolute right-0 bottom-0 h-3 w-3">
-            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex h-3 w-3 rounded-full bg-emerald-500"></span>
-          </span>
+    markup={html`
+      <div class="flex flex-wrap items-center justify-center gap-10 rounded-lg bg-slate-50 p-8">
+        <!-- オンライン状態バッジ -->
+        <div class="flex items-center gap-3">
+          <div class="relative">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-200 text-xl">😀</div>
+            <span class="absolute right-0 bottom-0 h-3 w-3">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex h-3 w-3 rounded-full bg-emerald-500"></span>
+            </span>
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-slate-700">ユーザー名</p>
+            <p class="text-xs font-medium text-emerald-600">オンライン</p>
+          </div>
         </div>
-        <div>
-          <p class="text-sm font-semibold text-slate-700">ユーザー名</p>
-          <p class="text-xs font-medium text-emerald-600">オンライン</p>
-        </div>
-      </div>
 
-      <!-- ライブ配信バッジ -->
-      <div class="flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-3 py-1">
-        <span class="relative flex h-2 w-2">
-          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75"></span>
-          <span class="relative inline-flex h-2 w-2 rounded-full bg-red-500"></span>
-        </span>
-        <span class="text-xs font-bold tracking-wider text-red-600 uppercase">LIVE</span>
+        <!-- ライブ配信バッジ -->
+        <div class="flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-3 py-1">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-red-500"></span>
+          </span>
+          <span class="text-xs font-bold tracking-wider text-red-600 uppercase">LIVE</span>
+        </div>
       </div>
-    </div>`}
+    `}
   />
 
   <LessonPanel tone="note" title="🧪 自分でやってみよう">
@@ -138,7 +146,7 @@ const meta = LESSONS.find((l) => l.slug === "expression/animation")!;
         Demo 2 のスケルトン UI で <code>animate-pulse</code> を外すと、普通のグレーブロックになります。アニメーションが印象にどれだけ影響するか確認しましょう。
       </li>
       <li>
-        <code>animate-ping</code> の LIVE バッジで <code>bg-red-400</code> を <code>bg-blue-400</code>、<code>bg-red-500</code> を <code>bg-blue-500</code> に変えると「ライブ」から「録画」風の青バッジになります。
+        <code>animate-ping</code> の LIVE バッジで <code>bg-red-400</code> を <code> bg-blue-400 </code>、<code>bg-red-500</code> を <code>bg-blue-500</code> に変えると「ライブ」から「録画」風の青バッジになります。
       </li>
     </ol>
   </LessonPanel>

@@ -24,11 +24,11 @@ const meta = LESSONS.find((l) => l.slug === "basics/tailwind-basics")!;
   <h2 class="text-xl font-semibold">1. ユーティリティクラスとは何か</h2>
   <p class="text-slate-700">
     Tailwind では <code>class="bg-amber-100"</code> と書くだけで、その要素に
-    <code>background-color: #fef3c7</code> が当たります。 基本的には <strong>1 つのクラス名 = 1 つの CSS プロパティ</strong> という対応関係になっていて、 これを「ユーティリティクラス」と呼びます。
-    <span class="text-sm text-slate-500">(※ 影や角丸など、複数プロパティがまとまった便利クラスもあります)</span>
+    <code>background-color: #fef3c7</code> が当たります。 基本的には <strong> 1 つのクラス名 = 1 つの CSS プロパティ </strong> という対応関係になっていて、 これを「ユーティリティクラス」と呼びます。
+    <span class="text-sm text-slate-500"> (※ 影や角丸など、複数プロパティがまとまった便利クラスもあります) </span>
   </p>
 
-  <DemoBlock title="🖼️ Demo: 3 つのクラスだけで「色付きの箱」を作る" markup={html`<div class="rounded-md bg-amber-100 p-4">こんにちは</div>`} />
+  <DemoBlock title="🖼️ Demo: 3 つのクラスだけで「色付きの箱」を作る" markup={html` <div class="rounded-md bg-amber-100 p-4">こんにちは</div> `} />
 
   <p class="text-slate-700">上の例では 3 つのクラスを使っています:</p>
   <ul class="list-inside list-disc space-y-1 text-sm text-slate-700">
@@ -41,7 +41,7 @@ const meta = LESSONS.find((l) => l.slug === "basics/tailwind-basics")!;
     <li><code>rounded-md</code> → <code>border-radius</code>(角丸)</li>
   </ul>
   <p class="text-slate-700">
-    クラス名と CSS プロパティが 1 対 1 なので、コードを読めば見た目がそのまま予測できます。 これが <strong>ユーティリティクラス</strong> の最大の特徴です。
+    クラス名と CSS プロパティが 1 対 1 なので、コードを読めば見た目がそのまま予測できます。 これが <strong> ユーティリティクラス </strong> の最大の特徴です。
   </p>
 
   <h2 class="text-xl font-semibold">2. クラスを「積み重ねる」</h2>
@@ -50,7 +50,7 @@ const meta = LESSONS.find((l) => l.slug === "basics/tailwind-basics")!;
     <code>class</code> の中で書く <strong>順番は無関係</strong> です。
   </p>
 
-  <DemoBlock title="🖼️ Demo: 7 つのクラスを積み重ねて「タグ風」のスパンを作る" markup={html`<span class="rounded-full bg-brand-500 px-3 py-1 font-mono text-sm font-semibold text-white"> utility-first </span>`} />
+  <DemoBlock title="🖼️ Demo: 7 つのクラスを積み重ねて「タグ風」のスパンを作る" markup={html` <span class="rounded-full bg-brand-500 px-3 py-1 font-mono text-sm font-semibold text-white"> utility-first </span> `} />
 
   <p class="text-slate-700">内訳:</p>
   <ul class="list-inside list-disc space-y-1 text-sm text-slate-700">
@@ -72,18 +72,20 @@ const meta = LESSONS.find((l) => l.slug === "basics/tailwind-basics")!;
 
   <DemoBlock
     title="🖼️ Demo: クラスを 1 行ずつ追加していく"
-    markup={html`<div class="space-y-2">
-      <div class="bg-slate-200 p-2">① 何もしない</div>
-      <div class="rounded bg-slate-200 p-2">② + rounded</div>
-      <div class="rounded bg-slate-200 p-2 shadow-md">③ + shadow-md</div>
-      <div class="rounded bg-slate-200 p-2 text-center font-bold shadow-md">④ + text-center font-bold</div>
-    </div>`}
+    markup={html`
+      <div class="space-y-2">
+        <div class="bg-slate-200 p-2">① 何もしない</div>
+        <div class="rounded bg-slate-200 p-2">② + rounded</div>
+        <div class="rounded bg-slate-200 p-2 shadow-md">③ + shadow-md</div>
+        <div class="rounded bg-slate-200 p-2 text-center font-bold shadow-md">④ + text-center font-bold</div>
+      </div>
+    `}
   />
 
   <LessonPanel tone="note" title="🧪 自分でやってみよう">
     <ol class="list-inside list-decimal space-y-1 text-sm">
       <li>
-        上の Demo 3 のマークアップを真似て、自分でクラスを 1 つだけ足してみよう。 例: <code>border-2 border-red-400</code> を追加 → 赤い枠が付く。
+        上の Demo 3 のマークアップを真似て、自分でクラスを 1 つだけ足してみよう。 例: <code> border-2 border-red-400 </code> を追加 → 赤い枠が付く。
       </li>
       <li>
         クラスの <strong>順番を入れ替えても結果は変わらない</strong> ことを試そう。
@@ -100,13 +102,13 @@ const meta = LESSONS.find((l) => l.slug === "basics/tailwind-basics")!;
   <LessonPanel tone="code" title="📚 これだけ覚えておけば 02 / 03 が読める">
     <ul class="list-inside list-disc space-y-1 px-4 py-3 text-sm">
       <li>
-        <code>p-{`{n}`}</code> / <code>m-{`{n}`}</code>：padding / margin。 数字は <code>0.25rem</code> 単位(<code>p-4</code> = <code>16px</code>)
+        <code>p-{`{n}`}</code> / <code>m-{`{n}`}</code>：padding / margin。 数字は <code> 0.25rem </code> 単位(<code>p-4</code> = <code>16px</code>)
       </li>
       <li>
         <code>px-{`{n}`}</code>, <code>py-{`{n}`}</code>, <code>mt-{`{n}`}</code> 等： 方向別(x = 横、y = 縦、t = top、b = bottom、l = left、r = right)
       </li>
       <li>
-        <code>bg-{`{color}-{shade}`}</code>：背景色。<code>shade</code> は <code>50, 100, ..., 900</code>(数字が大きいほど濃い)
+        <code>bg-{`{color}-{shade}`}</code>：背景色。<code>shade</code> は <code> 50, 100, ..., 900 </code>(数字が大きいほど濃い)
       </li>
       <li>
         <code>text-{`{color}-{shade}`}</code>：文字色
@@ -119,10 +121,10 @@ const meta = LESSONS.find((l) => l.slug === "basics/tailwind-basics")!;
         <code>border</code> / <code>border-2</code> / <code>border-{`{color}-{shade}`}</code>：枠線
       </li>
       <li>
-        <code>w-{`{n}`}</code> / <code>h-{`{n}`}</code>：width / height(<code>w-20</code> = <code>5rem</code> = <code>80px</code>)
+        <code>w-{`{n}`}</code> / <code>h-{`{n}`}</code>：width / height(<code>w-20</code> = <code> 5rem </code> = <code>80px</code>)
       </li>
       <li>
-        <code>block</code> / <code>inline</code> / <code>inline-block</code> / <code>flex</code> / <code>grid</code> / <code>hidden</code>：display
+        <code>block</code> / <code>inline</code> / <code>inline-block</code> / <code>flex</code> / <code> grid </code> / <code>hidden</code>：display
       </li>
       <li>
         <code>p-[17px]</code> のように <code>[ ]</code> で囲うと <strong>任意の値</strong> も使える(エスケープハッチ)

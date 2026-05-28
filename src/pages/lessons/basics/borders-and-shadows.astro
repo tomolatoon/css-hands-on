@@ -28,47 +28,53 @@ const meta = LESSONS.find((l) => l.slug === "basics/borders-and-shadows")!;
 
   <DemoBlock
     title="🖼️ Demo: ボーダーの太さと色"
-    markup={html`<div class="flex flex-wrap gap-4 rounded-lg bg-slate-50 p-4">
-      <div class="flex h-16 w-24 items-center justify-center rounded border border-slate-300 text-xs text-slate-600">border</div>
-      <div class="flex h-16 w-24 items-center justify-center rounded border-2 border-slate-400 text-xs text-slate-600">border-2</div>
-      <div class="flex h-16 w-24 items-center justify-center rounded border-4 border-slate-500 text-xs text-slate-600">border-4</div>
-      <div class="flex h-16 w-24 items-center justify-center rounded border-2 border-blue-500 bg-blue-50 text-xs text-blue-700">border-blue-500</div>
-      <div class="flex h-16 w-24 items-center justify-center rounded border-2 border-dashed border-slate-400 text-xs text-slate-500">border-dashed</div>
-    </div>`}
+    markup={html`
+      <div class="flex flex-wrap gap-4 rounded-lg bg-slate-50 p-4">
+        <div class="flex h-16 w-24 items-center justify-center rounded border border-slate-300 text-xs text-slate-600">border</div>
+        <div class="flex h-16 w-24 items-center justify-center rounded border-2 border-slate-400 text-xs text-slate-600">border-2</div>
+        <div class="flex h-16 w-24 items-center justify-center rounded border-4 border-slate-500 text-xs text-slate-600">border-4</div>
+        <div class="flex h-16 w-24 items-center justify-center rounded border-2 border-blue-500 bg-blue-50 text-xs text-blue-700">border-blue-500</div>
+        <div class="flex h-16 w-24 items-center justify-center rounded border-2 border-dashed border-slate-400 text-xs text-slate-500">border-dashed</div>
+      </div>
+    `}
   />
 
   <h2 class="text-xl font-semibold">2. 角丸（rounded）</h2>
   <p class="text-slate-700">
-    <code>rounded</code>（小さい）から <code>rounded-3xl</code>（大きい）、<code>rounded-full</code>（完全に丸）まで段階的に設定できます。 ボタンやカードに <code>rounded-lg</code> 〜 <code>rounded-xl</code> がよく使われます。
+    <code>rounded</code>（小さい）から <code>rounded-3xl</code>（大きい）、<code> rounded-full </code>（完全に丸）まで段階的に設定できます。 ボタンやカードに <code>rounded-lg</code> 〜 <code> rounded-xl </code> がよく使われます。
   </p>
 
   <DemoBlock
     title="🖼️ Demo: 角丸の違い"
-    markup={html`<div class="flex flex-wrap gap-4 rounded-lg bg-slate-50 p-4">
-      <div class="flex h-16 w-24 items-center justify-center bg-amber-200 text-xs text-amber-800">rounded なし</div>
-      <div class="flex h-16 w-24 items-center justify-center rounded bg-amber-200 text-xs text-amber-800">rounded</div>
-      <div class="flex h-16 w-24 items-center justify-center rounded-lg bg-amber-200 text-xs text-amber-800">rounded-lg</div>
-      <div class="flex h-16 w-24 items-center justify-center rounded-xl bg-amber-200 text-xs text-amber-800">rounded-xl</div>
-      <div class="flex h-16 w-24 items-center justify-center rounded-2xl bg-amber-200 text-xs text-amber-800">rounded-2xl</div>
-      <div class="flex h-16 w-24 items-center justify-center rounded-full bg-amber-200 text-xs text-amber-800">rounded-full</div>
-    </div>`}
+    markup={html`
+      <div class="flex flex-wrap gap-4 rounded-lg bg-slate-50 p-4">
+        <div class="flex h-16 w-24 items-center justify-center bg-amber-200 text-xs text-amber-800">rounded なし</div>
+        <div class="flex h-16 w-24 items-center justify-center rounded bg-amber-200 text-xs text-amber-800">rounded</div>
+        <div class="flex h-16 w-24 items-center justify-center rounded-lg bg-amber-200 text-xs text-amber-800">rounded-lg</div>
+        <div class="flex h-16 w-24 items-center justify-center rounded-xl bg-amber-200 text-xs text-amber-800">rounded-xl</div>
+        <div class="flex h-16 w-24 items-center justify-center rounded-2xl bg-amber-200 text-xs text-amber-800">rounded-2xl</div>
+        <div class="flex h-16 w-24 items-center justify-center rounded-full bg-amber-200 text-xs text-amber-800">rounded-full</div>
+      </div>
+    `}
   />
 
   <h2 class="text-xl font-semibold">3. シャドウ（影）</h2>
   <p class="text-slate-700">
-    <code>shadow-sm</code>（ごく薄い）から <code>shadow-2xl</code>（大きく濃い）まで段階的な影を付けられます。 カード UI の「浮き上がり感」は主に <code>shadow-md</code> 〜 <code>shadow-lg</code> で表現します。
+    <code>shadow-sm</code>（ごく薄い）から <code> shadow-2xl </code>（大きく濃い）まで段階的な影を付けられます。 カード UI の「浮き上がり感」は主に <code> shadow-md </code> 〜 <code>shadow-lg</code> で表現します。
   </p>
 
   <DemoBlock
     title="🖼️ Demo: シャドウの強さ比較"
-    markup={html`<div class="flex flex-wrap gap-6 rounded-lg bg-slate-100 p-8">
-      <div class="flex h-16 w-24 items-center justify-center rounded-lg bg-white text-xs text-slate-600 shadow-sm">shadow-sm</div>
-      <div class="flex h-16 w-24 items-center justify-center rounded-lg bg-white text-xs text-slate-600 shadow">shadow</div>
-      <div class="flex h-16 w-24 items-center justify-center rounded-lg bg-white text-xs text-slate-600 shadow-md">shadow-md</div>
-      <div class="flex h-16 w-24 items-center justify-center rounded-lg bg-white text-xs text-slate-600 shadow-lg">shadow-lg</div>
-      <div class="flex h-16 w-24 items-center justify-center rounded-lg bg-white text-xs text-slate-600 shadow-xl">shadow-xl</div>
-      <div class="flex h-16 w-24 items-center justify-center rounded-lg bg-white text-xs text-slate-600 shadow-2xl">shadow-2xl</div>
-    </div>`}
+    markup={html`
+      <div class="flex flex-wrap gap-6 rounded-lg bg-slate-100 p-8">
+        <div class="flex h-16 w-24 items-center justify-center rounded-lg bg-white text-xs text-slate-600 shadow-sm">shadow-sm</div>
+        <div class="flex h-16 w-24 items-center justify-center rounded-lg bg-white text-xs text-slate-600 shadow">shadow</div>
+        <div class="flex h-16 w-24 items-center justify-center rounded-lg bg-white text-xs text-slate-600 shadow-md">shadow-md</div>
+        <div class="flex h-16 w-24 items-center justify-center rounded-lg bg-white text-xs text-slate-600 shadow-lg">shadow-lg</div>
+        <div class="flex h-16 w-24 items-center justify-center rounded-lg bg-white text-xs text-slate-600 shadow-xl">shadow-xl</div>
+        <div class="flex h-16 w-24 items-center justify-center rounded-lg bg-white text-xs text-slate-600 shadow-2xl">shadow-2xl</div>
+      </div>
+    `}
   />
 
   <h2 class="text-xl font-semibold">4. リング（ring）</h2>
@@ -79,11 +85,13 @@ const meta = LESSONS.find((l) => l.slug === "basics/borders-and-shadows")!;
 
   <DemoBlock
     title="🖼️ Demo: ring と border の使い分け"
-    markup={html`<div class="flex flex-wrap items-center gap-6 rounded-lg bg-slate-100 p-6">
-      <button class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white ring-2 ring-blue-400 ring-offset-2">ring-2 ring-offset-2</button>
-      <button class="rounded-lg border-2 border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm">border-2 shadow-sm</button>
-      <button class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white ring-4 ring-emerald-300 ring-offset-4">ring-4 ring-offset-4</button>
-    </div>`}
+    markup={html`
+      <div class="flex flex-wrap items-center gap-6 rounded-lg bg-slate-100 p-6">
+        <button class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white ring-2 ring-blue-400 ring-offset-2">ring-2 ring-offset-2</button>
+        <button class="rounded-lg border-2 border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm">border-2 shadow-sm</button>
+        <button class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white ring-4 ring-emerald-300 ring-offset-4">ring-4 ring-offset-4</button>
+      </div>
+    `}
   />
 
   <h2 class="text-xl font-semibold">5. まとめ：カード UI を組んでみる</h2>
@@ -94,17 +102,19 @@ const meta = LESSONS.find((l) => l.slug === "basics/borders-and-shadows")!;
 
   <DemoBlock
     title="🖼️ Demo: シンプルなカード UI"
-    markup={html`<div class="mx-auto max-w-xs overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md">
-      <div class="h-28 bg-gradient-to-br from-indigo-400 to-violet-500"></div>
-      <div class="p-5">
-        <h3 class="text-lg font-bold tracking-tight text-slate-800">カードタイトル</h3>
-        <p class="mt-1 text-sm leading-relaxed text-slate-500">border + rounded-xl + shadow-md を組み合わせたシンプルなカードです。</p>
-        <div class="mt-4 flex gap-2">
-          <button class="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white shadow-sm ring-2 ring-indigo-300 ring-offset-1">アクション</button>
-          <button class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-600">キャンセル</button>
+    markup={html`
+      <div class="mx-auto max-w-xs overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md">
+        <div class="h-28 bg-gradient-to-br from-indigo-400 to-violet-500"></div>
+        <div class="p-5">
+          <h3 class="text-lg font-bold tracking-tight text-slate-800">カードタイトル</h3>
+          <p class="mt-1 text-sm leading-relaxed text-slate-500">border + rounded-xl + shadow-md を組み合わせたシンプルなカードです。</p>
+          <div class="mt-4 flex gap-2">
+            <button class="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white shadow-sm ring-2 ring-indigo-300 ring-offset-1">アクション</button>
+            <button class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-600">キャンセル</button>
+          </div>
         </div>
       </div>
-    </div>`}
+    `}
   />
 
   <LessonPanel tone="note" title="🧪 自分でやってみよう">
