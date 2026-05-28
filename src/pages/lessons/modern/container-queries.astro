@@ -1,0 +1,121 @@
+---
+import LessonLayout from "@/layouts/LessonLayout.astro";
+import LessonPanel from "@/components/LessonPanel.astro";
+import DemoBlock from "@/components/DemoBlock.astro";
+import { LESSONS } from "@/content/lessons";
+
+const meta = LESSONS.find((l) => l.slug === "modern/container-queries")!;
+---
+
+<LessonLayout
+  slug={meta.slug}
+  title={meta.title}
+  summary={meta.summary}
+  chapter={meta.chapter}
+>
+  <LessonPanel tone="note" title="🎯 このレッスンで分かること">
+    <ul class="list-inside list-disc space-y-1 text-sm">
+      <li>メディアクエリとコンテナクエリの違い</li>
+      <li><code>@container</code> クラスでコンテナを定義する</li>
+      <li><code>@sm:</code> / <code>@md:</code> でコンテナ幅に応じてスタイルを変える</li>
+    </ul>
+  </LessonPanel>
+
+  <h2 class="text-xl font-semibold">1. メディアクエリとの違い</h2>
+  <p class="text-slate-700">
+    <strong>メディアクエリ</strong>（<code>sm:</code> / <code>md:</code>）は <strong>ブラウザ全体の幅</strong> を基準にします。
+    対して <strong>コンテナクエリ</strong>（<code>@sm:</code> / <code>@md:</code>）は <strong>直近の親コンテナの幅</strong> を基準にします。
+  </p>
+  <p class="text-slate-700">
+    これにより、「どこに置かれても自分のコンテナ幅に合わせてレイアウトを変えるコンポーネント」が作れます。
+    サイドバーに置いても、メインエリアに置いても、それぞれ適切なレイアウトを選択できます。
+  </p>
+
+  <h2 class="text-xl font-semibold">2. 基本的な使い方</h2>
+  <p class="text-slate-700">
+    コンテナクエリを使うには 2 ステップだけです:
+  </p>
+  <ol class="list-inside list-decimal space-y-1 text-sm text-slate-700">
+    <li><strong>親要素に <code>@container</code></strong> を付けてコンテナを定義する</li>
+    <li><strong>子要素に <code>@sm:</code> / <code>@md:</code></strong> などを付けてコンテナ幅に応じたスタイルを書く</li>
+  </ol>
+
+  <DemoBlock
+    title="🖼️ Demo: コンテナ幅でレイアウトが変わるカード"
+    markup={`<!-- 幅の異なる 2 つのコンテナに同じカードコンポーネントを配置 -->
+<div class="space-y-4 p-4 bg-slate-50 rounded-lg border border-slate-200">
+
+  <!-- 狭いコンテナ（幅 200px 相当） -->
+  <div>
+    <p class="text-xs text-slate-400 mb-2">狭いコンテナ（縦レイアウト）</p>
+    <div class="@container w-48 border border-slate-200 rounded-lg overflow-hidden">
+      <div class="flex flex-col @sm:flex-row">
+        <div class="h-20 @sm:w-20 @sm:h-auto bg-gradient-to-br from-violet-400 to-indigo-500 flex-shrink-0"></div>
+        <div class="p-3">
+          <p class="text-xs font-semibold text-slate-700">タイトル</p>
+          <p class="text-xs text-slate-400 mt-1">コンテナが狭いので縦積み</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 広いコンテナ（幅 400px 相当） -->
+  <div>
+    <p class="text-xs text-slate-400 mb-2">広いコンテナ（横レイアウト）</p>
+    <div class="@container w-80 border border-slate-200 rounded-lg overflow-hidden">
+      <div class="flex flex-col @sm:flex-row">
+        <div class="h-20 @sm:w-20 @sm:h-auto bg-gradient-to-br from-violet-400 to-indigo-500 flex-shrink-0"></div>
+        <div class="p-3">
+          <p class="text-xs font-semibold text-slate-700">タイトル</p>
+          <p class="text-xs text-slate-400 mt-1">コンテナが広いので横並び</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>`}
+  />
+
+  <h2 class="text-xl font-semibold">3. コンテナクエリのブレークポイント</h2>
+  <p class="text-slate-700">
+    Tailwind のコンテナクエリのブレークポイント (デフォルト値) は以下のとおりです。
+  </p>
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm text-left border border-slate-200 rounded-lg overflow-hidden">
+      <thead class="bg-slate-100 text-slate-600">
+        <tr>
+          <th class="px-4 py-2 border-b border-slate-200">バリアント</th>
+          <th class="px-4 py-2 border-b border-slate-200">コンテナ幅</th>
+        </tr>
+      </thead>
+      <tbody class="text-slate-700">
+        <tr class="border-b border-slate-100"><td class="px-4 py-2"><code>@xs:</code></td><td class="px-4 py-2">320px〜</td></tr>
+        <tr class="border-b border-slate-100"><td class="px-4 py-2"><code>@sm:</code></td><td class="px-4 py-2">384px〜</td></tr>
+        <tr class="border-b border-slate-100"><td class="px-4 py-2"><code>@md:</code></td><td class="px-4 py-2">448px〜</td></tr>
+        <tr class="border-b border-slate-100"><td class="px-4 py-2"><code>@lg:</code></td><td class="px-4 py-2">512px〜</td></tr>
+        <tr><td class="px-4 py-2"><code>@xl:</code></td><td class="px-4 py-2">576px〜</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="text-xl font-semibold">4. メディアクエリとの使い分け</h2>
+  <p class="text-slate-700">
+    「コンポーネントが再利用される場所が変わっても同じ動きをしてほしい」→ <strong>コンテナクエリ</strong>。
+    「ページ全体のナビゲーションやレイアウトを画面幅で切り替えたい」→ <strong>メディアクエリ</strong>。
+    両者は競合せず、組み合わせて使えます。
+  </p>
+
+  <LessonPanel tone="note" title="🧪 自分でやってみよう">
+    <ol class="list-inside list-decimal space-y-1 text-sm">
+      <li>
+        Demo のカードで <code>w-48</code> を <code>w-96</code> に変えると、狭いコンテナでも横並びになります。コンテナ幅の違いを体感しましょう。
+      </li>
+      <li>
+        <code>@container</code> を親から外すと、コンテナクエリが機能しなくなりカードは常に縦積みになります。<code>@container</code> の役割を確認しましょう。
+      </li>
+      <li>
+        <code>@md:</code> を使うと「コンテナが 448px 以上」でスタイルを変えられます。テキストサイズを <code>@md:text-lg</code> で切り替えてみましょう。
+      </li>
+    </ol>
+  </LessonPanel>
+</LessonLayout>

@@ -1,0 +1,140 @@
+---
+import LessonLayout from "@/layouts/LessonLayout.astro";
+import LessonPanel from "@/components/LessonPanel.astro";
+import DemoBlock from "@/components/DemoBlock.astro";
+import { LESSONS } from "@/content/lessons";
+
+const meta = LESSONS.find((l) => l.slug === "modern/responsive")!;
+---
+
+<LessonLayout
+  slug={meta.slug}
+  title={meta.title}
+  summary={meta.summary}
+  chapter={meta.chapter}
+>
+  <LessonPanel tone="note" title="🎯 このレッスンで分かること">
+    <ul class="list-inside list-disc space-y-1 text-sm">
+      <li>Tailwind の「モバイルファースト」という考え方</li>
+      <li><code>sm:</code> / <code>md:</code> / <code>lg:</code> / <code>xl:</code> のブレークポイント</li>
+      <li><code>flex-col md:flex-row</code> のような定番レスポンシブパターン</li>
+    </ul>
+  </LessonPanel>
+
+  <h2 class="text-xl font-semibold">1. モバイルファーストとは</h2>
+  <p class="text-slate-700">
+    Tailwind のブレークポイントは <strong>モバイルファースト</strong> で設計されています。
+    プレフィックスなしのクラスは「すべての画面サイズに適用」、<code>sm:</code> は「sm 以上に適用」という意味です。
+  </p>
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm text-left border border-slate-200 rounded-lg overflow-hidden">
+      <thead class="bg-slate-100 text-slate-600">
+        <tr>
+          <th class="px-4 py-2 border-b border-slate-200">プレフィックス</th>
+          <th class="px-4 py-2 border-b border-slate-200">最小幅</th>
+          <th class="px-4 py-2 border-b border-slate-200">対象デバイス</th>
+        </tr>
+      </thead>
+      <tbody class="text-slate-700">
+        <tr class="border-b border-slate-100">
+          <td class="px-4 py-2"><code>（なし）</code></td>
+          <td class="px-4 py-2">0px〜</td>
+          <td class="px-4 py-2">すべて（モバイル基準）</td>
+        </tr>
+        <tr class="border-b border-slate-100">
+          <td class="px-4 py-2"><code>sm:</code></td>
+          <td class="px-4 py-2">640px〜</td>
+          <td class="px-4 py-2">大きめスマートフォン</td>
+        </tr>
+        <tr class="border-b border-slate-100">
+          <td class="px-4 py-2"><code>md:</code></td>
+          <td class="px-4 py-2">768px〜</td>
+          <td class="px-4 py-2">タブレット</td>
+        </tr>
+        <tr class="border-b border-slate-100">
+          <td class="px-4 py-2"><code>lg:</code></td>
+          <td class="px-4 py-2">1024px〜</td>
+          <td class="px-4 py-2">ラップトップ</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-2"><code>xl:</code></td>
+          <td class="px-4 py-2">1280px〜</td>
+          <td class="px-4 py-2">デスクトップ</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="text-xl font-semibold">2. 定番パターン：縦並び → 横並び</h2>
+  <p class="text-slate-700">
+    もっとも頻出のパターンが <code>flex-col md:flex-row</code> です。
+    モバイルでは縦積み、タブレット以上では横並びに切り替えます。
+    ブラウザの幅を変えてみてください。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: flex-col md:flex-row"
+    markup={`<div class="flex flex-col md:flex-row gap-4 p-4 bg-slate-50 rounded-lg border border-slate-200">
+  <div class="flex-1 bg-blue-200 rounded-lg p-4 text-center text-blue-800 font-medium">コンテンツ A</div>
+  <div class="flex-1 bg-blue-200 rounded-lg p-4 text-center text-blue-800 font-medium">コンテンツ B</div>
+  <div class="flex-1 bg-blue-200 rounded-lg p-4 text-center text-blue-800 font-medium">コンテンツ C</div>
+</div>`}
+  />
+
+  <h2 class="text-xl font-semibold">3. グリッドのカラム数を変える</h2>
+  <p class="text-slate-700">
+    <code>grid-cols-1 sm:grid-cols-2 lg:grid-cols-4</code> のように書くと、
+    画面が広くなるにつれてカラム数が増えるグリッドが作れます。
+    カードリストやギャラリーで頻繁に使います。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: レスポンシブグリッド"
+    markup={`<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 bg-slate-50 rounded-lg border border-slate-200">
+  <div class="bg-emerald-200 rounded-lg p-4 text-center text-emerald-800 font-medium">Card 1</div>
+  <div class="bg-emerald-200 rounded-lg p-4 text-center text-emerald-800 font-medium">Card 2</div>
+  <div class="bg-emerald-200 rounded-lg p-4 text-center text-emerald-800 font-medium">Card 3</div>
+  <div class="bg-emerald-200 rounded-lg p-4 text-center text-emerald-800 font-medium">Card 4</div>
+</div>`}
+  />
+
+  <h2 class="text-xl font-semibold">4. テキストサイズや表示を切り替える</h2>
+  <p class="text-slate-700">
+    テキストサイズや <code>hidden</code> / <code>block</code> の切り替えもブレークポイントで制御できます。
+    ナビゲーションの「ハンバーガーメニュー (モバイル) / フルメニュー (デスクトップ)」はこの組み合わせが基本です。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: モバイルで隠す / デスクトップで表示"
+    markup={`<div class="p-4 bg-slate-50 rounded-lg border border-slate-200 space-y-3">
+  <!-- モバイルでは隠す、lg 以上で表示 -->
+  <div class="hidden lg:block bg-indigo-100 text-indigo-700 font-medium px-4 py-2 rounded text-sm">
+    lg: 以上でだけ表示されます（デスクトップ向け）
+  </div>
+
+  <!-- lg 以上で隠す（モバイル専用） -->
+  <div class="block lg:hidden bg-amber-100 text-amber-700 font-medium px-4 py-2 rounded text-sm">
+    lg: 未満でだけ表示されます（モバイル向け）
+  </div>
+
+  <!-- テキストサイズをブレークポイントで変化 -->
+  <p class="text-sm md:text-base lg:text-xl font-semibold text-slate-700">
+    画面幅で文字サイズが変わります（md: base / lg: xl）
+  </p>
+</div>`}
+  />
+
+  <LessonPanel tone="note" title="🧪 自分でやってみよう">
+    <ol class="list-inside list-decimal space-y-1 text-sm">
+      <li>
+        ブラウザの開発者ツール（F12）でデバイスエミュレーションをオンにし、iPhone と iPad の画面幅で Demo 2・3 がどう変わるか確認しましょう。
+      </li>
+      <li>
+        Demo 3 の <code>lg:grid-cols-4</code> を <code>lg:grid-cols-3</code> に変えると、大画面でも 3 列になります。
+      </li>
+      <li>
+        <code>md:hidden</code> を使うと「タブレット以上で隠す」要素を作れます。Demo 4 で試してみましょう。
+      </li>
+    </ol>
+  </LessonPanel>
+</LessonLayout>

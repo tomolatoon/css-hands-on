@@ -94,6 +94,30 @@ export const LESSONS: Lesson[] = [
     summary: "animate-spin / pulse / bounce / ping でローディングや通知を表現する",
     chapter: "表現",
   },
+  {
+    slug: "modern/responsive",
+    title: "レスポンシブ（ブレークポイント）",
+    summary: "sm: / md: / lg: のモバイルファースト思想で画面幅に対応する",
+    chapter: "モダン",
+  },
+  {
+    slug: "modern/dark-mode",
+    title: "ダークモード",
+    summary: "dark: バリアントでライト／ダークの両テーマに対応する",
+    chapter: "モダン",
+  },
+  {
+    slug: "modern/container-queries",
+    title: "コンテナクエリ",
+    summary: "画面幅ではなくコンテナ幅でレイアウトを変える @container の使い方",
+    chapter: "モダン",
+  },
+  {
+    slug: "modern/has-selector",
+    title: ":has() セレクタ",
+    summary: "has-[]: で子要素の状態を親に伝播し、JS なしで UI を動かす",
+    chapter: "モダン",
+  },
 ];
 
 export function getLessonIndex(slug: string): number {
