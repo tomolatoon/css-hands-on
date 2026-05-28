@@ -78,9 +78,9 @@ export const LESSONS: Lesson[] = [
   },
   {
     slug: "expression/hover-and-transition",
-    title: "ホバーとトランジション",
+    title: "トランジションとバリアント",
     summary:
-      "hover: バリアントと transition-* で滑らかなインタラクションを作る",
+      "hover: / focus: / active: などの状態バリアントと transition-* で滑らかなインタラクションを作る",
     chapter: "表現",
   },
   {
