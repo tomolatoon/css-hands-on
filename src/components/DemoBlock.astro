@@ -59,6 +59,29 @@ const codeLang = lang.toLowerCase();
   }
   .db-cd {
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  /*
+    expressive-code の出力（.expressive-code 配下）はコンポーネント外で注入されるため
+    スコープ付きスタイルが届かない。:global() で狙う。
+    - プレビュー列より縦が短いときも、コードカードを行高いっぱいへ伸ばす
+    - DemoBlock 内のコードブロックだけ角丸を消し、外枠の角丸（.db）に揃える
+  */
+  .db-cd :global(.expressive-code),
+  .db-cd :global(.expressive-code .frame) {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .db-cd :global(.expressive-code .frame pre) {
+    flex: 1;
+  }
+  .db-cd :global(.expressive-code .frame),
+  .db-cd :global(.expressive-code .frame .header),
+  .db-cd :global(.expressive-code .frame pre) {
+    border-radius: 0;
   }
   .db-tag {
     display: inline-block;
@@ -75,7 +98,11 @@ const codeLang = lang.toLowerCase();
     color: chocolate;
   }
 
-  /* OS がダークモードのとき、デモ枠の地色を暗転させる（プレビュー内のデモ markup は変更しない） */
+  /*
+    OS がダークモードのときは枠（ヘッダ・ボーダー）だけ暗転させる。
+    プレビュー（.db-pv）はサンプル markup がライト前提（bg-slate-200 等、ダーク variant 無し）のため、
+    常にライトテーマの地色を保ってサンプルを意図通り描画する。
+  */
   @media (prefers-color-scheme: dark) {
     .db {
       border-color: #334155; /* slate-700 */
@@ -84,19 +111,6 @@ const codeLang = lang.toLowerCase();
       background: #1e293b; /* slate-800 */
       border-bottom-color: #334155;
       color: #cbd5e1; /* slate-300 */
-    }
-    .db-pv {
-      background: #0f172a; /* slate-900 */
-      border-right-color: #334155;
-    }
-    @media (max-width: 580px) {
-      .db-pv {
-        border-bottom-color: #334155;
-      }
-    }
-    .db-tag-pv {
-      background: #78350f; /* amber-900 */
-      color: #fcd34d; /* amber-300 */
     }
   }
 </style>
