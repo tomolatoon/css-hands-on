@@ -16,16 +16,25 @@ const meta = LESSONS.find((l) => l.slug === "basics/colors-and-backgrounds")!;
   <LessonPanel tone="note" title="🎯 このレッスンで分かること">
     <ul class="list-inside list-disc space-y-1 text-sm">
       <li><code>bg-{`{color}`}-{`{shade}`}</code> で背景色を指定する</li>
-      <li><code>bg-{`{color}`}/{`{opacity}`}</code> で透明度付きカラーを使う</li>
-      <li><code>bg-gradient-to-*</code> + <code>from-* / to-* / via-*</code> でグラデーションを作る</li>
+      <li>
+        <code>bg-{`{color}`}/{`{opacity}`}</code> で透明度付きカラーを使う
+      </li>
+      <li>
+        <code>bg-gradient-to-*</code> + <code>from-* / to-* / via-*</code> でグラデーションを作る
+      </li>
     </ul>
   </LessonPanel>
 
   <h2 class="text-xl font-semibold">1. カラーパレットとシェード</h2>
   <p class="text-slate-700">
-    Tailwind のカラーパレットは <code>slate</code> / <code>red</code> / <code>blue</code> / <code>emerald</code> など約 20 系統の色を持ちます。
-    各色には <code>50</code>（最も薄い）〜 <code>950</code>（最も濃い）のシェードが用意されています。
-    色名とシェード番号を組み合わせて <code>bg-sky-200</code>、<code>bg-sky-600</code> のように使います。
+    Tailwind のカラーパレットは <code>slate</code> / <code>red</code> / <code
+      >blue</code
+    > / <code>emerald</code> など約 20 系統の色を持ちます。 各色には <code
+      >50</code
+    >（最も薄い）〜 <code>950</code>（最も濃い）のシェードが用意されています。
+    色名とシェード番号を組み合わせて <code>bg-sky-200</code>、<code
+      >bg-sky-600</code
+    > のように使います。
   </p>
 
   <DemoBlock
@@ -72,9 +81,11 @@ const meta = LESSONS.find((l) => l.slug === "basics/colors-and-backgrounds")!;
 
   <h2 class="text-xl font-semibold">2. 透明度付きカラー（/ 記法）</h2>
   <p class="text-slate-700">
-    Tailwind v3 以降では <code>bg-blue-500/50</code> のように <strong>スラッシュ + 数値</strong> で透明度を指定できます。
-    <code>/50</code> は 50% の不透明度、<code>/20</code> は 20% です。
-    ガラスモーフィズム風の UI やオーバーレイに便利です。
+    Tailwind v3 以降では <code>bg-blue-500/50</code> のように <strong
+      >スラッシュ + 数値</strong
+    > で透明度を指定できます。
+    <code>/50</code> は 50% の不透明度、<code>/20</code> は 20% です。 ガラスモーフィズム風の
+    UI やオーバーレイに便利です。
   </p>
 
   <DemoBlock
@@ -104,11 +115,16 @@ const meta = LESSONS.find((l) => l.slug === "basics/colors-and-backgrounds")!;
 
   <h2 class="text-xl font-semibold">3. グラデーション</h2>
   <p class="text-slate-700">
-    <code>bg-gradient-to-{`{方向}`}</code> でグラデーションの向きを指定し、<code>from-*</code> と <code>to-*</code> で開始・終了色を決めます。
-    中間色を追加したい場合は <code>via-*</code> を使います。
+    <code>bg-gradient-to-{`{方向}`}</code> でグラデーションの向きを指定し、<code
+      >from-*</code
+    > と <code>to-*</code> で開始・終了色を決めます。 中間色を追加したい場合は <code
+      >via-*</code
+    > を使います。
   </p>
   <ul class="list-inside list-disc space-y-1 text-sm text-slate-700">
-    <li><code>to-r</code> = 右へ / <code>to-b</code> = 下へ / <code>to-br</code> = 右下へ</li>
+    <li>
+      <code>to-r</code> = 右へ / <code>to-b</code> = 下へ / <code>to-br</code> = 右下へ
+    </li>
     <li><code>from-pink-500 to-orange-400</code> のように色を指定</li>
   </ul>
 
@@ -136,7 +152,8 @@ const meta = LESSONS.find((l) => l.slug === "basics/colors-and-backgrounds")!;
         Demo 2 の <code>bg-white/50</code> を <code>bg-black/30</code> に変えると、暗いオーバーレイが作れます。
       </li>
       <li>
-        Demo 3 の最後のグラデーションで <code>to-br</code> を <code>to-t</code>（上方向）に変えると向きが反転します。確認してみましょう。
+        Demo 3 の最後のグラデーションで <code>to-br</code> を <code>to-t</code
+        >（上方向）に変えると向きが反転します。確認してみましょう。
       </li>
     </ol>
   </LessonPanel>

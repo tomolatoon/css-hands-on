@@ -15,8 +15,15 @@ const meta = LESSONS.find((l) => l.slug === "basics/tailwind-basics")!;
 >
   <LessonPanel tone="note" title="🎯 このレッスンで分かること">
     <ul class="list-inside list-disc space-y-1 text-sm">
-      <li>ユーティリティクラスとは何か(基本は <strong>1 クラス = 1 CSS プロパティ</strong>)</li>
-      <li>シンプルなクラスを「<strong>積み重ねて</strong>」複雑なスタイルを作る utility-first の発想</li>
+      <li>
+        ユーティリティクラスとは何か(基本は <strong
+          >1 クラス = 1 CSS プロパティ</strong
+        >)
+      </li>
+      <li>
+        シンプルなクラスを「<strong>積み重ねて</strong>」複雑なスタイルを作る
+        utility-first の発想
+      </li>
       <li><code>class</code> 属性を読めばそのまま見た目が予測できる安心感</li>
     </ul>
   </LessonPanel>
@@ -24,10 +31,12 @@ const meta = LESSONS.find((l) => l.slug === "basics/tailwind-basics")!;
   <h2 class="text-xl font-semibold">1. ユーティリティクラスとは何か</h2>
   <p class="text-slate-700">
     Tailwind では <code>class="bg-amber-100"</code> と書くだけで、その要素に
-    <code>background-color: #fef3c7</code> が当たります。
-    基本的には <strong>1 つのクラス名 = 1 つの CSS プロパティ</strong> という対応関係になっていて、
-    これを「ユーティリティクラス」と呼びます。
-    <span class="text-sm text-slate-500">(※ 影や角丸など、複数プロパティがまとまった便利クラスもあります)</span>
+    <code>background-color: #fef3c7</code> が当たります。 基本的には <strong
+      >1 つのクラス名 = 1 つの CSS プロパティ</strong
+    > という対応関係になっていて、 これを「ユーティリティクラス」と呼びます。
+    <span class="text-sm text-slate-500"
+      >(※ 影や角丸など、複数プロパティがまとまった便利クラスもあります)</span
+    >
   </p>
 
   <DemoBlock
@@ -37,17 +46,21 @@ const meta = LESSONS.find((l) => l.slug === "basics/tailwind-basics")!;
 </div>`}
   />
 
-  <p class="text-slate-700">
-    上の例では 3 つのクラスを使っています:
-  </p>
+  <p class="text-slate-700">上の例では 3 つのクラスを使っています:</p>
   <ul class="list-inside list-disc space-y-1 text-sm text-slate-700">
-    <li><code>bg-amber-100</code> → <code>background-color</code>(薄いオレンジ)</li>
-    <li><code>p-4</code> → <code>padding: 1rem</code>(内側余白、上下左右すべて)</li>
+    <li>
+      <code>bg-amber-100</code> → <code>background-color</code>(薄いオレンジ)
+    </li>
+    <li>
+      <code>p-4</code> → <code>padding: 1rem</code>(内側余白、上下左右すべて)
+    </li>
     <li><code>rounded-md</code> → <code>border-radius</code>(角丸)</li>
   </ul>
   <p class="text-slate-700">
-    クラス名と CSS プロパティが 1 対 1 なので、コードを読めば見た目がそのまま予測できます。
-    これが <strong>ユーティリティクラス</strong> の最大の特徴です。
+    クラス名と CSS プロパティが 1 対 1
+    なので、コードを読めば見た目がそのまま予測できます。 これが <strong
+      >ユーティリティクラス</strong
+    > の最大の特徴です。
   </p>
 
   <h2 class="text-xl font-semibold">2. クラスを「積み重ねる」</h2>
@@ -64,20 +77,24 @@ const meta = LESSONS.find((l) => l.slug === "basics/tailwind-basics")!;
 </span>`}
   />
 
-  <p class="text-slate-700">
-    内訳:
-  </p>
+  <p class="text-slate-700">内訳:</p>
   <ul class="list-inside list-disc space-y-1 text-sm text-slate-700">
-    <li><code>bg-brand-500</code> + <code>text-white</code> → 色(背景と文字)</li>
+    <li>
+      <code>bg-brand-500</code> + <code>text-white</code> → 色(背景と文字)
+    </li>
     <li><code>px-3 py-1</code> → 横と縦の padding を別々に指定</li>
     <li><code>rounded-full</code> → 完全な丸み(横長要素だと薬カプセル型)</li>
-    <li><code>font-mono</code> + <code>text-sm</code> + <code>font-semibold</code> → 文字スタイル</li>
+    <li>
+      <code>font-mono</code> + <code>text-sm</code> + <code>font-semibold</code> →
+      文字スタイル
+    </li>
   </ul>
 
   <h2 class="text-xl font-semibold">3. 同じ要素で class を比較してみる</h2>
   <p class="text-slate-700">
     クラスを少しずつ足すとどうなるか見てみましょう。
-    <strong>差分のクラスがそのまま見た目の差分</strong>になっていることが分かるはずです。
+    <strong>差分のクラスがそのまま見た目の差分</strong
+    >になっていることが分かるはずです。
   </p>
 
   <DemoBlock
@@ -93,8 +110,8 @@ const meta = LESSONS.find((l) => l.slug === "basics/tailwind-basics")!;
   <LessonPanel tone="note" title="🧪 自分でやってみよう">
     <ol class="list-inside list-decimal space-y-1 text-sm">
       <li>
-        上の Demo 3 のマークアップを真似て、自分でクラスを 1 つだけ足してみよう。
-        例: <code>border-2 border-red-400</code> を追加 → 赤い枠が付く。
+        上の Demo 3 のマークアップを真似て、自分でクラスを 1
+        つだけ足してみよう。 例: <code>border-2 border-red-400</code> を追加 → 赤い枠が付く。
       </li>
       <li>
         クラスの <strong>順番を入れ替えても結果は変わらない</strong> ことを試そう。
@@ -104,8 +121,10 @@ const meta = LESSONS.find((l) => l.slug === "basics/tailwind-basics")!;
         ⚠ <strong>注意</strong>: <code>p-2</code> と <code>p-4</code> のような同種クラスの重複には注意。HTMLの記述順に関係なく、予期せぬ方で上書きされることがあります。
       </li>
       <li>
-        DevTools で要素をインスペクトすると、各クラスが当てている CSS プロパティが Computed タブに並びます。
-        ユーティリティクラスは魔法ではなく、ただの普通の CSS が当たっているだけです。
+        DevTools で要素をインスペクトすると、各クラスが当てている CSS
+        プロパティが Computed タブに並びます。
+        ユーティリティクラスは魔法ではなく、ただの普通の CSS
+        が当たっているだけです。
       </li>
     </ol>
   </LessonPanel>
@@ -118,29 +137,40 @@ const meta = LESSONS.find((l) => l.slug === "basics/tailwind-basics")!;
         数字は <code>0.25rem</code> 単位(<code>p-4</code> = <code>16px</code>)
       </li>
       <li>
-        <code>px-{`{n}`}</code>, <code>py-{`{n}`}</code>, <code>mt-{`{n}`}</code> 等：
-        方向別(x = 横、y = 縦、t = top、b = bottom、l = left、r = right)
+        <code>px-{`{n}`}</code>, <code>py-{`{n}`}</code>, <code>mt-{`{n}`}</code
+        > 等： 方向別(x = 横、y = 縦、t = top、b = bottom、l = left、r = right)
       </li>
       <li>
-        <code>bg-{`{color}-{shade}`}</code>：背景色。<code>shade</code> は <code>50, 100, ..., 900</code>(数字が大きいほど濃い)
+        <code>bg-{`{color}-{shade}`}</code>：背景色。<code>shade</code> は <code
+          >50, 100, ..., 900</code
+        >(数字が大きいほど濃い)
       </li>
       <li>
         <code>text-{`{color}-{shade}`}</code>：文字色
       </li>
       <li>
-        <code>rounded</code> / <code>rounded-md</code> / <code>rounded-lg</code> / <code>rounded-full</code>：角丸
+        <code>rounded</code> / <code>rounded-md</code> / <code>rounded-lg</code> /
+        <code>rounded-full</code>：角丸
       </li>
       <li>
-        <code>border</code> / <code>border-2</code> / <code>border-{`{color}-{shade}`}</code>：枠線
+        <code>border</code> / <code>border-2</code> / <code
+          >border-{`{color}-{shade}`}</code
+        >：枠線
       </li>
       <li>
-        <code>w-{`{n}`}</code> / <code>h-{`{n}`}</code>：width / height(<code>w-20</code> = <code>5rem</code> = <code>80px</code>)
+        <code>w-{`{n}`}</code> / <code>h-{`{n}`}</code>：width / height(<code
+          >w-20</code
+        > = <code>5rem</code> = <code>80px</code>)
       </li>
       <li>
-        <code>block</code> / <code>inline</code> / <code>inline-block</code> / <code>flex</code> / <code>grid</code> / <code>hidden</code>：display
+        <code>block</code> / <code>inline</code> / <code>inline-block</code> / <code
+          >flex</code
+        > / <code>grid</code> / <code>hidden</code>：display
       </li>
       <li>
-        <code>p-[17px]</code> のように <code>[ ]</code> で囲うと <strong>任意の値</strong> も使える(エスケープハッチ)
+        <code>p-[17px]</code> のように <code>[ ]</code> で囲うと <strong
+          >任意の値</strong
+        > も使える(エスケープハッチ)
       </li>
     </ul>
   </LessonPanel>

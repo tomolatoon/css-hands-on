@@ -16,8 +16,12 @@ const meta = LESSONS.find((l) => l.slug === "expression/hover-and-transition")!;
   <LessonPanel tone="note" title="🎯 このレッスンで分かること">
     <ul class="list-inside list-disc space-y-1 text-sm">
       <li><code>hover:</code> バリアントでマウスオン時のスタイルを変える</li>
-      <li><code>transition</code> / <code>duration-*</code> / <code>ease-*</code> で変化を滑らかにする</li>
-      <li><code>focus:</code> / <code>active:</code> など他の状態バリアントも同じ仕組み</li>
+      <li>
+        <code>transition</code> / <code>duration-*</code> / <code>ease-*</code> で変化を滑らかにする
+      </li>
+      <li>
+        <code>focus:</code> / <code>active:</code> など他の状態バリアントも同じ仕組み
+      </li>
     </ul>
   </LessonPanel>
 
@@ -45,8 +49,14 @@ const meta = LESSONS.find((l) => l.slug === "expression/hover-and-transition")!;
     <code>duration-*</code> で速さ（ミリ秒）、<code>ease-*</code> でイージング（加減速の曲線）を調整します。
   </p>
   <ul class="list-inside list-disc space-y-1 text-sm text-slate-700">
-    <li><code>duration-150</code> = 150ms（速め）/ <code>duration-300</code> = 300ms（標準）/ <code>duration-500</code> = 500ms（ゆっくり）</li>
-    <li><code>ease-in</code> = 最初ゆっくり / <code>ease-out</code> = 最後ゆっくり / <code>ease-in-out</code> = 両端ゆっくり</li>
+    <li>
+      <code>duration-150</code> = 150ms（速め）/ <code>duration-300</code> = 300ms（標準）/
+      <code>duration-500</code> = 500ms（ゆっくり）
+    </li>
+    <li>
+      <code>ease-in</code> = 最初ゆっくり / <code>ease-out</code> = 最後ゆっくり /
+      <code>ease-in-out</code> = 両端ゆっくり
+    </li>
   </ul>
 
   <DemoBlock
@@ -66,8 +76,9 @@ const meta = LESSONS.find((l) => l.slug === "expression/hover-and-transition")!;
 
   <h2 class="text-xl font-semibold">3. よく使うホバーパターン</h2>
   <p class="text-slate-700">
-    色の変化だけでなく、<code>hover:shadow-lg</code> や <code>hover:scale-105</code>（次のレッスンで詳しく）など、
-    様々なプロパティに <code>hover:</code> を組み合わせられます。
+    色の変化だけでなく、<code>hover:shadow-lg</code> や <code
+      >hover:scale-105</code
+    >（次のレッスンで詳しく）など、 様々なプロパティに <code>hover:</code> を組み合わせられます。
   </p>
 
   <DemoBlock
@@ -99,8 +110,10 @@ const meta = LESSONS.find((l) => l.slug === "expression/hover-and-transition")!;
 
   <h2 class="text-xl font-semibold">4. focus: と active: バリアント</h2>
   <p class="text-slate-700">
-    <code>hover:</code> と同じ仕組みで、<code>focus:</code>（タブキーやクリックで要素がフォーカスされた時）や
-    <code>active:</code>（クリック中）のスタイルも書けます。アクセシブルなフォームやボタンに欠かせません。
+    <code>hover:</code> と同じ仕組みで、<code>focus:</code
+    >（タブキーやクリックで要素がフォーカスされた時）や
+    <code>active:</code
+    >（クリック中）のスタイルも書けます。アクセシブルなフォームやボタンに欠かせません。
   </p>
 
   <DemoBlock
@@ -123,7 +136,9 @@ const meta = LESSONS.find((l) => l.slug === "expression/hover-and-transition")!;
   <LessonPanel tone="note" title="🧪 自分でやってみよう">
     <ol class="list-inside list-decimal space-y-1 text-sm">
       <li>
-        Demo 2 で <code>duration-300</code> のボタンの <code>ease-*</code> を <code>ease-in</code>、<code>ease-out</code>、<code>ease-in-out</code> に変えて、加減速の違いを感じてみましょう。
+        Demo 2 で <code>duration-300</code> のボタンの <code>ease-*</code> を <code
+          >ease-in</code
+        >、<code>ease-out</code>、<code>ease-in-out</code> に変えて、加減速の違いを感じてみましょう。
       </li>
       <li>
         Demo 3 の「影が大きくなる」カードに <code>hover:border-slate-400</code> も追加して、影と枠線が同時に変化するようにしてみましょう。

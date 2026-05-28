@@ -16,7 +16,9 @@ const meta = LESSONS.find((l) => l.slug === "modern/dark-mode")!;
   <LessonPanel tone="note" title="🎯 このレッスンで分かること">
     <ul class="list-inside list-disc space-y-1 text-sm">
       <li><code>dark:</code> バリアントでダークテーマ用スタイルを書く</li>
-      <li>OS の設定（<code>prefers-color-scheme</code>）で自動切り替えされる仕組み</li>
+      <li>
+        OS の設定（<code>prefers-color-scheme</code>）で自動切り替えされる仕組み
+      </li>
       <li>ライト・ダーク両対応のカードを設計するコツ</li>
     </ul>
   </LessonPanel>
@@ -114,13 +116,16 @@ const meta = LESSONS.find((l) => l.slug === "modern/dark-mode")!;
   <LessonPanel tone="note" title="🧪 自分でやってみよう">
     <ol class="list-inside list-decimal space-y-1 text-sm">
       <li>
-        OS のダークモード設定を切り替えて、Demo 1 のカードの配色が変わることを確認しましょう。
+        OS のダークモード設定を切り替えて、Demo 1
+        のカードの配色が変わることを確認しましょう。
       </li>
       <li>
         Demo 1 のカードに <code>dark:shadow-slate-900/50</code> を追加すると、ダークモードでの影の色も調整できます。
       </li>
       <li>
-        <code>dark:</code> なしで書かれた既存のデモ (例: typography レッスン) は、ダークモードでは読みにくくなります。<code>dark:text-slate-200</code> を追加するとどう変わるか試してみましょう。
+        <code>dark:</code> なしで書かれた既存のデモ (例: typography レッスン) は、ダークモードでは読みにくくなります。<code
+          >dark:text-slate-200</code
+        > を追加するとどう変わるか試してみましょう。
       </li>
     </ol>
   </LessonPanel>

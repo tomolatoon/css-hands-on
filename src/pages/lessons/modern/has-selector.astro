@@ -25,17 +25,20 @@ const meta = LESSONS.find((l) => l.slug === "modern/has-selector")!;
   <h2 class="text-xl font-semibold">1. :has() とは</h2>
   <p class="text-slate-700">
     CSS の <code>:has()</code> は「指定した子孫要素を持つ要素」にスタイルを適用するセレクタです。
-    従来の CSS は「子から親へ」のスタイル伝播が不可能でしたが、<code>:has()</code> によって可能になりました。
+    従来の CSS は「子から親へ」のスタイル伝播が不可能でしたが、<code
+      >:has()</code
+    > によって可能になりました。
   </p>
   <p class="text-slate-700">
-    Tailwind では <code>has-[セレクタ]:クラス</code> の形で書きます。
-    例: <code>has-[:checked]:bg-blue-50</code> = 「チェックされた子要素を持つ要素の背景を青くする」
+    Tailwind では <code>has-[セレクタ]:クラス</code> の形で書きます。 例: <code
+      >has-[:checked]:bg-blue-50</code
+    > = 「チェックされた子要素を持つ要素の背景を青くする」
   </p>
 
   <h2 class="text-xl font-semibold">2. チェックボックスカードの選択状態</h2>
   <p class="text-slate-700">
-    チェックボックスを内包するカードに <code>has-[:checked]:</code> を付けると、
-    チェックの ON/OFF に応じてカード自体の見た目を変えられます。JavaScript は不要です。
+    チェックボックスを内包するカードに <code>has-[:checked]:</code> を付けると、 チェックの
+    ON/OFF に応じてカード自体の見た目を変えられます。JavaScript は不要です。
   </p>
 
   <DemoBlock
@@ -83,7 +86,8 @@ const meta = LESSONS.find((l) => l.slug === "modern/has-selector")!;
 
   <h2 class="text-xl font-semibold">4. ラジオボタンで排他的な選択 UI</h2>
   <p class="text-slate-700">
-    ラジオボタンと <code>has-[:checked]:</code> を組み合わせると、選択されたオプションだけが強調されるトグル UI が作れます。
+    ラジオボタンと <code>has-[:checked]:</code> を組み合わせると、選択されたオプションだけが強調されるトグル
+    UI が作れます。
   </p>
 
   <DemoBlock
@@ -115,13 +119,18 @@ const meta = LESSONS.find((l) => l.slug === "modern/has-selector")!;
   <LessonPanel tone="note" title="🧪 自分でやってみよう">
     <ol class="list-inside list-decimal space-y-1 text-sm">
       <li>
-        Demo 2 のカードで <code>has-[:checked]:border-blue-500</code> を <code>has-[:checked]:border-violet-500</code> に変えて、チェック時のカラーを紫に変えましょう。
+        Demo 2 のカードで <code>has-[:checked]:border-blue-500</code> を <code
+          >has-[:checked]:border-violet-500</code
+        > に変えて、チェック時のカラーを紫に変えましょう。
       </li>
       <li>
-        Demo 3 の入力欄を実際にクリックして、ラベル枠とテキストが同時に変わることを確認しましょう。
+        Demo 3
+        の入力欄を実際にクリックして、ラベル枠とテキストが同時に変わることを確認しましょう。
       </li>
       <li>
-        <code>has-[:disabled]:</code> を使うと disabled な input を持つ親要素にスタイルを当てられます。<code>has-[:disabled]:opacity-50</code> を試してみましょう。
+        <code>has-[:disabled]:</code> を使うと disabled な input を持つ親要素にスタイルを当てられます。<code
+          >has-[:disabled]:opacity-50</code
+        > を試してみましょう。
       </li>
     </ol>
   </LessonPanel>

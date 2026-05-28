@@ -17,7 +17,9 @@ const meta = LESSONS.find((l) => l.slug === "expression/transform")!;
     <ul class="list-inside list-disc space-y-1 text-sm">
       <li><code>scale-*</code> で拡大・縮小する</li>
       <li><code>rotate-*</code> で回転させる</li>
-      <li><code>translate-x-*</code> / <code>translate-y-*</code> で平行移動する</li>
+      <li>
+        <code>translate-x-*</code> / <code>translate-y-*</code> で平行移動する
+      </li>
       <li><code>hover:</code> と組み合わせた「浮き上がるカード」を作る</li>
     </ul>
   </LessonPanel>
@@ -81,7 +83,8 @@ const meta = LESSONS.find((l) => l.slug === "expression/transform")!;
 
   <h2 class="text-xl font-semibold">3. translate（平行移動）</h2>
   <p class="text-slate-700">
-    <code>translate-x-4</code> = 右に 1rem 移動、<code>-translate-y-2</code> = 上に 0.5rem 移動します。
+    <code>translate-x-4</code> = 右に 1rem 移動、<code>-translate-y-2</code> = 上に
+    0.5rem 移動します。
     <code>hover:-translate-y-1</code> のように使うと、ホバー時に要素が少し浮き上がる演出ができます。
   </p>
 
@@ -134,7 +137,9 @@ const meta = LESSONS.find((l) => l.slug === "expression/transform")!;
         Demo 1 で <code>scale-125</code> の要素に <code>hover:scale-100</code> を追加してみましょう。ホバーすると元のサイズに戻る「縮む」インタラクションが作れます。
       </li>
       <li>
-        <code>hover:scale-105 hover:-translate-y-1 transition-all duration-200</code> を組み合わせると、スムーズな「浮き上がり + 拡大」の複合演出になります。
+        <code
+          >hover:scale-105 hover:-translate-y-1 transition-all duration-200</code
+        > を組み合わせると、スムーズな「浮き上がり + 拡大」の複合演出になります。
       </li>
     </ol>
   </LessonPanel>

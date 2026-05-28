@@ -18,11 +18,11 @@ CSS の基本概念を、Tailwind を使った「**動くデモ + そのマー�
 
 ## カリキュラム
 
-| # | スラグ | タイトル | 概要 |
-|---|---|---|---|
-| 01 | [`01-tailwind-basics`](src/pages/lessons/01-tailwind-basics.astro) | Tailwind のはじめ方 | ユーティリティクラスは「1 つで 1 プロパティ」。積み重ねて使う |
-| 02 | [`02-box-model`](src/pages/lessons/02-box-model.astro) | ボックスモデル | content / padding / border / margin と box-sizing |
-| 03 | [`03-display`](src/pages/lessons/03-display.astro) | display と整形コンテキスト | block / inline / inline-block の表示の違い |
+| #   | スラグ                                                             | タイトル                   | 概要                                                          |
+| --- | ------------------------------------------------------------------ | -------------------------- | ------------------------------------------------------------- |
+| 01  | [`01-tailwind-basics`](src/pages/lessons/01-tailwind-basics.astro) | Tailwind のはじめ方        | ユーティリティクラスは「1 つで 1 プロパティ」。積み重ねて使う |
+| 02  | [`02-box-model`](src/pages/lessons/02-box-model.astro)             | ボックスモデル             | content / padding / border / margin と box-sizing             |
+| 03  | [`03-display`](src/pages/lessons/03-display.astro)                 | display と整形コンテキスト | block / inline / inline-block の表示の違い                    |
 
 カリキュラムは [`src/content/lessons.ts`](src/content/lessons.ts) の `LESSONS` 配列が Single Source of Truth。配列の順番がそのまま学習順、トップページ並びと前後ナビの両方に反映される。
 
@@ -48,15 +48,15 @@ pnpm dev       # http://localhost:4321 で開発サーバ起動
 
 ### よく使うコマンド
 
-| コマンド | 用途 |
-|---|---|
-| `pnpm dev` | 開発サーバ起動(ホットリロードあり) |
-| `pnpm build` | `dist/` に静的サイトを生成 |
-| `pnpm preview` | ビルド結果をローカル配信 |
-| `pnpm astro:check` | Astro / TypeScript の型チェック |
-| `pnpm typecheck` | `tsc --noEmit` を含む厳しめチェック |
-| `pnpm format` | Prettier で整形(Astro + Tailwind プラグイン付) |
-| `pnpm format:check` | 整形差分のチェックのみ |
+| コマンド            | 用途                                           |
+| ------------------- | ---------------------------------------------- |
+| `pnpm dev`          | 開発サーバ起動(ホットリロードあり)             |
+| `pnpm build`        | `dist/` に静的サイトを生成                     |
+| `pnpm preview`      | ビルド結果をローカル配信                       |
+| `pnpm astro:check`  | Astro / TypeScript の型チェック                |
+| `pnpm typecheck`    | `tsc --noEmit` を含む厳しめチェック            |
+| `pnpm format`       | Prettier で整形(Astro + Tailwind プラグイン付) |
+| `pnpm format:check` | 整形差分のチェックのみ                         |
 
 ---
 
@@ -122,7 +122,12 @@ import { LESSONS } from "@/content/lessons";
 const meta = LESSONS.find((l) => l.slug === "04-flexbox")!;
 ---
 
-<LessonLayout slug={meta.slug} title={meta.title} summary={meta.summary} chapter={meta.chapter}>
+<LessonLayout
+  slug={meta.slug}
+  title={meta.title}
+  summary={meta.summary}
+  chapter={meta.chapter}
+>
   <LessonPanel tone="note" title="🎯 このレッスンで分かること">
     <ul class="list-inside list-disc space-y-1 text-sm">
       <li>...</li>

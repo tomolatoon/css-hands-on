@@ -16,8 +16,13 @@ const meta = LESSONS.find((l) => l.slug === "basics/positioning")!;
   <LessonPanel tone="note" title="🎯 このレッスンで分かること">
     <ul class="list-inside list-disc space-y-1 text-sm">
       <li><code>static</code> (デフォルト) とそれ以外の違い</li>
-      <li><code>relative</code> と <code>absolute</code> を組み合わせた絶対配置の基本</li>
-      <li>画面に固定する <code>fixed</code> と、スクロールに追従する <code>sticky</code></li>
+      <li>
+        <code>relative</code> と <code>absolute</code> を組み合わせた絶対配置の基本
+      </li>
+      <li>
+        画面に固定する <code>fixed</code> と、スクロールに追従する <code
+          >sticky</code>
+      </li>
     </ul>
   </LessonPanel>
 
@@ -27,8 +32,10 @@ const meta = LESSONS.find((l) => l.slug === "basics/positioning")!;
     しかし、アイコンを画像の右上に重ねたり、ツールチップを浮かせて表示したりしたい場合は、「配置（Positioning）」を変更する必要があります。
   </p>
   <p class="text-slate-700">
-    最もよく使うテクニックが、<strong>親要素に <code>relative</code> を指定し、子要素に <code>absolute</code> を指定する</strong>方法です。
-    これにより、子要素は「親要素の枠を基準として」自由な位置（top, right, bottom, left）に動かせるようになります。
+    最もよく使うテクニックが、<strong
+      >親要素に <code>relative</code> を指定し、子要素に <code>absolute</code> を指定する</strong
+    >方法です。 これにより、子要素は「親要素の枠を基準として」自由な位置（top,
+    right, bottom, left）に動かせるようになります。
   </p>
 
   <DemoBlock
@@ -46,12 +53,15 @@ const meta = LESSONS.find((l) => l.slug === "basics/positioning")!;
   />
 
   <p class="text-sm text-slate-500">
-    ※ もし親要素に <code>relative</code> を付け忘れると、<code>absolute</code> な子要素は「さらに上の <code>relative</code> な親」や、最終的には画面全体を基準に動いてしまい、意図せぬ場所に飛んでいってしまいます。
+    ※ もし親要素に <code>relative</code> を付け忘れると、<code>absolute</code> な子要素は「さらに上の
+    <code>relative</code> な親」や、最終的には画面全体を基準に動いてしまい、意図せぬ場所に飛んでいってしまいます。
   </p>
 
   <h2 class="text-xl font-semibold">2. 画面に固定する fixed</h2>
   <p class="text-slate-700">
-    <code>fixed</code> は <code>absolute</code> と似ていますが、基準となるのが「親要素」ではなく<strong>「ブラウザのウィンドウ（Viewport）」</strong>になります。
+    <code>fixed</code> は <code>absolute</code> と似ていますが、基準となるのが「親要素」ではなく<strong
+      >「ブラウザのウィンドウ（Viewport）」</strong
+    >になります。
     スクロールしても常に同じ場所に留まり続けるため、ヘッダーや「トップへ戻る」ボタン、モーダルウィンドウの背景などによく使われます。
   </p>
 
@@ -77,7 +87,11 @@ const meta = LESSONS.find((l) => l.slug === "basics/positioning")!;
 
   <h2 class="text-xl font-semibold">3. スクロールで追従する sticky</h2>
   <p class="text-slate-700">
-    <code>sticky</code> は、最初は通常の要素として配置されますが、画面をスクロールして要素が指定した位置（例：<code>top-0</code>）に到達すると、そこから<strong>画面に張り付いて（固定されて）動かなくなる</strong>という面白いプロパティです。
+    <code>sticky</code> は、最初は通常の要素として配置されますが、画面をスクロールして要素が指定した位置（例：<code
+      >top-0</code
+    >）に到達すると、そこから<strong
+      >画面に張り付いて（固定されて）動かなくなる</strong
+    >という面白いプロパティです。
     テーブルの見出し（th）や、ブログの目次などによく使われます。
   </p>
 
@@ -102,10 +116,14 @@ const meta = LESSONS.find((l) => l.slug === "basics/positioning")!;
   <LessonPanel tone="note" title="🧪 自分でやってみよう">
     <ol class="list-inside list-decimal space-y-1 text-sm">
       <li>
-        Demo 1 の <code>top-2 right-2</code> を <code>-top-2 -right-2</code>（マイナスの値）に変更して、バッジが親の枠から半分はみ出すようにしてみましょう。Tailwindでは頭に <code>-</code> をつけるとマイナスになります。
+        Demo 1 の <code>top-2 right-2</code> を <code>-top-2 -right-2</code
+        >（マイナスの値）に変更して、バッジが親の枠から半分はみ出すようにしてみましょう。Tailwindでは頭に
+        <code>-</code> をつけるとマイナスになります。
       </li>
       <li>
-        <code>inset-0</code> という便利なクラスがあります。これは <code>top-0 right-0 bottom-0 left-0</code> の省略形です。<code>absolute inset-0 bg-slate-900/50</code> を親要素に入れると、要素全体を覆うオーバーレイ（半透明の黒）が作れることを確認しましょう。
+        <code>inset-0</code> という便利なクラスがあります。これは <code
+          >top-0 right-0 bottom-0 left-0</code
+        > の省略形です。<code>absolute inset-0 bg-slate-900/50</code> を親要素に入れると、要素全体を覆うオーバーレイ（半透明の黒）が作れることを確認しましょう。
       </li>
     </ol>
   </LessonPanel>
