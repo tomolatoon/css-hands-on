@@ -91,22 +91,22 @@ const meta = LESSONS.find((l) => l.slug === "modern/has-selector")!;
     markup={`<div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
   <p class="text-xs text-slate-500 mb-3">配送方法を選択</p>
   <div class="space-y-2">
-    <label class="flex items-center gap-3 p-3 bg-white rounded-lg border-2 border-slate-200 has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50 cursor-pointer transition-colors">
+    <label class="group flex items-center gap-3 p-3 bg-white rounded-lg border-2 border-slate-200 has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50 cursor-pointer transition-colors">
       <input type="radio" name="shipping" value="standard" class="accent-emerald-600" />
       <div class="flex-1">
         <p class="text-sm font-medium text-slate-700">通常配送</p>
         <p class="text-xs text-slate-400">3〜5 営業日 / 無料</p>
       </div>
-      <span class="text-xs font-bold text-emerald-600 hidden has-[:checked]:inline">選択中</span>
+      <span class="text-xs font-bold text-emerald-600 hidden group-has-[:checked]:inline">選択中</span>
     </label>
 
-    <label class="flex items-center gap-3 p-3 bg-white rounded-lg border-2 border-slate-200 has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50 cursor-pointer transition-colors">
+    <label class="group flex items-center gap-3 p-3 bg-white rounded-lg border-2 border-slate-200 has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50 cursor-pointer transition-colors">
       <input type="radio" name="shipping" value="express" class="accent-emerald-600" />
       <div class="flex-1">
         <p class="text-sm font-medium text-slate-700">速達配送</p>
         <p class="text-xs text-slate-400">翌営業日 / ¥500</p>
       </div>
-      <span class="text-xs font-bold text-emerald-600 hidden has-[:checked]:inline">選択中</span>
+      <span class="text-xs font-bold text-emerald-600 hidden group-has-[:checked]:inline">選択中</span>
     </label>
   </div>
 </div>`}

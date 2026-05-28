@@ -64,20 +64,21 @@ const { prev, next } = getNeighbors(slug);
     地の文（マークダウン相当の領域）のタイポグラフィを最適化
     均一な space-y-6 ではなく、要素の種類に応じた「近接の原則」を適用する
   */
-  .lesson-content > :global(* + *) {
+  /* :where() で詳細度を 0 に下げ、後続の h2 ルールが !important なしで上書きできるようにする */
+  .lesson-content > :global(:where(* + *)) {
     margin-top: 1.75rem;
   }
-  
+
   /* 見出し：上を広く、下を狭くして直後の段落とのグループを明確にする */
   .lesson-content > :global(h2) {
-    margin-top: 3.5rem !important;
-    margin-bottom: 1.25rem !important;
+    margin-top: 3.5rem;
+    margin-bottom: 1.25rem;
   }
   .lesson-content > :global(h2:first-child) {
-    margin-top: 0 !important;
+    margin-top: 0;
   }
   .lesson-content > :global(h2 + *) {
-    margin-top: 0 !important;
+    margin-top: 0;
   }
 
   /* 行間と文字間隔を調整し、日本語の可読性を上げる */
