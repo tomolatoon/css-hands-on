@@ -2,6 +2,7 @@
 import LessonLayout from "@/layouts/LessonLayout.astro";
 import LessonPanel from "@/components/LessonPanel.astro";
 import DemoBlock from "@/components/DemoBlock.astro";
+import { html } from "@/lib/html";
 import { LESSONS } from "@/content/lessons";
 
 const meta = LESSONS.find((l) => l.slug === "basics/stacking-context")!;
@@ -27,16 +28,12 @@ const meta = LESSONS.find((l) => l.slug === "basics/stacking-context")!;
 
   <DemoBlock
     title="🖼️ Demo: z-index で重なり順を変える"
-    markup={`<div class="relative h-40 bg-slate-100 rounded-lg">
-  <!-- デフォルトでは後に書かれた要素が手前に来る -->
-  <div class="absolute top-4 left-4 w-24 h-24 bg-blue-400 rounded-md shadow-md flex items-center justify-center font-bold text-white z-20">
-    z-20 (青)
-  </div>
-  
-  <div class="absolute top-12 left-12 w-24 h-24 bg-red-400 rounded-md shadow-md flex items-center justify-center font-bold text-white z-10">
-    z-10 (赤)
-  </div>
-</div>`}
+    markup={html`<div class="relative h-40 rounded-lg bg-slate-100">
+      <!-- デフォルトでは後に書かれた要素が手前に来る -->
+      <div class="absolute top-4 left-4 z-20 flex h-24 w-24 items-center justify-center rounded-md bg-blue-400 font-bold text-white shadow-md">z-20 (青)</div>
+
+      <div class="absolute top-12 left-12 z-10 flex h-24 w-24 items-center justify-center rounded-md bg-red-400 font-bold text-white shadow-md">z-10 (赤)</div>
+    </div>`}
   />
 
   <h2 class="text-xl font-semibold">2. 罠: 重ね合わせコンテキスト (Stacking Context)</h2>
@@ -50,26 +47,22 @@ const meta = LESSONS.find((l) => l.slug === "basics/stacking-context")!;
 
   <DemoBlock
     title="🖼️ Demo: z-[9999] なのに負ける現象"
-    markup={`<div class="relative flex-1 w-full min-h-[15rem] bg-slate-100 rounded-lg overflow-hidden border border-slate-200">
-  
-  <!-- コンテキストA: z-indexが 10 -->
-  <div class="absolute top-6 left-4 z-10 bg-white p-4 border-2 border-slate-300 rounded-lg w-64 shadow-md">
-    <p class="text-sm font-bold mb-1">コンテキスト A (z-10)</p>
-    <p class="text-[10px] sm:text-xs text-slate-500 mb-4">この白い箱全体が1つのまとまり。</p>
-    
-    <!-- absolute ではなく、普通のフロー(relative)で配置しても z-index は効く -->
-    <div class="relative ml-auto w-max bg-red-500 text-white pl-3 pr-12 py-1.5 rounded shadow-lg z-[9999] text-xs font-bold">
-      z-[9999] (Aの子)
-    </div>
-  </div>
+    markup={html`<div class="relative min-h-[15rem] w-full flex-1 overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
+      <!-- コンテキストA: z-indexが 10 -->
+      <div class="absolute top-6 left-4 z-10 w-64 rounded-lg border-2 border-slate-300 bg-white p-4 shadow-md">
+        <p class="mb-1 text-sm font-bold">コンテキスト A (z-10)</p>
+        <p class="mb-4 text-[10px] text-slate-500 sm:text-xs">この白い箱全体が1つのまとまり。</p>
 
-  <!-- コンテキストB: z-indexが 20 -->
-  <div class="absolute inset-y-6 left-52 z-20 bg-blue-50 p-4 border-2 border-blue-300 rounded-lg w-48 shadow-lg flex flex-col justify-center">
-    <p class="text-sm font-bold text-blue-800">コンテキスト B (z-20)</p>
-    <p class="text-[10px] sm:text-xs text-blue-700 mt-2 leading-relaxed">親同士の戦いで勝っているので、Aの最強の子よりも手前に来る。</p>
-  </div>
+        <!-- absolute ではなく、普通のフロー(relative)で配置しても z-index は効く -->
+        <div class="relative z-[9999] ml-auto w-max rounded bg-red-500 py-1.5 pr-12 pl-3 text-xs font-bold text-white shadow-lg">z-[9999] (Aの子)</div>
+      </div>
 
-</div>`}
+      <!-- コンテキストB: z-indexが 20 -->
+      <div class="absolute inset-y-6 left-52 z-20 flex w-48 flex-col justify-center rounded-lg border-2 border-blue-300 bg-blue-50 p-4 shadow-lg">
+        <p class="text-sm font-bold text-blue-800">コンテキスト B (z-20)</p>
+        <p class="mt-2 text-[10px] leading-relaxed text-blue-700 sm:text-xs">親同士の戦いで勝っているので、Aの最強の子よりも手前に来る。</p>
+      </div>
+    </div>`}
   />
 
   <h2 class="text-xl font-semibold">3. 意図せずコンテキストが作られるケース</h2>
@@ -87,33 +80,28 @@ const meta = LESSONS.find((l) => l.slug === "basics/stacking-context")!;
 
   <DemoBlock
     title="🖼️ Demo: opacity がコンテキストを作る"
-    markup={`<div class="relative flex-1 w-full min-h-[18rem] bg-slate-100 rounded-lg overflow-hidden border border-slate-200">
-  
-  <!-- コンテキストを作らない普通の親 -->
-  <div class="absolute top-4 left-4 bg-white p-4 border-2 border-slate-300 rounded-lg w-64 shadow-sm">
-    <p class="text-sm font-bold mb-1">普通の親</p>
-    <p class="text-[10px] sm:text-xs text-slate-500 mb-3">この箱はコンテキストを作らない</p>
-    <div class="relative ml-auto w-max bg-green-500 text-white pl-3 pr-12 py-1.5 rounded shadow-lg z-50 text-xs font-bold">
-      z-50 (緑)
-    </div>
-  </div>
+    markup={html`<div class="relative min-h-[18rem] w-full flex-1 overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
+      <!-- コンテキストを作らない普通の親 -->
+      <div class="absolute top-4 left-4 w-64 rounded-lg border-2 border-slate-300 bg-white p-4 shadow-sm">
+        <p class="mb-1 text-sm font-bold">普通の親</p>
+        <p class="mb-3 text-[10px] text-slate-500 sm:text-xs">この箱はコンテキストを作らない</p>
+        <div class="relative z-50 ml-auto w-max rounded bg-green-500 py-1.5 pr-12 pl-3 text-xs font-bold text-white shadow-lg">z-50 (緑)</div>
+      </div>
 
-  <!-- opacity-90 によって新しいコンテキストが作られ、z-50 が親の中に閉じ込められる -->
-  <div class="absolute top-36 left-4 bg-white p-4 border-2 border-slate-300 rounded-lg w-64 shadow-sm opacity-90">
-    <p class="text-sm font-bold mb-1">opacity-90 の親</p>
-    <p class="text-[10px] sm:text-xs text-slate-500 mb-3">この箱がコンテキストを作る</p>
-    <div class="relative ml-auto w-max bg-red-500 text-white pl-3 pr-12 py-1.5 rounded shadow-lg z-[9999] text-xs font-bold">
-      z-[9999] (赤)
-    </div>
-  </div>
+      <!-- opacity-90 によって新しいコンテキストが作られ、z-50 が親の中に閉じ込められる -->
+      <div class="absolute top-36 left-4 w-64 rounded-lg border-2 border-slate-300 bg-white p-4 opacity-90 shadow-sm">
+        <p class="mb-1 text-sm font-bold">opacity-90 の親</p>
+        <p class="mb-3 text-[10px] text-slate-500 sm:text-xs">この箱がコンテキストを作る</p>
+        <div class="relative z-[9999] ml-auto w-max rounded bg-red-500 py-1.5 pr-12 pl-3 text-xs font-bold text-white shadow-lg">z-[9999] (赤)</div>
+      </div>
 
-  <!-- 後から書かれた要素が優先されるため、opacityコンテキストのz-9999はこの青枠に負ける -->
-  <!-- しかし、普通の親の中にある z-50 には負ける (青枠は z-index がないため) -->
-  <div class="absolute inset-y-4 left-52 w-48 bg-blue-50 p-4 border-2 border-blue-300 rounded-lg shadow-lg flex flex-col justify-center">
-    <p class="text-sm font-bold text-blue-800 mb-2">青枠 (z-indexなし)</p>
-    <p class="text-[10px] sm:text-xs text-blue-700 leading-relaxed">緑(z-50)は青の上に、赤(z-[9999])はopacity内に閉じ込められるため青の下になります。</p>
-  </div>
-</div>`}
+      <!-- 後から書かれた要素が優先されるため、opacityコンテキストのz-9999はこの青枠に負ける -->
+      <!-- しかし、普通の親の中にある z-50 には負ける (青枠は z-index がないため) -->
+      <div class="absolute inset-y-4 left-52 flex w-48 flex-col justify-center rounded-lg border-2 border-blue-300 bg-blue-50 p-4 shadow-lg">
+        <p class="mb-2 text-sm font-bold text-blue-800">青枠 (z-indexなし)</p>
+        <p class="text-[10px] leading-relaxed text-blue-700 sm:text-xs">緑(z-50)は青の上に、赤(z-[9999])はopacity内に閉じ込められるため青の下になります。</p>
+      </div>
+    </div>`}
   />
 
   <LessonPanel tone="note" title="🧪 自分でやってみよう">

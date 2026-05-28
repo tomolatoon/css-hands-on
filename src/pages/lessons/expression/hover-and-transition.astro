@@ -2,6 +2,7 @@
 import LessonLayout from "@/layouts/LessonLayout.astro";
 import LessonPanel from "@/components/LessonPanel.astro";
 import DemoBlock from "@/components/DemoBlock.astro";
+import { html } from "@/lib/html";
 import { LESSONS } from "@/content/lessons";
 
 const meta = LESSONS.find((l) => l.slug === "expression/hover-and-transition")!;
@@ -27,14 +28,10 @@ const meta = LESSONS.find((l) => l.slug === "expression/hover-and-transition")!;
 
   <DemoBlock
     title="🖼️ Demo: hover: だけ（瞬時切り替え）"
-    markup={`<div class="flex gap-4 p-6 bg-slate-50 rounded-lg">
-  <button class="px-5 py-2.5 bg-blue-600 hover:bg-blue-800 text-white font-medium rounded-lg">
-    ホバーしてみて
-  </button>
-  <button class="px-5 py-2.5 bg-slate-100 hover:bg-slate-300 text-slate-700 font-medium rounded-lg border border-slate-200">
-    こちらも
-  </button>
-</div>`}
+    markup={html`<div class="flex gap-4 rounded-lg bg-slate-50 p-6">
+      <button class="rounded-lg bg-blue-600 px-5 py-2.5 font-medium text-white hover:bg-blue-800">ホバーしてみて</button>
+      <button class="rounded-lg border border-slate-200 bg-slate-100 px-5 py-2.5 font-medium text-slate-700 hover:bg-slate-300">こちらも</button>
+    </div>`}
   />
 
   <h2 class="text-xl font-semibold">2. transition で滑らかにする</h2>
@@ -55,17 +52,11 @@ const meta = LESSONS.find((l) => l.slug === "expression/hover-and-transition")!;
 
   <DemoBlock
     title="🖼️ Demo: transition + duration の違い"
-    markup={`<div class="flex flex-wrap gap-4 p-6 bg-slate-50 rounded-lg">
-  <button class="px-5 py-2.5 bg-violet-600 hover:bg-violet-400 text-white font-medium rounded-lg transition duration-150">
-    duration-150（速い）
-  </button>
-  <button class="px-5 py-2.5 bg-violet-600 hover:bg-violet-400 text-white font-medium rounded-lg transition duration-300">
-    duration-300（標準）
-  </button>
-  <button class="px-5 py-2.5 bg-violet-600 hover:bg-violet-400 text-white font-medium rounded-lg transition duration-700">
-    duration-700（遅い）
-  </button>
-</div>`}
+    markup={html`<div class="flex flex-wrap gap-4 rounded-lg bg-slate-50 p-6">
+      <button class="rounded-lg bg-violet-600 px-5 py-2.5 font-medium text-white transition duration-150 hover:bg-violet-400">duration-150（速い）</button>
+      <button class="rounded-lg bg-violet-600 px-5 py-2.5 font-medium text-white transition duration-300 hover:bg-violet-400">duration-300（標準）</button>
+      <button class="rounded-lg bg-violet-600 px-5 py-2.5 font-medium text-white transition duration-700 hover:bg-violet-400">duration-700（遅い）</button>
+    </div>`}
   />
 
   <h2 class="text-xl font-semibold">3. よく使うホバーパターン</h2>
@@ -75,29 +66,23 @@ const meta = LESSONS.find((l) => l.slug === "expression/hover-and-transition")!;
 
   <DemoBlock
     title="🖼️ Demo: 実用的なホバーパターン集"
-    markup={`<div class="flex flex-wrap gap-4 p-6 bg-slate-100 rounded-lg">
-  <!-- 色が変わるボタン -->
-  <button class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-lg transition-colors duration-200">
-    色が変わる
-  </button>
+    markup={html`<div class="flex flex-wrap gap-4 rounded-lg bg-slate-100 p-6">
+      <!-- 色が変わるボタン -->
+      <button class="rounded-lg bg-emerald-600 px-5 py-2.5 font-medium text-white transition-colors duration-200 hover:bg-emerald-700">色が変わる</button>
 
-  <!-- 影が大きくなるカード -->
-  <div class="bg-white px-5 py-3 rounded-lg shadow hover:shadow-lg transition-shadow duration-300 border border-slate-200 text-sm font-medium text-slate-700 cursor-pointer">
-    影が大きくなる
-  </div>
+      <!-- 影が大きくなるカード -->
+      <div class="cursor-pointer rounded-lg border border-slate-200 bg-white px-5 py-3 text-sm font-medium text-slate-700 shadow transition-shadow duration-300 hover:shadow-lg">影が大きくなる</div>
 
-  <!-- 文字色が変わるリンク -->
-  <a href="#" class="text-blue-600 hover:text-blue-900 underline underline-offset-2 transition-colors duration-150 font-medium">
-    リンクカラー変化
-  </a>
+      <!-- 文字色が変わるリンク -->
+      <a href="#" class="font-medium text-blue-600 underline underline-offset-2 transition-colors duration-150 hover:text-blue-900"> リンクカラー変化 </a>
 
-  <!-- 背景色が変わるリスト項目 -->
-  <div class="bg-white rounded-lg border border-slate-200 overflow-hidden text-sm font-medium text-slate-700 w-40">
-    <div class="px-4 py-2 hover:bg-slate-50 transition-colors duration-150 cursor-pointer">項目 1</div>
-    <div class="px-4 py-2 hover:bg-slate-50 transition-colors duration-150 cursor-pointer border-t border-slate-100">項目 2</div>
-    <div class="px-4 py-2 hover:bg-slate-50 transition-colors duration-150 cursor-pointer border-t border-slate-100">項目 3</div>
-  </div>
-</div>`}
+      <!-- 背景色が変わるリスト項目 -->
+      <div class="w-40 overflow-hidden rounded-lg border border-slate-200 bg-white text-sm font-medium text-slate-700">
+        <div class="cursor-pointer px-4 py-2 transition-colors duration-150 hover:bg-slate-50">項目 1</div>
+        <div class="cursor-pointer border-t border-slate-100 px-4 py-2 transition-colors duration-150 hover:bg-slate-50">項目 2</div>
+        <div class="cursor-pointer border-t border-slate-100 px-4 py-2 transition-colors duration-150 hover:bg-slate-50">項目 3</div>
+      </div>
+    </div>`}
   />
 
   <h2 class="text-xl font-semibold">4. focus: と active: バリアント</h2>
@@ -108,19 +93,13 @@ const meta = LESSONS.find((l) => l.slug === "expression/hover-and-transition")!;
 
   <DemoBlock
     title="🖼️ Demo: focus: と active: の動作確認"
-    markup={`<div class="flex flex-wrap gap-4 p-6 bg-slate-50 rounded-lg items-start">
-  <!-- フォーカス時にリングが出る入力欄 -->
-  <input
-    type="text"
-    placeholder="クリックしてみて (focus:)"
-    class="px-4 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-150"
-  />
+    markup={html`<div class="flex flex-wrap items-start gap-4 rounded-lg bg-slate-50 p-6">
+      <!-- フォーカス時にリングが出る入力欄 -->
+      <input type="text" placeholder="クリックしてみて (focus:)" class="rounded-lg border border-slate-300 px-4 py-2 text-sm transition-all duration-150 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200" />
 
-  <!-- クリック中に少し暗くなるボタン -->
-  <button class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-900 text-white font-medium rounded-lg transition-colors duration-100">
-    押してみて (active:)
-  </button>
-</div>`}
+      <!-- クリック中に少し暗くなるボタン -->
+      <button class="rounded-lg bg-indigo-600 px-5 py-2.5 font-medium text-white transition-colors duration-100 hover:bg-indigo-700 active:bg-indigo-900">押してみて (active:)</button>
+    </div>`}
   />
 
   <LessonPanel tone="note" title="🧪 自分でやってみよう">

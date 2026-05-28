@@ -2,6 +2,7 @@
 import LessonLayout from "@/layouts/LessonLayout.astro";
 import LessonPanel from "@/components/LessonPanel.astro";
 import DemoBlock from "@/components/DemoBlock.astro";
+import { html } from "@/lib/html";
 import { LESSONS } from "@/content/lessons";
 
 const meta = LESSONS.find((l) => l.slug === "basics/colors-and-backgrounds")!;
@@ -27,44 +28,44 @@ const meta = LESSONS.find((l) => l.slug === "basics/colors-and-backgrounds")!;
 
   <DemoBlock
     title="🖼️ Demo: シェードの違い（sky 系）"
-    markup={`<div class="flex gap-2 p-4 bg-slate-50 rounded-lg border border-slate-200 flex-wrap">
-  <div class="flex flex-col items-center gap-1">
-    <div class="w-12 h-12 rounded bg-sky-100 border border-slate-200"></div>
-    <span class="text-xs text-slate-500">100</span>
-  </div>
-  <div class="flex flex-col items-center gap-1">
-    <div class="w-12 h-12 rounded bg-sky-200 border border-slate-200"></div>
-    <span class="text-xs text-slate-500">200</span>
-  </div>
-  <div class="flex flex-col items-center gap-1">
-    <div class="w-12 h-12 rounded bg-sky-300"></div>
-    <span class="text-xs text-slate-500">300</span>
-  </div>
-  <div class="flex flex-col items-center gap-1">
-    <div class="w-12 h-12 rounded bg-sky-400"></div>
-    <span class="text-xs text-slate-500">400</span>
-  </div>
-  <div class="flex flex-col items-center gap-1">
-    <div class="w-12 h-12 rounded bg-sky-500"></div>
-    <span class="text-xs text-slate-500">500</span>
-  </div>
-  <div class="flex flex-col items-center gap-1">
-    <div class="w-12 h-12 rounded bg-sky-600"></div>
-    <span class="text-xs text-slate-500">600</span>
-  </div>
-  <div class="flex flex-col items-center gap-1">
-    <div class="w-12 h-12 rounded bg-sky-700"></div>
-    <span class="text-xs text-slate-500">700</span>
-  </div>
-  <div class="flex flex-col items-center gap-1">
-    <div class="w-12 h-12 rounded bg-sky-800"></div>
-    <span class="text-xs text-slate-500">800</span>
-  </div>
-  <div class="flex flex-col items-center gap-1">
-    <div class="w-12 h-12 rounded bg-sky-900"></div>
-    <span class="text-xs text-slate-500">900</span>
-  </div>
-</div>`}
+    markup={html`<div class="flex flex-wrap gap-2 rounded-lg border border-slate-200 bg-slate-50 p-4">
+      <div class="flex flex-col items-center gap-1">
+        <div class="h-12 w-12 rounded border border-slate-200 bg-sky-100"></div>
+        <span class="text-xs text-slate-500">100</span>
+      </div>
+      <div class="flex flex-col items-center gap-1">
+        <div class="h-12 w-12 rounded border border-slate-200 bg-sky-200"></div>
+        <span class="text-xs text-slate-500">200</span>
+      </div>
+      <div class="flex flex-col items-center gap-1">
+        <div class="h-12 w-12 rounded bg-sky-300"></div>
+        <span class="text-xs text-slate-500">300</span>
+      </div>
+      <div class="flex flex-col items-center gap-1">
+        <div class="h-12 w-12 rounded bg-sky-400"></div>
+        <span class="text-xs text-slate-500">400</span>
+      </div>
+      <div class="flex flex-col items-center gap-1">
+        <div class="h-12 w-12 rounded bg-sky-500"></div>
+        <span class="text-xs text-slate-500">500</span>
+      </div>
+      <div class="flex flex-col items-center gap-1">
+        <div class="h-12 w-12 rounded bg-sky-600"></div>
+        <span class="text-xs text-slate-500">600</span>
+      </div>
+      <div class="flex flex-col items-center gap-1">
+        <div class="h-12 w-12 rounded bg-sky-700"></div>
+        <span class="text-xs text-slate-500">700</span>
+      </div>
+      <div class="flex flex-col items-center gap-1">
+        <div class="h-12 w-12 rounded bg-sky-800"></div>
+        <span class="text-xs text-slate-500">800</span>
+      </div>
+      <div class="flex flex-col items-center gap-1">
+        <div class="h-12 w-12 rounded bg-sky-900"></div>
+        <span class="text-xs text-slate-500">900</span>
+      </div>
+    </div>`}
   />
 
   <h2 class="text-xl font-semibold">2. 透明度付きカラー（/ 記法）</h2>
@@ -75,27 +76,27 @@ const meta = LESSONS.find((l) => l.slug === "basics/colors-and-backgrounds")!;
 
   <DemoBlock
     title="🖼️ Demo: 透明度付き背景"
-    markup={`<div class="relative p-4 bg-gradient-to-br from-violet-500 to-indigo-600 rounded-lg overflow-hidden">
-  <p class="text-white font-semibold mb-3 text-sm">背景の上に重ねたオーバーレイ</p>
-  <div class="flex gap-3">
-    <div class="bg-white/10 rounded-lg p-3 text-center flex-1">
-      <p class="text-white text-xs font-medium">white/10</p>
-      <p class="text-white/60 text-xs mt-1">10%</p>
-    </div>
-    <div class="bg-white/25 rounded-lg p-3 text-center flex-1">
-      <p class="text-white text-xs font-medium">white/25</p>
-      <p class="text-white/60 text-xs mt-1">25%</p>
-    </div>
-    <div class="bg-white/50 rounded-lg p-3 text-center flex-1">
-      <p class="text-white text-xs font-medium">white/50</p>
-      <p class="text-white/60 text-xs mt-1">50%</p>
-    </div>
-    <div class="bg-white/75 rounded-lg p-3 text-center flex-1">
-      <p class="text-slate-800 text-xs font-medium">white/75</p>
-      <p class="text-slate-500 text-xs mt-1">75%</p>
-    </div>
-  </div>
-</div>`}
+    markup={html`<div class="relative overflow-hidden rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 p-4">
+      <p class="mb-3 text-sm font-semibold text-white">背景の上に重ねたオーバーレイ</p>
+      <div class="flex gap-3">
+        <div class="flex-1 rounded-lg bg-white/10 p-3 text-center">
+          <p class="text-xs font-medium text-white">white/10</p>
+          <p class="mt-1 text-xs text-white/60">10%</p>
+        </div>
+        <div class="flex-1 rounded-lg bg-white/25 p-3 text-center">
+          <p class="text-xs font-medium text-white">white/25</p>
+          <p class="mt-1 text-xs text-white/60">25%</p>
+        </div>
+        <div class="flex-1 rounded-lg bg-white/50 p-3 text-center">
+          <p class="text-xs font-medium text-white">white/50</p>
+          <p class="mt-1 text-xs text-white/60">50%</p>
+        </div>
+        <div class="flex-1 rounded-lg bg-white/75 p-3 text-center">
+          <p class="text-xs font-medium text-slate-800">white/75</p>
+          <p class="mt-1 text-xs text-slate-500">75%</p>
+        </div>
+      </div>
+    </div>`}
   />
 
   <h2 class="text-xl font-semibold">3. グラデーション</h2>
@@ -111,17 +112,17 @@ const meta = LESSONS.find((l) => l.slug === "basics/colors-and-backgrounds")!;
 
   <DemoBlock
     title="🖼️ Demo: グラデーションのパターン"
-    markup={`<div class="space-y-3 p-4 bg-slate-50 rounded-lg border border-slate-200">
-  <div class="h-14 rounded-lg bg-gradient-to-r from-pink-500 to-orange-400 flex items-center px-4">
-    <span class="text-white font-semibold text-sm">from-pink-500 to-orange-400 (右方向)</span>
-  </div>
-  <div class="h-14 rounded-lg bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-500 flex items-center px-4">
-    <span class="text-white font-semibold text-sm">from-emerald-400 via-cyan-400 to-blue-500 (中間色あり)</span>
-  </div>
-  <div class="h-14 rounded-lg bg-gradient-to-br from-violet-600 to-indigo-400 flex items-center px-4">
-    <span class="text-white font-semibold text-sm">from-violet-600 to-indigo-400 (右下方向)</span>
-  </div>
-</div>`}
+    markup={html`<div class="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
+      <div class="flex h-14 items-center rounded-lg bg-gradient-to-r from-pink-500 to-orange-400 px-4">
+        <span class="text-sm font-semibold text-white">from-pink-500 to-orange-400 (右方向)</span>
+      </div>
+      <div class="flex h-14 items-center rounded-lg bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-500 px-4">
+        <span class="text-sm font-semibold text-white">from-emerald-400 via-cyan-400 to-blue-500 (中間色あり)</span>
+      </div>
+      <div class="flex h-14 items-center rounded-lg bg-gradient-to-br from-violet-600 to-indigo-400 px-4">
+        <span class="text-sm font-semibold text-white">from-violet-600 to-indigo-400 (右下方向)</span>
+      </div>
+    </div>`}
   />
 
   <LessonPanel tone="note" title="🧪 自分でやってみよう">

@@ -2,6 +2,7 @@
 import LessonLayout from "@/layouts/LessonLayout.astro";
 import LessonPanel from "@/components/LessonPanel.astro";
 import DemoBlock from "@/components/DemoBlock.astro";
+import { html } from "@/lib/html";
 import { LESSONS } from "@/content/lessons";
 
 const meta = LESSONS.find((l) => l.slug === "layout/flexbox")!;
@@ -31,27 +32,27 @@ const meta = LESSONS.find((l) => l.slug === "layout/flexbox")!;
 
   <DemoBlock
     title="🖼️ Demo: flexによる横並びと flex-col による縦並び"
-    markup={`<div class="grid grid-cols-2 gap-8">
-  <!-- 左：デフォルトの flex (flex-row) -->
-  <div>
-    <p class="mb-2 text-sm font-bold">flex (横並び)</p>
-    <div class="flex bg-slate-100 p-2 rounded-lg gap-2 border border-slate-300">
-      <div class="bg-blue-300 text-slate-800 p-2 rounded">Item 1</div>
-      <div class="bg-blue-400 text-slate-800 p-2 rounded">Item 2</div>
-      <div class="bg-blue-500 text-slate-800 p-2 rounded">Item 3</div>
-    </div>
-  </div>
+    markup={html`<div class="grid grid-cols-2 gap-8">
+      <!-- 左：デフォルトの flex (flex-row) -->
+      <div>
+        <p class="mb-2 text-sm font-bold">flex (横並び)</p>
+        <div class="flex gap-2 rounded-lg border border-slate-300 bg-slate-100 p-2">
+          <div class="rounded bg-blue-300 p-2 text-slate-800">Item 1</div>
+          <div class="rounded bg-blue-400 p-2 text-slate-800">Item 2</div>
+          <div class="rounded bg-blue-500 p-2 text-slate-800">Item 3</div>
+        </div>
+      </div>
 
-  <!-- 右：flex-col -->
-  <div>
-    <p class="mb-2 text-sm font-bold">flex flex-col (縦並び)</p>
-    <div class="flex flex-col bg-slate-100 p-2 rounded-lg gap-2 border border-slate-300">
-      <div class="bg-emerald-300 text-slate-800 p-2 rounded">Item 1</div>
-      <div class="bg-emerald-400 text-slate-800 p-2 rounded">Item 2</div>
-      <div class="bg-emerald-500 text-slate-800 p-2 rounded">Item 3</div>
-    </div>
-  </div>
-</div>`}
+      <!-- 右：flex-col -->
+      <div>
+        <p class="mb-2 text-sm font-bold">flex flex-col (縦並び)</p>
+        <div class="flex flex-col gap-2 rounded-lg border border-slate-300 bg-slate-100 p-2">
+          <div class="rounded bg-emerald-300 p-2 text-slate-800">Item 1</div>
+          <div class="rounded bg-emerald-400 p-2 text-slate-800">Item 2</div>
+          <div class="rounded bg-emerald-500 p-2 text-slate-800">Item 3</div>
+        </div>
+      </div>
+    </div>`}
   />
 
   <h2 class="text-xl font-semibold">2. 配置の制御: justify-* と items-*</h2>
@@ -68,30 +69,28 @@ const meta = LESSONS.find((l) => l.slug === "layout/flexbox")!;
 
   <DemoBlock
     title="🖼️ Demo: justify と items による配置"
-    markup={`<div class="space-y-4">
-  <!-- justify-between (両端揃え) -->
-  <div>
-    <p class="text-xs mb-1">justify-between items-center (ヘッダーなどでよく使う)</p>
-    <div class="flex justify-between items-center bg-slate-100 p-4 rounded-lg border border-slate-300">
-      <div class="font-bold text-slate-700 text-xl">LOGO</div>
-      <div class="flex gap-4">
-        <span class="text-sm">Home</span>
-        <span class="text-sm">About</span>
-        <span class="text-sm">Contact</span>
+    markup={html`<div class="space-y-4">
+      <!-- justify-between (両端揃え) -->
+      <div>
+        <p class="mb-1 text-xs">justify-between items-center (ヘッダーなどでよく使う)</p>
+        <div class="flex items-center justify-between rounded-lg border border-slate-300 bg-slate-100 p-4">
+          <div class="text-xl font-bold text-slate-700">LOGO</div>
+          <div class="flex gap-4">
+            <span class="text-sm">Home</span>
+            <span class="text-sm">About</span>
+            <span class="text-sm">Contact</span>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
 
-  <!-- 完璧な中央揃え -->
-  <div>
-    <p class="text-xs mb-1">justify-center items-center (ど真ん中に配置)</p>
-    <div class="flex justify-center items-center h-32 bg-slate-100 rounded-lg border border-slate-300">
-      <div class="bg-brand-500 text-white px-4 py-2 rounded-full font-bold">
-        Perfect Center
+      <!-- 完璧な中央揃え -->
+      <div>
+        <p class="mb-1 text-xs">justify-center items-center (ど真ん中に配置)</p>
+        <div class="flex h-32 items-center justify-center rounded-lg border border-slate-300 bg-slate-100">
+          <div class="rounded-full bg-brand-500 px-4 py-2 font-bold text-white">Perfect Center</div>
+        </div>
       </div>
-    </div>
-  </div>
-</div>`}
+    </div>`}
   />
 
   <h2 class="text-xl font-semibold">3. 要素間の隙間を作る gap</h2>
@@ -102,12 +101,12 @@ const meta = LESSONS.find((l) => l.slug === "layout/flexbox")!;
 
   <DemoBlock
     title="🖼️ Demo: gap-4 による隙間管理"
-    markup={`<div class="flex gap-4 bg-slate-100 p-4 rounded-lg border border-slate-300">
-  <div class="flex-1 bg-amber-200 h-16 rounded-md flex items-center justify-center font-bold text-slate-700">A</div>
-  <div class="flex-1 bg-amber-300 h-16 rounded-md flex items-center justify-center font-bold text-slate-700">B</div>
-  <div class="flex-1 bg-amber-400 h-16 rounded-md flex items-center justify-center font-bold text-slate-700">C</div>
-  <div class="flex-1 bg-amber-500 h-16 rounded-md flex items-center justify-center font-bold text-slate-700">D</div>
-</div>`}
+    markup={html`<div class="flex gap-4 rounded-lg border border-slate-300 bg-slate-100 p-4">
+      <div class="flex h-16 flex-1 items-center justify-center rounded-md bg-amber-200 font-bold text-slate-700">A</div>
+      <div class="flex h-16 flex-1 items-center justify-center rounded-md bg-amber-300 font-bold text-slate-700">B</div>
+      <div class="flex h-16 flex-1 items-center justify-center rounded-md bg-amber-400 font-bold text-slate-700">C</div>
+      <div class="flex h-16 flex-1 items-center justify-center rounded-md bg-amber-500 font-bold text-slate-700">D</div>
+    </div>`}
   />
   <p class="mt-2 text-xs text-slate-500">
     ※ <code>flex-1</code> は次のレッスンで解説しますが「均等に幅を分ける」魔法のクラスです。

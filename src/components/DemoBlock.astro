@@ -4,7 +4,8 @@ interface Props {
   markup: string;
   lang?: string;
 }
-const { title, markup, lang = "HTML" } = Astro.props;
+const { title, markup: rawMarkup, lang = "HTML" } = Astro.props;
+const markup = rawMarkup.trim();
 ---
 
 <div class="db">

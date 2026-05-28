@@ -2,6 +2,7 @@
 import LessonLayout from "@/layouts/LessonLayout.astro";
 import LessonPanel from "@/components/LessonPanel.astro";
 import DemoBlock from "@/components/DemoBlock.astro";
+import { html } from "@/lib/html";
 import { LESSONS } from "@/content/lessons";
 
 const meta = LESSONS.find((l) => l.slug === "basics/tailwind-basics")!;
@@ -27,12 +28,7 @@ const meta = LESSONS.find((l) => l.slug === "basics/tailwind-basics")!;
     <span class="text-sm text-slate-500">(※ 影や角丸など、複数プロパティがまとまった便利クラスもあります)</span>
   </p>
 
-  <DemoBlock
-    title="🖼️ Demo: 3 つのクラスだけで「色付きの箱」を作る"
-    markup={`<div class="bg-amber-100 p-4 rounded-md">
-  こんにちは
-</div>`}
-  />
+  <DemoBlock title="🖼️ Demo: 3 つのクラスだけで「色付きの箱」を作る" markup={html`<div class="rounded-md bg-amber-100 p-4">こんにちは</div>`} />
 
   <p class="text-slate-700">上の例では 3 つのクラスを使っています:</p>
   <ul class="list-inside list-disc space-y-1 text-sm text-slate-700">
@@ -54,12 +50,7 @@ const meta = LESSONS.find((l) => l.slug === "basics/tailwind-basics")!;
     <code>class</code> の中で書く <strong>順番は無関係</strong> です。
   </p>
 
-  <DemoBlock
-    title="🖼️ Demo: 7 つのクラスを積み重ねて「タグ風」のスパンを作る"
-    markup={`<span class="bg-brand-500 text-white px-3 py-1 rounded-full font-mono text-sm font-semibold">
-  utility-first
-</span>`}
-  />
+  <DemoBlock title="🖼️ Demo: 7 つのクラスを積み重ねて「タグ風」のスパンを作る" markup={html`<span class="rounded-full bg-brand-500 px-3 py-1 font-mono text-sm font-semibold text-white"> utility-first </span>`} />
 
   <p class="text-slate-700">内訳:</p>
   <ul class="list-inside list-disc space-y-1 text-sm text-slate-700">
@@ -81,12 +72,12 @@ const meta = LESSONS.find((l) => l.slug === "basics/tailwind-basics")!;
 
   <DemoBlock
     title="🖼️ Demo: クラスを 1 行ずつ追加していく"
-    markup={`<div class="space-y-2">
-  <div class="bg-slate-200 p-2">① 何もしない</div>
-  <div class="bg-slate-200 p-2 rounded">② + rounded</div>
-  <div class="bg-slate-200 p-2 rounded shadow-md">③ + shadow-md</div>
-  <div class="bg-slate-200 p-2 rounded shadow-md text-center font-bold">④ + text-center font-bold</div>
-</div>`}
+    markup={html`<div class="space-y-2">
+      <div class="bg-slate-200 p-2">① 何もしない</div>
+      <div class="rounded bg-slate-200 p-2">② + rounded</div>
+      <div class="rounded bg-slate-200 p-2 shadow-md">③ + shadow-md</div>
+      <div class="rounded bg-slate-200 p-2 text-center font-bold shadow-md">④ + text-center font-bold</div>
+    </div>`}
   />
 
   <LessonPanel tone="note" title="🧪 自分でやってみよう">

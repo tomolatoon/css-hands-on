@@ -2,6 +2,7 @@
 import LessonLayout from "@/layouts/LessonLayout.astro";
 import LessonPanel from "@/components/LessonPanel.astro";
 import DemoBlock from "@/components/DemoBlock.astro";
+import { html } from "@/lib/html";
 import { LESSONS } from "@/content/lessons";
 
 const meta = LESSONS.find((l) => l.slug === "layout/css-grid")!;
@@ -26,15 +27,15 @@ const meta = LESSONS.find((l) => l.slug === "layout/css-grid")!;
 
   <DemoBlock
     title="🖼️ Demo: grid-cols-3 で簡単に3列にする"
-    markup={`<!-- grid と grid-cols-3 を指定するだけで、子要素が勝手に3列のマス目に配置される -->
-<div class="grid grid-cols-3 gap-4 bg-slate-100 p-4 rounded-lg border border-slate-300 text-center font-bold text-slate-700">
-  <div class="bg-indigo-200 py-6 rounded">1</div>
-  <div class="bg-indigo-200 py-6 rounded">2</div>
-  <div class="bg-indigo-200 py-6 rounded">3</div>
-  <div class="bg-indigo-300 py-6 rounded">4</div>
-  <div class="bg-indigo-300 py-6 rounded">5</div>
-  <div class="bg-indigo-300 py-6 rounded">6</div>
-</div>`}
+    markup={html`<!-- grid と grid-cols-3 を指定するだけで、子要素が勝手に3列のマス目に配置される -->
+      <div class="grid grid-cols-3 gap-4 rounded-lg border border-slate-300 bg-slate-100 p-4 text-center font-bold text-slate-700">
+        <div class="rounded bg-indigo-200 py-6">1</div>
+        <div class="rounded bg-indigo-200 py-6">2</div>
+        <div class="rounded bg-indigo-200 py-6">3</div>
+        <div class="rounded bg-indigo-300 py-6">4</div>
+        <div class="rounded bg-indigo-300 py-6">5</div>
+        <div class="rounded bg-indigo-300 py-6">6</div>
+      </div>`}
   />
 
   <h2 class="text-xl font-semibold">2. 複数マスをまたぐ（span）</h2>
@@ -45,35 +46,23 @@ const meta = LESSONS.find((l) => l.slug === "layout/css-grid")!;
 
   <DemoBlock
     title="🖼️ Demo: col-span と row-span で作る Bento UI"
-    markup={`<!-- 4列のグリッドを定義 -->
-<div class="grid grid-cols-4 grid-rows-3 gap-4 bg-slate-100 p-4 rounded-lg border border-slate-300 h-96">
-  
-  <!-- 縦横に2マスずつまたぐ（大きく目立たせる） -->
-  <div class="col-span-2 row-span-2 bg-gradient-to-br from-purple-400 to-indigo-500 rounded-xl shadow p-4 text-white flex items-end font-bold text-xl">
-    Feature A (2x2)
-  </div>
+    markup={html`<!-- 4列のグリッドを定義 -->
+      <div class="grid h-96 grid-cols-4 grid-rows-3 gap-4 rounded-lg border border-slate-300 bg-slate-100 p-4">
+        <!-- 縦横に2マスずつまたぐ（大きく目立たせる） -->
+        <div class="col-span-2 row-span-2 flex items-end rounded-xl bg-gradient-to-br from-purple-400 to-indigo-500 p-4 text-xl font-bold text-white shadow">Feature A (2x2)</div>
 
-  <!-- 横に2マスまたぐ -->
-  <div class="col-span-2 bg-emerald-400 rounded-xl shadow p-4 text-white font-bold flex items-center justify-center">
-    Feature B (2x1)
-  </div>
+        <!-- 横に2マスまたぐ -->
+        <div class="col-span-2 flex items-center justify-center rounded-xl bg-emerald-400 p-4 font-bold text-white shadow">Feature B (2x1)</div>
 
-  <!-- 通常の1マス -->
-  <div class="bg-amber-400 rounded-xl shadow p-4 text-amber-900 font-bold flex items-center justify-center">
-    C
-  </div>
+        <!-- 通常の1マス -->
+        <div class="flex items-center justify-center rounded-xl bg-amber-400 p-4 font-bold text-amber-900 shadow">C</div>
 
-  <!-- 通常の1マス -->
-  <div class="bg-pink-400 rounded-xl shadow p-4 text-white font-bold flex items-center justify-center">
-    D
-  </div>
+        <!-- 通常の1マス -->
+        <div class="flex items-center justify-center rounded-xl bg-pink-400 p-4 font-bold text-white shadow">D</div>
 
-  <!-- 一番下で、横に4マス全部またぐ -->
-  <div class="col-span-4 bg-sky-400 rounded-xl shadow p-4 text-white font-bold flex items-center justify-center">
-    Feature E (4x1)
-  </div>
-
-</div>`}
+        <!-- 一番下で、横に4マス全部またぐ -->
+        <div class="col-span-4 flex items-center justify-center rounded-xl bg-sky-400 p-4 font-bold text-white shadow">Feature E (4x1)</div>
+      </div>`}
   />
 
   <LessonPanel tone="note" title="🧪 自分でやってみよう">

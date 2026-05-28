@@ -2,6 +2,7 @@
 import LessonLayout from "@/layouts/LessonLayout.astro";
 import LessonPanel from "@/components/LessonPanel.astro";
 import DemoBlock from "@/components/DemoBlock.astro";
+import { html } from "@/lib/html";
 import { LESSONS } from "@/content/lessons";
 
 const meta = LESSONS.find((l) => l.slug === "basics/display")!;
@@ -27,26 +28,26 @@ const meta = LESSONS.find((l) => l.slug === "basics/display")!;
 
   <DemoBlock
     title="🖼️ Demo: block / inline / inline-block を見比べる"
-    markup={`<div class="space-y-4">
-  <div class="p-3 border border-dashed border-slate-400 rounded-md">
-    <h3 class="text-sm text-slate-500 mb-2 font-mono">① block：縦に積まれる。w-20 が効く</h3>
-    <span class="block w-20 px-3 py-1.5 bg-amber-200 rounded mb-1">A</span>
-    <span class="block w-20 px-3 py-1.5 bg-amber-200 rounded mb-1">B</span>
-    <span class="block w-20 px-3 py-1.5 bg-amber-200 rounded mb-1">C</span>
-  </div>
-  <div class="p-3 border border-dashed border-slate-400 rounded-md">
-    <h3 class="text-sm text-slate-500 mb-2 font-mono">② inline：横に流れる。w-20 は無視される</h3>
-    <span class="inline w-20 px-3 py-1.5 bg-amber-200 rounded">A</span>
-    <span class="inline w-20 px-3 py-1.5 bg-amber-200 rounded">B</span>
-    <span class="inline w-20 px-3 py-1.5 bg-amber-200 rounded">C</span>
-  </div>
-  <div class="p-3 border border-dashed border-slate-400 rounded-md">
-    <h3 class="text-sm text-slate-500 mb-2 font-mono">③ inline-block：横に並ぶ。かつ w-20 が効く</h3>
-    <span class="inline-block w-20 px-3 py-1.5 bg-amber-200 rounded mr-1">A</span>
-    <span class="inline-block w-20 px-3 py-1.5 bg-amber-200 rounded mr-1">B</span>
-    <span class="inline-block w-20 px-3 py-1.5 bg-amber-200 rounded mr-1">C</span>
-  </div>
-</div>`}
+    markup={html`<div class="space-y-4">
+      <div class="rounded-md border border-dashed border-slate-400 p-3">
+        <h3 class="mb-2 font-mono text-sm text-slate-500">① block：縦に積まれる。w-20 が効く</h3>
+        <span class="mb-1 block w-20 rounded bg-amber-200 px-3 py-1.5">A</span>
+        <span class="mb-1 block w-20 rounded bg-amber-200 px-3 py-1.5">B</span>
+        <span class="mb-1 block w-20 rounded bg-amber-200 px-3 py-1.5">C</span>
+      </div>
+      <div class="rounded-md border border-dashed border-slate-400 p-3">
+        <h3 class="mb-2 font-mono text-sm text-slate-500">② inline：横に流れる。w-20 は無視される</h3>
+        <span class="inline w-20 rounded bg-amber-200 px-3 py-1.5">A</span>
+        <span class="inline w-20 rounded bg-amber-200 px-3 py-1.5">B</span>
+        <span class="inline w-20 rounded bg-amber-200 px-3 py-1.5">C</span>
+      </div>
+      <div class="rounded-md border border-dashed border-slate-400 p-3">
+        <h3 class="mb-2 font-mono text-sm text-slate-500">③ inline-block：横に並ぶ。かつ w-20 が効く</h3>
+        <span class="mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5">A</span>
+        <span class="mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5">B</span>
+        <span class="mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5">C</span>
+      </div>
+    </div>`}
   />
 
   <h2 class="text-xl font-semibold">2. 整形コンテキスト(Formatting Context)</h2>
@@ -69,20 +70,20 @@ const meta = LESSONS.find((l) => l.slug === "basics/display")!;
 
   <DemoBlock
     title="🖼️ Demo: 「見えない」の 2 種類"
-    markup={`<div class="space-y-3">
-  <div class="bg-slate-50 p-1.5 border border-slate-300 rounded">
-    <span class="inline-block w-20 px-3 py-1.5 bg-amber-200 rounded mr-1">前</span>
-    <span class="hidden">none</span>
-    <span class="inline-block w-20 px-3 py-1.5 bg-amber-200 rounded mr-1">後</span>
-  </div>
-  <p class="text-xs text-slate-500">↑ <code>hidden</code>(<code>display:none</code>)は<strong>箱ごと消える</strong>(隙間なし)</p>
-  <div class="bg-slate-50 p-1.5 border border-slate-300 rounded">
-    <span class="inline-block w-20 px-3 py-1.5 bg-amber-200 rounded mr-1">前</span>
-    <span class="invisible inline-block w-20 px-3 py-1.5 bg-amber-200 rounded mr-1">hidden</span>
-    <span class="inline-block w-20 px-3 py-1.5 bg-amber-200 rounded mr-1">後</span>
-  </div>
-  <p class="text-xs text-slate-500">↑ <code>invisible</code>(<code>visibility:hidden</code>)は<strong>箱は残る</strong>(隙間あり)</p>
-</div>`}
+    markup={html`<div class="space-y-3">
+      <div class="rounded border border-slate-300 bg-slate-50 p-1.5">
+        <span class="mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5">前</span>
+        <span class="hidden">none</span>
+        <span class="mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5">後</span>
+      </div>
+      <p class="text-xs text-slate-500">↑ <code>hidden</code>(<code>display:none</code>)は<strong>箱ごと消える</strong>(隙間なし)</p>
+      <div class="rounded border border-slate-300 bg-slate-50 p-1.5">
+        <span class="mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5">前</span>
+        <span class="invisible mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5">hidden</span>
+        <span class="mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5">後</span>
+      </div>
+      <p class="text-xs text-slate-500">↑ <code>invisible</code>(<code>visibility:hidden</code>)は<strong>箱は残る</strong>(隙間あり)</p>
+    </div>`}
   />
 
   <LessonPanel tone="note" title="🧪 自分でやってみよう">

@@ -2,6 +2,7 @@
 import LessonLayout from "@/layouts/LessonLayout.astro";
 import LessonPanel from "@/components/LessonPanel.astro";
 import DemoBlock from "@/components/DemoBlock.astro";
+import { html } from "@/lib/html";
 import { LESSONS } from "@/content/lessons";
 
 const meta = LESSONS.find((l) => l.slug === "modern/responsive")!;
@@ -70,11 +71,11 @@ const meta = LESSONS.find((l) => l.slug === "modern/responsive")!;
 
   <DemoBlock
     title="🖼️ Demo: flex-col md:flex-row"
-    markup={`<div class="flex flex-col md:flex-row gap-4 p-4 bg-slate-50 rounded-lg border border-slate-200">
-  <div class="flex-1 bg-blue-200 rounded-lg p-4 text-center text-blue-800 font-medium">コンテンツ A</div>
-  <div class="flex-1 bg-blue-200 rounded-lg p-4 text-center text-blue-800 font-medium">コンテンツ B</div>
-  <div class="flex-1 bg-blue-200 rounded-lg p-4 text-center text-blue-800 font-medium">コンテンツ C</div>
-</div>`}
+    markup={html`<div class="flex flex-col gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 md:flex-row">
+      <div class="flex-1 rounded-lg bg-blue-200 p-4 text-center font-medium text-blue-800">コンテンツ A</div>
+      <div class="flex-1 rounded-lg bg-blue-200 p-4 text-center font-medium text-blue-800">コンテンツ B</div>
+      <div class="flex-1 rounded-lg bg-blue-200 p-4 text-center font-medium text-blue-800">コンテンツ C</div>
+    </div>`}
   />
 
   <h2 class="text-xl font-semibold">3. グリッドのカラム数を変える</h2>
@@ -84,12 +85,12 @@ const meta = LESSONS.find((l) => l.slug === "modern/responsive")!;
 
   <DemoBlock
     title="🖼️ Demo: レスポンシブグリッド"
-    markup={`<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 bg-slate-50 rounded-lg border border-slate-200">
-  <div class="bg-emerald-200 rounded-lg p-4 text-center text-emerald-800 font-medium">Card 1</div>
-  <div class="bg-emerald-200 rounded-lg p-4 text-center text-emerald-800 font-medium">Card 2</div>
-  <div class="bg-emerald-200 rounded-lg p-4 text-center text-emerald-800 font-medium">Card 3</div>
-  <div class="bg-emerald-200 rounded-lg p-4 text-center text-emerald-800 font-medium">Card 4</div>
-</div>`}
+    markup={html`<div class="grid grid-cols-1 gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-lg bg-emerald-200 p-4 text-center font-medium text-emerald-800">Card 1</div>
+      <div class="rounded-lg bg-emerald-200 p-4 text-center font-medium text-emerald-800">Card 2</div>
+      <div class="rounded-lg bg-emerald-200 p-4 text-center font-medium text-emerald-800">Card 3</div>
+      <div class="rounded-lg bg-emerald-200 p-4 text-center font-medium text-emerald-800">Card 4</div>
+    </div>`}
   />
 
   <h2 class="text-xl font-semibold">4. テキストサイズや表示を切り替える</h2>
@@ -99,22 +100,16 @@ const meta = LESSONS.find((l) => l.slug === "modern/responsive")!;
 
   <DemoBlock
     title="🖼️ Demo: モバイルで隠す / デスクトップで表示"
-    markup={`<div class="p-4 bg-slate-50 rounded-lg border border-slate-200 space-y-3">
-  <!-- モバイルでは隠す、lg 以上で表示 -->
-  <div class="hidden lg:block bg-indigo-100 text-indigo-700 font-medium px-4 py-2 rounded text-sm">
-    lg: 以上でだけ表示されます（デスクトップ向け）
-  </div>
+    markup={html`<div class="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
+      <!-- モバイルでは隠す、lg 以上で表示 -->
+      <div class="hidden rounded bg-indigo-100 px-4 py-2 text-sm font-medium text-indigo-700 lg:block">lg: 以上でだけ表示されます（デスクトップ向け）</div>
 
-  <!-- lg 以上で隠す（モバイル専用） -->
-  <div class="block lg:hidden bg-amber-100 text-amber-700 font-medium px-4 py-2 rounded text-sm">
-    lg: 未満でだけ表示されます（モバイル向け）
-  </div>
+      <!-- lg 以上で隠す（モバイル専用） -->
+      <div class="block rounded bg-amber-100 px-4 py-2 text-sm font-medium text-amber-700 lg:hidden">lg: 未満でだけ表示されます（モバイル向け）</div>
 
-  <!-- テキストサイズをブレークポイントで変化 -->
-  <p class="text-sm md:text-base lg:text-xl font-semibold text-slate-700">
-    画面幅で文字サイズが変わります（md: base / lg: xl）
-  </p>
-</div>`}
+      <!-- テキストサイズをブレークポイントで変化 -->
+      <p class="text-sm font-semibold text-slate-700 md:text-base lg:text-xl">画面幅で文字サイズが変わります（md: base / lg: xl）</p>
+    </div>`}
   />
 
   <LessonPanel tone="note" title="🧪 自分でやってみよう">

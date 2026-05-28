@@ -2,6 +2,7 @@
 import LessonLayout from "@/layouts/LessonLayout.astro";
 import LessonPanel from "@/components/LessonPanel.astro";
 import DemoBlock from "@/components/DemoBlock.astro";
+import { html } from "@/lib/html";
 import { LESSONS } from "@/content/lessons";
 
 const meta = LESSONS.find((l) => l.slug === "basics/positioning")!;
@@ -30,16 +31,14 @@ const meta = LESSONS.find((l) => l.slug === "basics/positioning")!;
 
   <DemoBlock
     title="🖼️ Demo: relativeな親の中でのabsolute配置"
-    markup={`<!-- 親要素に relative を指定 -->
-<div class="relative bg-slate-100 p-6 rounded-lg border border-slate-300 w-full max-w-sm">
-  <p class="text-slate-600">プロフィールカード</p>
-  <h3 class="text-lg font-bold">山田 太郎</h3>
-  
-  <!-- 子要素に absolute を指定し、右上 (top-0, right-0) に配置 -->
-  <span class="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded-full font-bold shadow">
-    NEW
-  </span>
-</div>`}
+    markup={html`<!-- 親要素に relative を指定 -->
+      <div class="relative w-full max-w-sm rounded-lg border border-slate-300 bg-slate-100 p-6">
+        <p class="text-slate-600">プロフィールカード</p>
+        <h3 class="text-lg font-bold">山田 太郎</h3>
+
+        <!-- 子要素に absolute を指定し、右上 (top-0, right-0) に配置 -->
+        <span class="absolute top-2 right-2 rounded-full bg-red-500 px-2 py-1 text-xs font-bold text-white shadow"> NEW </span>
+      </div>`}
   />
 
   <p class="text-sm text-slate-500">
@@ -54,19 +53,17 @@ const meta = LESSONS.find((l) => l.slug === "basics/positioning")!;
 
   <DemoBlock
     title="🖼️ Demo: 右下に固定されるフローティングボタン（疑似）"
-    markup={`<div class="relative h-48 border border-slate-300 rounded-lg overflow-hidden">
-  <div class="h-full overflow-y-auto bg-slate-100">
-    <div class="p-4 h-96 bg-gradient-to-b from-slate-50 to-slate-200">
-      (スクロール可能な領域) <br/><br/>
-      通常 fixed は画面全体に対して固定されますが、このデモでは iframe や特定コンテキスト内での挙動をシミュレートしています。
-    </div>
-  </div>
-  
-  <!-- fixed クラスを使うと画面の特定の場所に固定されます（ここでは absolute で代用して右下に配置） -->
-  <button class="absolute bottom-4 right-4 bg-brand-600 text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center text-2xl hover:bg-brand-700 transition-colors">
-    +
-  </button>
-</div>`}
+    markup={html`<div class="relative h-48 overflow-hidden rounded-lg border border-slate-300">
+      <div class="h-full overflow-y-auto bg-slate-100">
+        <div class="h-96 bg-gradient-to-b from-slate-50 to-slate-200 p-4">
+          (スクロール可能な領域) <br /><br />
+          通常 fixed は画面全体に対して固定されますが、このデモでは iframe や特定コンテキスト内での挙動をシミュレートしています。
+        </div>
+      </div>
+
+      <!-- fixed クラスを使うと画面の特定の場所に固定されます（ここでは absolute で代用して右下に配置） -->
+      <button class="absolute right-4 bottom-4 flex h-12 w-12 items-center justify-center rounded-full bg-brand-600 text-2xl text-white shadow-lg transition-colors hover:bg-brand-700">+</button>
+    </div>`}
   />
   <p class="text-xs text-slate-500">
     ※ 実際の開発で <code>fixed bottom-4 right-4</code> と書くと、ページ全体の右下に固定されます。
@@ -79,20 +76,16 @@ const meta = LESSONS.find((l) => l.slug === "basics/positioning")!;
 
   <DemoBlock
     title="🖼️ Demo: スクロールすると途中で張り付く sticky"
-    markup={`<div class="h-48 overflow-y-auto bg-slate-100 border border-slate-300 rounded-lg">
-  <div class="p-4 h-[400px]">
-    <p class="mb-4 text-slate-600">下にスクロールしてみてください ↓</p>
-    
-    <!-- sticky と top-0 で、親要素の上端に到達した時点で固定される -->
-    <div class="sticky top-0 bg-brand-100 text-brand-800 p-3 rounded-md font-bold shadow-sm border border-brand-200">
-      📍 スクロールしてもここは張り付きます (sticky top-0)
-    </div>
-    
-    <p class="mt-4 text-slate-600">
-      この親要素（スクロールコンテナ）の領域が終わると、一緒にスクロールされて消えていきます。
-    </p>
-  </div>
-</div>`}
+    markup={html`<div class="h-48 overflow-y-auto rounded-lg border border-slate-300 bg-slate-100">
+      <div class="h-[400px] p-4">
+        <p class="mb-4 text-slate-600">下にスクロールしてみてください ↓</p>
+
+        <!-- sticky と top-0 で、親要素の上端に到達した時点で固定される -->
+        <div class="text-brand-800 border-brand-200 sticky top-0 rounded-md border bg-brand-100 p-3 font-bold shadow-sm">📍 スクロールしてもここは張り付きます (sticky top-0)</div>
+
+        <p class="mt-4 text-slate-600">この親要素（スクロールコンテナ）の領域が終わると、一緒にスクロールされて消えていきます。</p>
+      </div>
+    </div>`}
   />
 
   <LessonPanel tone="note" title="🧪 自分でやってみよう">

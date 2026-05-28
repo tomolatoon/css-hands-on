@@ -2,6 +2,7 @@
 import LessonLayout from "@/layouts/LessonLayout.astro";
 import LessonPanel from "@/components/LessonPanel.astro";
 import DemoBlock from "@/components/DemoBlock.astro";
+import { html } from "@/lib/html";
 import { LESSONS } from "@/content/lessons";
 
 const meta = LESSONS.find((l) => l.slug === "modern/has-selector")!;
@@ -32,24 +33,24 @@ const meta = LESSONS.find((l) => l.slug === "modern/has-selector")!;
 
   <DemoBlock
     title="🖼️ Demo: チェックで選択状態になるカード"
-    markup={`<div class="space-y-3 p-4 bg-slate-50 rounded-lg border border-slate-200">
-  <!-- チェックを入れると青いボーダーと背景になる -->
-  <label class="flex items-center gap-3 p-4 bg-white rounded-lg border-2 border-slate-200 has-[:checked]:border-blue-500 has-[:checked]:bg-blue-50 cursor-pointer transition-colors">
-    <input type="checkbox" class="w-4 h-4 accent-blue-600" />
-    <div>
-      <p class="text-sm font-semibold text-slate-700">プラン A</p>
-      <p class="text-xs text-slate-400">月額 ¥980</p>
-    </div>
-  </label>
+    markup={html`<div class="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
+      <!-- チェックを入れると青いボーダーと背景になる -->
+      <label class="flex cursor-pointer items-center gap-3 rounded-lg border-2 border-slate-200 bg-white p-4 transition-colors has-[:checked]:border-blue-500 has-[:checked]:bg-blue-50">
+        <input type="checkbox" class="h-4 w-4 accent-blue-600" />
+        <div>
+          <p class="text-sm font-semibold text-slate-700">プラン A</p>
+          <p class="text-xs text-slate-400">月額 ¥980</p>
+        </div>
+      </label>
 
-  <label class="flex items-center gap-3 p-4 bg-white rounded-lg border-2 border-slate-200 has-[:checked]:border-blue-500 has-[:checked]:bg-blue-50 cursor-pointer transition-colors">
-    <input type="checkbox" class="w-4 h-4 accent-blue-600" />
-    <div>
-      <p class="text-sm font-semibold text-slate-700">プラン B</p>
-      <p class="text-xs text-slate-400">月額 ¥1,980</p>
-    </div>
-  </label>
-</div>`}
+      <label class="flex cursor-pointer items-center gap-3 rounded-lg border-2 border-slate-200 bg-white p-4 transition-colors has-[:checked]:border-blue-500 has-[:checked]:bg-blue-50">
+        <input type="checkbox" class="h-4 w-4 accent-blue-600" />
+        <div>
+          <p class="text-sm font-semibold text-slate-700">プラン B</p>
+          <p class="text-xs text-slate-400">月額 ¥1,980</p>
+        </div>
+      </label>
+    </div>`}
   />
 
   <h2 class="text-xl font-semibold">3. フォームフィールドのフォーカス状態</h2>
@@ -59,17 +60,17 @@ const meta = LESSONS.find((l) => l.slug === "modern/has-selector")!;
 
   <DemoBlock
     title="🖼️ Demo: フォーカスでラベルごと光る入力欄"
-    markup={`<div class="space-y-3 p-4 bg-slate-50 rounded-lg border border-slate-200 max-w-sm">
-  <label class="block border-2 border-slate-200 rounded-lg p-3 has-[:focus]:border-indigo-500 has-[:focus]:ring-2 has-[:focus]:ring-indigo-100 transition-all">
-    <span class="block text-xs font-medium text-slate-500 has-[:focus]:text-indigo-600 mb-1">メールアドレス</span>
-    <input type="email" placeholder="you@example.com" class="w-full text-sm text-slate-700 outline-none bg-transparent" />
-  </label>
+    markup={html`<div class="max-w-sm space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
+      <label class="block rounded-lg border-2 border-slate-200 p-3 transition-all has-[:focus]:border-indigo-500 has-[:focus]:ring-2 has-[:focus]:ring-indigo-100">
+        <span class="mb-1 block text-xs font-medium text-slate-500 has-[:focus]:text-indigo-600">メールアドレス</span>
+        <input type="email" placeholder="you@example.com" class="w-full bg-transparent text-sm text-slate-700 outline-none" />
+      </label>
 
-  <label class="block border-2 border-slate-200 rounded-lg p-3 has-[:focus]:border-indigo-500 has-[:focus]:ring-2 has-[:focus]:ring-indigo-100 transition-all">
-    <span class="block text-xs font-medium text-slate-500 has-[:focus]:text-indigo-600 mb-1">パスワード</span>
-    <input type="password" placeholder="••••••••" class="w-full text-sm text-slate-700 outline-none bg-transparent" />
-  </label>
-</div>`}
+      <label class="block rounded-lg border-2 border-slate-200 p-3 transition-all has-[:focus]:border-indigo-500 has-[:focus]:ring-2 has-[:focus]:ring-indigo-100">
+        <span class="mb-1 block text-xs font-medium text-slate-500 has-[:focus]:text-indigo-600">パスワード</span>
+        <input type="password" placeholder="••••••••" class="w-full bg-transparent text-sm text-slate-700 outline-none" />
+      </label>
+    </div>`}
   />
 
   <h2 class="text-xl font-semibold">4. ラジオボタンで排他的な選択 UI</h2>
@@ -79,28 +80,28 @@ const meta = LESSONS.find((l) => l.slug === "modern/has-selector")!;
 
   <DemoBlock
     title="🖼️ Demo: ラジオボタンで切り替わる選択肢"
-    markup={`<div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
-  <p class="text-xs text-slate-500 mb-3">配送方法を選択</p>
-  <div class="space-y-2">
-    <label class="group flex items-center gap-3 p-3 bg-white rounded-lg border-2 border-slate-200 has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50 cursor-pointer transition-colors">
-      <input type="radio" name="shipping" value="standard" class="accent-emerald-600" />
-      <div class="flex-1">
-        <p class="text-sm font-medium text-slate-700">通常配送</p>
-        <p class="text-xs text-slate-400">3〜5 営業日 / 無料</p>
-      </div>
-      <span class="text-xs font-bold text-emerald-600 hidden group-has-[:checked]:inline">選択中</span>
-    </label>
+    markup={html`<div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
+      <p class="mb-3 text-xs text-slate-500">配送方法を選択</p>
+      <div class="space-y-2">
+        <label class="group flex cursor-pointer items-center gap-3 rounded-lg border-2 border-slate-200 bg-white p-3 transition-colors has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50">
+          <input type="radio" name="shipping" value="standard" class="accent-emerald-600" />
+          <div class="flex-1">
+            <p class="text-sm font-medium text-slate-700">通常配送</p>
+            <p class="text-xs text-slate-400">3〜5 営業日 / 無料</p>
+          </div>
+          <span class="hidden text-xs font-bold text-emerald-600 group-has-[:checked]:inline">選択中</span>
+        </label>
 
-    <label class="group flex items-center gap-3 p-3 bg-white rounded-lg border-2 border-slate-200 has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50 cursor-pointer transition-colors">
-      <input type="radio" name="shipping" value="express" class="accent-emerald-600" />
-      <div class="flex-1">
-        <p class="text-sm font-medium text-slate-700">速達配送</p>
-        <p class="text-xs text-slate-400">翌営業日 / ¥500</p>
+        <label class="group flex cursor-pointer items-center gap-3 rounded-lg border-2 border-slate-200 bg-white p-3 transition-colors has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50">
+          <input type="radio" name="shipping" value="express" class="accent-emerald-600" />
+          <div class="flex-1">
+            <p class="text-sm font-medium text-slate-700">速達配送</p>
+            <p class="text-xs text-slate-400">翌営業日 / ¥500</p>
+          </div>
+          <span class="hidden text-xs font-bold text-emerald-600 group-has-[:checked]:inline">選択中</span>
+        </label>
       </div>
-      <span class="text-xs font-bold text-emerald-600 hidden group-has-[:checked]:inline">選択中</span>
-    </label>
-  </div>
-</div>`}
+    </div>`}
   />
 
   <LessonPanel tone="note" title="🧪 自分でやってみよう">

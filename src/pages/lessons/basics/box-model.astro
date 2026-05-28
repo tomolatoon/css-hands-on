@@ -2,6 +2,7 @@
 import LessonLayout from "@/layouts/LessonLayout.astro";
 import LessonPanel from "@/components/LessonPanel.astro";
 import DemoBlock from "@/components/DemoBlock.astro";
+import { html } from "@/lib/html";
 import { LESSONS } from "@/content/lessons";
 
 const meta = LESSONS.find((l) => l.slug === "basics/box-model")!;
@@ -32,15 +33,13 @@ const meta = LESSONS.find((l) => l.slug === "basics/box-model")!;
 
   <DemoBlock
     title="🖼️ Demo: DevToolsカラーで実際のボックスモデルを確認"
-    markup={`<div class="max-w-[480px] bg-red-200 border border-dashed border-red-400">
-  <!-- ここが実際の margin / border / padding を持つ要素 -->
-  <div class="m-6 border-[12px] border-yellow-300 p-6 bg-green-200">
-    <!-- content領域だけを青く塗るための内側の箱 -->
-    <div class="bg-blue-300 py-3 text-center font-bold text-slate-800 rounded-sm">
-      content
-    </div>
-  </div>
-</div>`}
+    markup={html`<div class="max-w-[480px] border border-dashed border-red-400 bg-red-200">
+      <!-- ここが実際の margin / border / padding を持つ要素 -->
+      <div class="m-6 border-[12px] border-yellow-300 bg-green-200 p-6">
+        <!-- content領域だけを青く塗るための内側の箱 -->
+        <div class="rounded-sm bg-blue-300 py-3 text-center font-bold text-slate-800">content</div>
+      </div>
+    </div>`}
   />
 
   <h2 class="text-xl font-semibold">
@@ -53,20 +52,16 @@ const meta = LESSONS.find((l) => l.slug === "basics/box-model")!;
 
   <DemoBlock
     title="🖼️ Demo: 同じ w-[200px] / p-4 / border-4 でも box-sizing で大きさが違う"
-    markup={`<div class="flex flex-wrap gap-4">
-  <div>
-    <p class="mb-1 text-xs text-slate-500">box-content(content-box)</p>
-    <div class="box-content w-[200px] p-4 border-4 border-blue-500 bg-blue-50 text-sm">
-      200 + 16×2 + 4×2 = 240px
-    </div>
-  </div>
-  <div>
-    <p class="mb-1 text-xs text-slate-500">box-border(border-box)</p>
-    <div class="box-border w-[200px] p-4 border-4 border-blue-500 bg-blue-50 text-sm">
-      中身が縮んで合計 200px に収まる
-    </div>
-  </div>
-</div>`}
+    markup={html`<div class="flex flex-wrap gap-4">
+      <div>
+        <p class="mb-1 text-xs text-slate-500">box-content(content-box)</p>
+        <div class="box-content w-[200px] border-4 border-blue-500 bg-blue-50 p-4 text-sm">200 + 16×2 + 4×2 = 240px</div>
+      </div>
+      <div>
+        <p class="mb-1 text-xs text-slate-500">box-border(border-box)</p>
+        <div class="box-border w-[200px] border-4 border-blue-500 bg-blue-50 p-4 text-sm">中身が縮んで合計 200px に収まる</div>
+      </div>
+    </div>`}
   />
 
   <h2 class="text-xl font-semibold">3. margin の相殺(collapse)</h2>
@@ -76,10 +71,10 @@ const meta = LESSONS.find((l) => l.slug === "basics/box-model")!;
 
   <DemoBlock
     title="🖼️ Demo: mb-8(32px) + mt-4(16px) = 48 にならず 32 になる"
-    markup={`<div class="bg-slate-50 border border-dashed border-slate-400">
-  <div class="bg-amber-300 p-2 mb-8">上のブロック (mb-8 = margin-bottom: 32px)</div>
-  <div class="bg-sky-300 p-2 mt-4">下のブロック (mt-4 = margin-top: 16px)</div>
-</div>`}
+    markup={html`<div class="border border-dashed border-slate-400 bg-slate-50">
+      <div class="mb-8 bg-amber-300 p-2">上のブロック (mb-8 = margin-bottom: 32px)</div>
+      <div class="mt-4 bg-sky-300 p-2">下のブロック (mt-4 = margin-top: 16px)</div>
+    </div>`}
   />
   <p class="text-xs text-slate-500">※ 隙間に物差しを当てると、48px ではなく 32px しかない。</p>
 
