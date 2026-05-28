@@ -12,13 +12,13 @@ const meta = getLesson("modern/responsive");
 
 <LessonLayout slug={meta.slug} title={meta.title} summary={meta.summary} chapter={meta.chapter}>
   <LessonObjectives>
-      <li>Tailwind の「モバイルファースト」という考え方</li>
-      <li>
-        <code>sm:</code> / <code>md:</code> / <code>lg:</code> / <code>xl:</code> のブレークポイント
-      </li>
-      <li>
-        <code>flex-col md:flex-row</code> のような定番レスポンシブパターン
-      </li>
+    <li>Tailwind の「モバイルファースト」という考え方</li>
+    <li>
+      <code>sm:</code> / <code>md:</code> / <code>lg:</code> / <code>xl:</code> のブレークポイント
+    </li>
+    <li>
+      <code>flex-col md:flex-row</code> のような定番レスポンシブパターン
+    </li>
   </LessonObjectives>
 
   <h2 class="text-xl font-semibold">1. モバイルファーストとは</h2>
@@ -119,12 +119,12 @@ const meta = getLesson("modern/responsive");
   />
 
   <TryItYourself>
-      <li>ブラウザの開発者ツール（F12）でデバイスエミュレーションをオンにし、iPhone と iPad の画面幅で Demo 2・3 がどう変わるか確認しましょう。</li>
-      <li>
-        Demo 3 の <code>lg:grid-cols-4</code> を <code>lg:grid-cols-3</code> に変えると、大画面でも 3 列になります。
-      </li>
-      <li>
-        <code>md:hidden</code> を使うと「タブレット以上で隠す」要素を作れます。Demo 4 で試してみましょう。
-      </li>
+    <li>ブラウザの開発者ツール（F12）でデバイスエミュレーションをオンにし、iPhone と iPad の画面幅で Demo 2・3 がどう変わるか確認しましょう。</li>
+    <li>
+      Demo 3 の <code>lg:grid-cols-4</code> を <code>lg:grid-cols-3</code> に変えると、大画面でも 3 列になります。
+    </li>
+    <li>
+      <code>md:hidden</code> を使うと「タブレット以上で隠す」要素を作れます。Demo 4 で試してみましょう。
+    </li>
   </TryItYourself>
 </LessonLayout>

@@ -12,12 +12,12 @@ const meta = getLesson("expression/transform");
 
 <LessonLayout slug={meta.slug} title={meta.title} summary={meta.summary} chapter={meta.chapter}>
   <LessonObjectives>
-      <li><code>scale-*</code> で拡大・縮小する</li>
-      <li><code>rotate-*</code> で回転させる</li>
-      <li>
-        <code>translate-x-*</code> / <code>translate-y-*</code> で平行移動する
-      </li>
-      <li><code>hover:</code> と組み合わせた「浮き上がるカード」を作る</li>
+    <li><code>scale-*</code> で拡大・縮小する</li>
+    <li><code>rotate-*</code> で回転させる</li>
+    <li>
+      <code>translate-x-*</code> / <code>translate-y-*</code> で平行移動する
+    </li>
+    <li><code>hover:</code> と組み合わせた「浮き上がるカード」を作る</li>
   </LessonObjectives>
 
   <h2 class="text-xl font-semibold">1. scale（拡大・縮小）</h2>
@@ -130,14 +130,14 @@ const meta = getLesson("expression/transform");
   />
 
   <TryItYourself>
-      <li>
-        Demo 3 の浮き上がるカードに <code>hover:rotate-1</code> を追加すると、浮き上がりながらわずかに傾くようになります。
-      </li>
-      <li>
-        Demo 1 で <code>scale-125</code> の要素に <code>hover:scale-100</code> を追加してみましょう。ホバーすると元のサイズに戻る「縮む」インタラクションが作れます。
-      </li>
-      <li>
-        <code>hover:scale-105 hover:-translate-y-1 transition-all duration-200</code> を組み合わせると、スムーズな「浮き上がり + 拡大」の複合演出になります。
-      </li>
+    <li>
+      Demo 3 の浮き上がるカードに <code>hover:rotate-1</code> を追加すると、浮き上がりながらわずかに傾くようになります。
+    </li>
+    <li>
+      Demo 1 で <code>scale-125</code> の要素に <code>hover:scale-100</code> を追加してみましょう。ホバーすると元のサイズに戻る「縮む」インタラクションが作れます。
+    </li>
+    <li>
+      <code>hover:scale-105 hover:-translate-y-1 transition-all duration-200</code> を組み合わせると、スムーズな「浮き上がり + 拡大」の複合演出になります。
+    </li>
   </TryItYourself>
 </LessonLayout>

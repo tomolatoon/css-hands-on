@@ -12,13 +12,13 @@ const meta = getLesson("basics/tailwind-basics");
 
 <LessonLayout slug={meta.slug} title={meta.title} summary={meta.summary} chapter={meta.chapter}>
   <LessonObjectives>
-      <li>
-        ユーティリティクラスとは何か(基本は <strong>1 クラス = 1 CSS プロパティ</strong>)
-      </li>
-      <li>
-        シンプルなクラスを「<strong>積み重ねて</strong>」複雑なスタイルを作る utility-first の発想
-      </li>
-      <li><code>class</code> 属性を読めばそのまま見た目が予測できる安心感</li>
+    <li>
+      ユーティリティクラスとは何か(基本は <strong>1 クラス = 1 CSS プロパティ</strong>)
+    </li>
+    <li>
+      シンプルなクラスを「<strong>積み重ねて</strong>」複雑なスタイルを作る utility-first の発想
+    </li>
+    <li><code>class</code> 属性を読めばそのまま見た目が予測できる安心感</li>
   </LessonObjectives>
 
   <h2 class="text-xl font-semibold">1. ユーティリティクラスとは何か</h2>
@@ -83,17 +83,17 @@ const meta = getLesson("basics/tailwind-basics");
   />
 
   <TryItYourself>
-      <li>
-        上の Demo 3 のマークアップを真似て、自分でクラスを 1 つだけ足してみよう。 例: <code> border-2 border-red-400 </code> を追加 → 赤い枠が付く。
-      </li>
-      <li>
-        クラスの <strong>順番を入れ替えても結果は変わらない</strong> ことを試そう。
-        <code>"bg-amber-100 p-4"</code> でも <code>"p-4 bg-amber-100"</code> でも同じ見た目。
-      </li>
-      <li>
-        ⚠ <strong>注意</strong>: <code>p-2</code> と <code>p-4</code> のような同種クラスの重複には注意。HTMLの記述順に関係なく、予期せぬ方で上書きされることがあります。
-      </li>
-      <li>DevTools で要素をインスペクトすると、各クラスが当てている CSS プロパティが Computed タブに並びます。 ユーティリティクラスは魔法ではなく、ただの普通の CSS が当たっているだけです。</li>
+    <li>
+      上の Demo 3 のマークアップを真似て、自分でクラスを 1 つだけ足してみよう。 例: <code> border-2 border-red-400 </code> を追加 → 赤い枠が付く。
+    </li>
+    <li>
+      クラスの <strong>順番を入れ替えても結果は変わらない</strong> ことを試そう。
+      <code>"bg-amber-100 p-4"</code> でも <code>"p-4 bg-amber-100"</code> でも同じ見た目。
+    </li>
+    <li>
+      ⚠ <strong>注意</strong>: <code>p-2</code> と <code>p-4</code> のような同種クラスの重複には注意。HTMLの記述順に関係なく、予期せぬ方で上書きされることがあります。
+    </li>
+    <li>DevTools で要素をインスペクトすると、各クラスが当てている CSS プロパティが Computed タブに並びます。 ユーティリティクラスは魔法ではなく、ただの普通の CSS が当たっているだけです。</li>
   </TryItYourself>
 
   <h2 class="text-xl font-semibold">4. 次のレッスンで使う Tailwind の語彙</h2>

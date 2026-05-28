@@ -12,11 +12,11 @@ const meta = getLesson("modern/container-queries");
 
 <LessonLayout slug={meta.slug} title={meta.title} summary={meta.summary} chapter={meta.chapter}>
   <LessonObjectives>
-      <li>メディアクエリとコンテナクエリの違い</li>
-      <li><code>@container</code> クラスでコンテナを定義する</li>
-      <li>
-        <code>@sm:</code> / <code>@md:</code> でコンテナ幅に応じてスタイルを変える
-      </li>
+    <li>メディアクエリとコンテナクエリの違い</li>
+    <li><code>@container</code> クラスでコンテナを定義する</li>
+    <li>
+      <code>@sm:</code> / <code>@md:</code> でコンテナ幅に応じてスタイルを変える
+    </li>
   </LessonObjectives>
 
   <h2 class="text-xl font-semibold">1. メディアクエリとの違い</h2>
@@ -107,15 +107,15 @@ const meta = getLesson("modern/container-queries");
   </p>
 
   <TryItYourself>
-      <li>
-        Demo のカードで <code>w-48</code> を <code>w-96</code> に変えると、狭いコンテナでも横並びになります。コンテナ幅の違いを体感しましょう。
-      </li>
-      <li>
-        <code>@container</code> を親から外すと、コンテナクエリが機能しなくなりカードは常に縦積みになります。<code> @container </code> の役割を確認しましょう。
-      </li>
-      <li>
-        <code>@md:</code> を使うと「コンテナが 448px 以上」でスタイルを変えられます。テキストサイズを
-        <code>@md:text-lg</code> で切り替えてみましょう。
-      </li>
+    <li>
+      Demo のカードで <code>w-48</code> を <code>w-96</code> に変えると、狭いコンテナでも横並びになります。コンテナ幅の違いを体感しましょう。
+    </li>
+    <li>
+      <code>@container</code> を親から外すと、コンテナクエリが機能しなくなりカードは常に縦積みになります。<code> @container </code> の役割を確認しましょう。
+    </li>
+    <li>
+      <code>@md:</code> を使うと「コンテナが 448px 以上」でスタイルを変えられます。テキストサイズを
+      <code>@md:text-lg</code> で切り替えてみましょう。
+    </li>
   </TryItYourself>
 </LessonLayout>
