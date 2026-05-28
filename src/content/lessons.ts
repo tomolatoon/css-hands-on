@@ -41,6 +41,24 @@ export const LESSONS: Lesson[] = [
     chapter: "基礎",
   },
   {
+    slug: "basics/typography",
+    title: "タイポグラフィ",
+    summary: "文字サイズ・太さ・行間・字間・色・揃えを Tailwind で自在に操る",
+    chapter: "基礎",
+  },
+  {
+    slug: "basics/colors-and-backgrounds",
+    title: "色と背景",
+    summary: "bg-*, text-*, グラデーション、透明度付きカラー記法を習得する",
+    chapter: "基礎",
+  },
+  {
+    slug: "basics/borders-and-shadows",
+    title: "枠線・角丸・影",
+    summary: "border / rounded / shadow / ring でカードらしい見た目を作る",
+    chapter: "基礎",
+  },
+  {
     slug: "layout/flexbox",
     title: "Flexbox の基本",
     summary: "justify-*, items-*, gap による最強の1次元レイアウト",

@@ -1,0 +1,143 @@
+---
+import LessonLayout from "@/layouts/LessonLayout.astro";
+import LessonPanel from "@/components/LessonPanel.astro";
+import DemoBlock from "@/components/DemoBlock.astro";
+import { LESSONS } from "@/content/lessons";
+
+const meta = LESSONS.find((l) => l.slug === "basics/colors-and-backgrounds")!;
+---
+
+<LessonLayout
+  slug={meta.slug}
+  title={meta.title}
+  summary={meta.summary}
+  chapter={meta.chapter}
+>
+  <LessonPanel tone="note" title="🎯 このレッスンで分かること">
+    <ul class="list-inside list-disc space-y-1 text-sm">
+      <li><code>bg-{`{color}`}-{`{shade}`}</code> で背景色を指定する</li>
+      <li><code>bg-{`{color}`}/{`{opacity}`}</code> で透明度付きカラーを使う</li>
+      <li><code>bg-gradient-to-*</code> + <code>from-* / to-* / via-*</code> でグラデーションを作る</li>
+    </ul>
+  </LessonPanel>
+
+  <h2 class="text-xl font-semibold">1. カラーパレットとシェード</h2>
+  <p class="text-slate-700">
+    Tailwind のカラーパレットは <code>slate</code> / <code>red</code> / <code>blue</code> / <code>emerald</code> など約 20 系統の色を持ちます。
+    各色には <code>50</code>（最も薄い）〜 <code>950</code>（最も濃い）のシェードが用意されています。
+    色名とシェード番号を組み合わせて <code>bg-sky-200</code>、<code>bg-sky-600</code> のように使います。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: シェードの違い（sky 系）"
+    markup={`<div class="flex gap-2 p-4 bg-slate-50 rounded-lg border border-slate-200 flex-wrap">
+  <div class="flex flex-col items-center gap-1">
+    <div class="w-12 h-12 rounded bg-sky-100 border border-slate-200"></div>
+    <span class="text-xs text-slate-500">100</span>
+  </div>
+  <div class="flex flex-col items-center gap-1">
+    <div class="w-12 h-12 rounded bg-sky-200 border border-slate-200"></div>
+    <span class="text-xs text-slate-500">200</span>
+  </div>
+  <div class="flex flex-col items-center gap-1">
+    <div class="w-12 h-12 rounded bg-sky-300"></div>
+    <span class="text-xs text-slate-500">300</span>
+  </div>
+  <div class="flex flex-col items-center gap-1">
+    <div class="w-12 h-12 rounded bg-sky-400"></div>
+    <span class="text-xs text-slate-500">400</span>
+  </div>
+  <div class="flex flex-col items-center gap-1">
+    <div class="w-12 h-12 rounded bg-sky-500"></div>
+    <span class="text-xs text-slate-500">500</span>
+  </div>
+  <div class="flex flex-col items-center gap-1">
+    <div class="w-12 h-12 rounded bg-sky-600"></div>
+    <span class="text-xs text-slate-500">600</span>
+  </div>
+  <div class="flex flex-col items-center gap-1">
+    <div class="w-12 h-12 rounded bg-sky-700"></div>
+    <span class="text-xs text-slate-500">700</span>
+  </div>
+  <div class="flex flex-col items-center gap-1">
+    <div class="w-12 h-12 rounded bg-sky-800"></div>
+    <span class="text-xs text-slate-500">800</span>
+  </div>
+  <div class="flex flex-col items-center gap-1">
+    <div class="w-12 h-12 rounded bg-sky-900"></div>
+    <span class="text-xs text-slate-500">900</span>
+  </div>
+</div>`}
+  />
+
+  <h2 class="text-xl font-semibold">2. 透明度付きカラー（/ 記法）</h2>
+  <p class="text-slate-700">
+    Tailwind v3 以降では <code>bg-blue-500/50</code> のように <strong>スラッシュ + 数値</strong> で透明度を指定できます。
+    <code>/50</code> は 50% の不透明度、<code>/20</code> は 20% です。
+    ガラスモーフィズム風の UI やオーバーレイに便利です。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: 透明度付き背景"
+    markup={`<div class="relative p-4 bg-gradient-to-br from-violet-500 to-indigo-600 rounded-lg overflow-hidden">
+  <p class="text-white font-semibold mb-3 text-sm">背景の上に重ねたオーバーレイ</p>
+  <div class="flex gap-3">
+    <div class="bg-white/10 rounded-lg p-3 text-center flex-1">
+      <p class="text-white text-xs font-medium">white/10</p>
+      <p class="text-white/60 text-xs mt-1">10%</p>
+    </div>
+    <div class="bg-white/25 rounded-lg p-3 text-center flex-1">
+      <p class="text-white text-xs font-medium">white/25</p>
+      <p class="text-white/60 text-xs mt-1">25%</p>
+    </div>
+    <div class="bg-white/50 rounded-lg p-3 text-center flex-1">
+      <p class="text-white text-xs font-medium">white/50</p>
+      <p class="text-white/60 text-xs mt-1">50%</p>
+    </div>
+    <div class="bg-white/75 rounded-lg p-3 text-center flex-1">
+      <p class="text-slate-800 text-xs font-medium">white/75</p>
+      <p class="text-slate-500 text-xs mt-1">75%</p>
+    </div>
+  </div>
+</div>`}
+  />
+
+  <h2 class="text-xl font-semibold">3. グラデーション</h2>
+  <p class="text-slate-700">
+    <code>bg-gradient-to-{`{方向}`}</code> でグラデーションの向きを指定し、<code>from-*</code> と <code>to-*</code> で開始・終了色を決めます。
+    中間色を追加したい場合は <code>via-*</code> を使います。
+  </p>
+  <ul class="list-inside list-disc space-y-1 text-sm text-slate-700">
+    <li><code>to-r</code> = 右へ / <code>to-b</code> = 下へ / <code>to-br</code> = 右下へ</li>
+    <li><code>from-pink-500 to-orange-400</code> のように色を指定</li>
+  </ul>
+
+  <DemoBlock
+    title="🖼️ Demo: グラデーションのパターン"
+    markup={`<div class="space-y-3 p-4 bg-slate-50 rounded-lg border border-slate-200">
+  <div class="h-14 rounded-lg bg-gradient-to-r from-pink-500 to-orange-400 flex items-center px-4">
+    <span class="text-white font-semibold text-sm">from-pink-500 to-orange-400 (右方向)</span>
+  </div>
+  <div class="h-14 rounded-lg bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-500 flex items-center px-4">
+    <span class="text-white font-semibold text-sm">from-emerald-400 via-cyan-400 to-blue-500 (中間色あり)</span>
+  </div>
+  <div class="h-14 rounded-lg bg-gradient-to-br from-violet-600 to-indigo-400 flex items-center px-4">
+    <span class="text-white font-semibold text-sm">from-violet-600 to-indigo-400 (右下方向)</span>
+  </div>
+</div>`}
+  />
+
+  <LessonPanel tone="note" title="🧪 自分でやってみよう">
+    <ol class="list-inside list-decimal space-y-1 text-sm">
+      <li>
+        Demo 1 の <code>sky</code> を <code>rose</code> や <code>emerald</code> に変えて、他の色系統のシェードを確認しましょう。
+      </li>
+      <li>
+        Demo 2 の <code>bg-white/50</code> を <code>bg-black/30</code> に変えると、暗いオーバーレイが作れます。
+      </li>
+      <li>
+        Demo 3 の最後のグラデーションで <code>to-br</code> を <code>to-t</code>（上方向）に変えると向きが反転します。確認してみましょう。
+      </li>
+    </ol>
+  </LessonPanel>
+</LessonLayout>

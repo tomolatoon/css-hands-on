@@ -1,0 +1,138 @@
+---
+import LessonLayout from "@/layouts/LessonLayout.astro";
+import LessonPanel from "@/components/LessonPanel.astro";
+import DemoBlock from "@/components/DemoBlock.astro";
+import { LESSONS } from "@/content/lessons";
+
+const meta = LESSONS.find((l) => l.slug === "basics/borders-and-shadows")!;
+---
+
+<LessonLayout
+  slug={meta.slug}
+  title={meta.title}
+  summary={meta.summary}
+  chapter={meta.chapter}
+>
+  <LessonPanel tone="note" title="🎯 このレッスンで分かること">
+    <ul class="list-inside list-disc space-y-1 text-sm">
+      <li><code>border</code> / <code>border-{`{n}`}</code> / <code>border-{`{color}`}</code> で枠線を引く</li>
+      <li><code>rounded-*</code> で角を丸める</li>
+      <li><code>shadow-*</code> でドロップシャドウを付ける</li>
+      <li><code>ring-*</code> でフォーカスリングやアウトラインを表現する</li>
+    </ul>
+  </LessonPanel>
+
+  <h2 class="text-xl font-semibold">1. ボーダー（枠線）</h2>
+  <p class="text-slate-700">
+    <code>border</code> だけで 1px の枠線が付きます。<code>border-2</code> / <code>border-4</code> と数値を増やすと太くなります。
+    <code>border-{`{color}`}</code> で枠線の色を変えられます。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: ボーダーの太さと色"
+    markup={`<div class="flex flex-wrap gap-4 p-4 bg-slate-50 rounded-lg">
+  <div class="w-24 h-16 rounded flex items-center justify-center text-xs text-slate-600 border border-slate-300">border</div>
+  <div class="w-24 h-16 rounded flex items-center justify-center text-xs text-slate-600 border-2 border-slate-400">border-2</div>
+  <div class="w-24 h-16 rounded flex items-center justify-center text-xs text-slate-600 border-4 border-slate-500">border-4</div>
+  <div class="w-24 h-16 rounded flex items-center justify-center text-xs border-2 border-blue-500 bg-blue-50 text-blue-700">border-blue-500</div>
+  <div class="w-24 h-16 rounded flex items-center justify-center text-xs border-2 border-dashed border-slate-400 text-slate-500">border-dashed</div>
+</div>`}
+  />
+
+  <h2 class="text-xl font-semibold">2. 角丸（rounded）</h2>
+  <p class="text-slate-700">
+    <code>rounded</code>（小さい）から <code>rounded-3xl</code>（大きい）、<code>rounded-full</code>（完全に丸）まで段階的に設定できます。
+    ボタンやカードに <code>rounded-lg</code> 〜 <code>rounded-xl</code> がよく使われます。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: 角丸の違い"
+    markup={`<div class="flex flex-wrap gap-4 p-4 bg-slate-50 rounded-lg">
+  <div class="w-24 h-16 bg-amber-200 flex items-center justify-center text-xs text-amber-800">rounded なし</div>
+  <div class="w-24 h-16 bg-amber-200 rounded flex items-center justify-center text-xs text-amber-800">rounded</div>
+  <div class="w-24 h-16 bg-amber-200 rounded-lg flex items-center justify-center text-xs text-amber-800">rounded-lg</div>
+  <div class="w-24 h-16 bg-amber-200 rounded-xl flex items-center justify-center text-xs text-amber-800">rounded-xl</div>
+  <div class="w-24 h-16 bg-amber-200 rounded-2xl flex items-center justify-center text-xs text-amber-800">rounded-2xl</div>
+  <div class="w-24 h-16 bg-amber-200 rounded-full flex items-center justify-center text-xs text-amber-800">rounded-full</div>
+</div>`}
+  />
+
+  <h2 class="text-xl font-semibold">3. シャドウ（影）</h2>
+  <p class="text-slate-700">
+    <code>shadow-sm</code>（ごく薄い）から <code>shadow-2xl</code>（大きく濃い）まで段階的な影を付けられます。
+    カード UI の「浮き上がり感」は主に <code>shadow-md</code> 〜 <code>shadow-lg</code> で表現します。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: シャドウの強さ比較"
+    markup={`<div class="flex flex-wrap gap-6 p-8 bg-slate-100 rounded-lg">
+  <div class="w-24 h-16 bg-white rounded-lg shadow-sm flex items-center justify-center text-xs text-slate-600">shadow-sm</div>
+  <div class="w-24 h-16 bg-white rounded-lg shadow flex items-center justify-center text-xs text-slate-600">shadow</div>
+  <div class="w-24 h-16 bg-white rounded-lg shadow-md flex items-center justify-center text-xs text-slate-600">shadow-md</div>
+  <div class="w-24 h-16 bg-white rounded-lg shadow-lg flex items-center justify-center text-xs text-slate-600">shadow-lg</div>
+  <div class="w-24 h-16 bg-white rounded-lg shadow-xl flex items-center justify-center text-xs text-slate-600">shadow-xl</div>
+  <div class="w-24 h-16 bg-white rounded-lg shadow-2xl flex items-center justify-center text-xs text-slate-600">shadow-2xl</div>
+</div>`}
+  />
+
+  <h2 class="text-xl font-semibold">4. リング（ring）</h2>
+  <p class="text-slate-700">
+    <code>ring-*</code> はボックスの外側に「アウトライン」を描きます。<code>border</code> と違い要素のサイズに影響しません。
+    フォーカス状態の表示 (<code>focus:ring-2</code>) やボタンの強調に使います。
+    <code>ring-offset-2</code> を追加すると、要素と ring の間に隙間が生まれます。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: ring と border の使い分け"
+    markup={`<div class="flex flex-wrap gap-6 p-6 bg-slate-100 rounded-lg items-center">
+  <button class="px-4 py-2 bg-blue-600 text-white rounded-lg font-medium text-sm ring-2 ring-blue-400 ring-offset-2">
+    ring-2 ring-offset-2
+  </button>
+  <button class="px-4 py-2 bg-white text-slate-700 rounded-lg font-medium text-sm border-2 border-slate-300 shadow-sm">
+    border-2 shadow-sm
+  </button>
+  <button class="px-4 py-2 bg-emerald-600 text-white rounded-lg font-medium text-sm ring-4 ring-emerald-300 ring-offset-4">
+    ring-4 ring-offset-4
+  </button>
+</div>`}
+  />
+
+  <h2 class="text-xl font-semibold">5. まとめ：カード UI を組んでみる</h2>
+  <p class="text-slate-700">
+    ここまでのテクニックを組み合わせれば、シンプルなカードが作れます。
+    <code>border</code> + <code>rounded-xl</code> + <code>shadow-md</code> が「カードらしさ」を生む基本セットです。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: シンプルなカード UI"
+    markup={`<div class="max-w-xs mx-auto bg-white border border-slate-200 rounded-xl shadow-md overflow-hidden">
+  <div class="h-28 bg-gradient-to-br from-indigo-400 to-violet-500"></div>
+  <div class="p-5">
+    <h3 class="text-lg font-bold text-slate-800 tracking-tight">カードタイトル</h3>
+    <p class="text-sm text-slate-500 mt-1 leading-relaxed">border + rounded-xl + shadow-md を組み合わせたシンプルなカードです。</p>
+    <div class="mt-4 flex gap-2">
+      <button class="px-3 py-1.5 bg-indigo-600 text-white text-sm font-medium rounded-lg shadow-sm ring-2 ring-indigo-300 ring-offset-1">
+        アクション
+      </button>
+      <button class="px-3 py-1.5 border border-slate-300 text-slate-600 text-sm font-medium rounded-lg">
+        キャンセル
+      </button>
+    </div>
+  </div>
+</div>`}
+  />
+
+  <LessonPanel tone="note" title="🧪 自分でやってみよう">
+    <ol class="list-inside list-decimal space-y-1 text-sm">
+      <li>
+        Demo 3 で <code>shadow-md</code> の要素を <code>shadow-none</code> にすると影が消えます。影の有無でどれだけ印象が変わるか確認しましょう。
+      </li>
+      <li>
+        Demo 5 のカードの <code>rounded-xl</code> を <code>rounded-none</code> に変えると、角張ったカードになります。
+      </li>
+      <li>
+        Demo 5 のグラデーション部分を好きな色に変えてオリジナルカードにしてみましょう（例: <code>from-pink-400 to-rose-600</code>）。
+      </li>
+    </ol>
+  </LessonPanel>
+</LessonLayout>

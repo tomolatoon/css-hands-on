@@ -1,0 +1,127 @@
+---
+import LessonLayout from "@/layouts/LessonLayout.astro";
+import LessonPanel from "@/components/LessonPanel.astro";
+import DemoBlock from "@/components/DemoBlock.astro";
+import { LESSONS } from "@/content/lessons";
+
+const meta = LESSONS.find((l) => l.slug === "basics/typography")!;
+---
+
+<LessonLayout
+  slug={meta.slug}
+  title={meta.title}
+  summary={meta.summary}
+  chapter={meta.chapter}
+>
+  <LessonPanel tone="note" title="🎯 このレッスンで分かること">
+    <ul class="list-inside list-disc space-y-1 text-sm">
+      <li><code>text-{`{size}`}</code> でフォントサイズを変える</li>
+      <li><code>font-{`{weight}`}</code> で太さを変える</li>
+      <li><code>leading-*</code> / <code>tracking-*</code> で行間・字間を調整する</li>
+      <li><code>text-{`{color}`}</code> と <code>text-{`{align}`}</code> で色・揃えを設定する</li>
+    </ul>
+  </LessonPanel>
+
+  <h2 class="text-xl font-semibold">1. テキストサイズ</h2>
+  <p class="text-slate-700">
+    Tailwind には <code>text-xs</code>（極小）から <code>text-9xl</code>（超特大）まで段階的なサイズクラスが用意されています。
+    もっともよく使う範囲が <code>text-sm</code> 〜 <code>text-4xl</code> です。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: テキストサイズの比較"
+    markup={`<div class="space-y-2 p-4 bg-slate-50 rounded-lg border border-slate-200">
+  <p class="text-xs text-slate-700">text-xs — 極小テキスト (12px)</p>
+  <p class="text-sm text-slate-700">text-sm — 小さいテキスト (14px)</p>
+  <p class="text-base text-slate-700">text-base — 標準テキスト (16px)</p>
+  <p class="text-lg text-slate-700">text-lg — やや大きい (18px)</p>
+  <p class="text-xl text-slate-700">text-xl — 大きい (20px)</p>
+  <p class="text-2xl text-slate-700">text-2xl — さらに大きい (24px)</p>
+  <p class="text-4xl text-slate-700">text-4xl — 見出しサイズ (36px)</p>
+</div>`}
+  />
+
+  <h2 class="text-xl font-semibold">2. フォントウェイト（太さ）</h2>
+  <p class="text-slate-700">
+    <code>font-thin</code>（細い）から <code>font-black</code>（最太）まで 9 段階。
+    本文は <code>font-normal</code>、見出しは <code>font-semibold</code> か <code>font-bold</code> が定番です。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: フォントウェイトの比較"
+    markup={`<div class="space-y-2 p-4 bg-slate-50 rounded-lg border border-slate-200 text-lg text-slate-800">
+  <p class="font-thin">font-thin — 細い (100)</p>
+  <p class="font-light">font-light — ライト (300)</p>
+  <p class="font-normal">font-normal — 標準 (400)</p>
+  <p class="font-medium">font-medium — ミディアム (500)</p>
+  <p class="font-semibold">font-semibold — セミボールド (600)</p>
+  <p class="font-bold">font-bold — ボールド (700)</p>
+  <p class="font-black">font-black — ブラック (900)</p>
+</div>`}
+  />
+
+  <h2 class="text-xl font-semibold">3. 行間（leading）と字間（tracking）</h2>
+  <p class="text-slate-700">
+    <code>leading-*</code> は行と行の間隔（<code>line-height</code>）を、<code>tracking-*</code> は文字と文字の間隔（<code>letter-spacing</code>）を調整します。
+    長文には <code>leading-relaxed</code>、タイトルには <code>tracking-wide</code> が読みやすさを向上させます。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: 行間の比較"
+    markup={`<div class="grid grid-cols-2 gap-4 p-4 bg-slate-50 rounded-lg border border-slate-200 text-sm text-slate-700">
+  <div>
+    <p class="font-semibold mb-1 text-slate-500">leading-tight</p>
+    <p class="leading-tight bg-white p-2 rounded border border-slate-200">行間が狭い。<br/>短い見出しや<br/>リスト項目向き。</p>
+  </div>
+  <div>
+    <p class="font-semibold mb-1 text-slate-500">leading-relaxed</p>
+    <p class="leading-relaxed bg-white p-2 rounded border border-slate-200">行間が広め。<br/>長文の本文に<br/>読みやすい。</p>
+  </div>
+</div>`}
+  />
+
+  <DemoBlock
+    title="🖼️ Demo: 字間の比較"
+    markup={`<div class="space-y-2 p-4 bg-slate-50 rounded-lg border border-slate-200">
+  <p class="tracking-tighter text-slate-700 font-medium">tracking-tighter — 字間が詰まる</p>
+  <p class="tracking-normal text-slate-700 font-medium">tracking-normal — 標準の字間</p>
+  <p class="tracking-wide text-slate-700 font-medium">tracking-wide — 字間が広がる</p>
+  <p class="tracking-widest text-slate-700 font-medium uppercase text-sm">tracking-widest — ロゴや見出しに</p>
+</div>`}
+  />
+
+  <h2 class="text-xl font-semibold">4. テキストの色と揃え</h2>
+  <p class="text-slate-700">
+    <code>text-{`{color}`}-{`{shade}`}</code> で文字色を指定できます。シェード（明度）の数字は小さいほど薄く、大きいほど濃くなります。
+    <code>text-left</code> / <code>text-center</code> / <code>text-right</code> で揃えを変えます。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: テキストカラーとアライン"
+    markup={`<div class="space-y-3 p-4 bg-slate-50 rounded-lg border border-slate-200">
+  <p class="text-slate-400">text-slate-400 — 薄いグレー（プレースホルダ用途）</p>
+  <p class="text-slate-700">text-slate-700 — 標準的な本文カラー</p>
+  <p class="text-blue-600 font-medium">text-blue-600 — リンクや強調テキスト</p>
+  <p class="text-emerald-600 font-medium">text-emerald-600 — 成功・ポジティブ系</p>
+  <p class="text-red-500 font-medium">text-red-500 — 警告・エラー系</p>
+  <hr class="border-slate-200 my-1" />
+  <p class="text-left text-slate-600 text-sm">text-left — 左揃え（デフォルト）</p>
+  <p class="text-center text-slate-600 text-sm">text-center — 中央揃え</p>
+  <p class="text-right text-slate-600 text-sm">text-right — 右揃え</p>
+</div>`}
+  />
+
+  <LessonPanel tone="note" title="🧪 自分でやってみよう">
+    <ol class="list-inside list-decimal space-y-1 text-sm">
+      <li>
+        Demo 1 のどれか 1 行を <code>text-6xl</code> に変えて、どれだけ大きくなるか確認しましょう。
+      </li>
+      <li>
+        Demo 4 の <code>text-blue-600</code> を <code>text-blue-200</code> や <code>text-blue-900</code> に変えて、シェード番号と明暗の関係を体感してみましょう。
+      </li>
+      <li>
+        <code>font-bold</code> + <code>tracking-widest</code> + <code>uppercase</code> を組み合わせると、それっぽいロゴ文字になります。試してみましょう。
+      </li>
+    </ol>
+  </LessonPanel>
+</LessonLayout>
