@@ -79,7 +79,8 @@ export const LESSONS: Lesson[] = [
   {
     slug: "expression/hover-and-transition",
     title: "ホバーとトランジション",
-    summary: "hover: バリアントと transition-* で滑らかなインタラクションを作る",
+    summary:
+      "hover: バリアントと transition-* で滑らかなインタラクションを作る",
     chapter: "表現",
   },
   {
@@ -91,7 +92,8 @@ export const LESSONS: Lesson[] = [
   {
     slug: "expression/animation",
     title: "プリセットアニメーション",
-    summary: "animate-spin / pulse / bounce / ping でローディングや通知を表現する",
+    summary:
+      "animate-spin / pulse / bounce / ping でローディングや通知を表現する",
     chapter: "表現",
   },
   {

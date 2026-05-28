@@ -46,7 +46,7 @@ const meta = LESSONS.find((l) => l.slug === "layout/css-grid")!;
   <h2 class="text-xl font-semibold">2. 複数マスをまたぐ（span）</h2>
   <p class="text-slate-700">
     方眼紙のように区切ったマス目は、エクセルの「セルの結合」のように複数マスをまたいで（span）配置することができます。
-    横にまたぐ時は <code>col-span-{n}</code>、縦にまたぐ時は <code>row-span-{n}</code> を使います。
+    横にまたぐ時は <code>col-span-{`{n}`}</code>、縦にまたぐ時は <code>row-span-{`{n}`}</code> を使います。
   </p>
   <p class="text-slate-700">
     Appleのウェブサイトなどでよく見かける「Bento UI（お弁当箱のようなレイアウト）」は、この Grid Span を使うと一瞬で作れます。
