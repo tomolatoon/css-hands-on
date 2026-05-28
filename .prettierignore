@@ -1,0 +1,8 @@
+# 機械生成ファイルは生成元ツールだけが書式の権威を持つ。
+# Prettier が整形すると pnpm と書式を奪い合い、git 履歴がフル差分で汚れる。
+pnpm-lock.yaml
+
+# 生成物（.gitignore と揃える）
+dist/
+.astro/
+node_modules/
