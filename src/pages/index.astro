@@ -17,7 +17,7 @@ const c = card({ tone: "neutral" });
     <h1 class="text-4xl font-bold tracking-tight">
       CSS<span class="text-brand-500">.</span>hands-on
     </h1>
-    <p class="prose-narrow text-lg text-slate-600">
+    <p class="prose-narrow text-lg text-slate-600 dark:text-slate-300">
       CSS の根本的な概念を、上から順にコードと一緒に確かめながら学ぶサイトです。 各レッスンには <strong> Demo / Code / 自分でやってみよう </strong> がセットになっています。
     </p>
   </section>
@@ -34,13 +34,13 @@ const c = card({ tone: "neutral" });
             <ul class="grid gap-3 sm:grid-cols-2">
               {grouped[ch]!.map((l, i) => (
                 <li>
-                  <a href={`/lessons/${l.slug}`} class={`${c.root()} block transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md`}>
+                  <a href={`/lessons/${l.slug}`} class={`${c.root()} block transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md dark:hover:border-brand-500`}>
                     <div class={c.header()}>
-                      <span class="font-mono text-xs text-slate-500">{String(i + 1).padStart(2, "0")}</span>
-                      <span class="text-slate-800">{l.title}</span>
+                      <span class="font-mono text-xs text-slate-500 dark:text-slate-400">{String(i + 1).padStart(2, "0")}</span>
+                      <span class="text-slate-800 dark:text-slate-100">{l.title}</span>
                     </div>
                     <div class={c.body()}>
-                      <p class="text-sm text-slate-600">{l.summary}</p>
+                      <p class="text-sm text-slate-600 dark:text-slate-300">{l.summary}</p>
                     </div>
                   </a>
                 </li>
@@ -51,7 +51,7 @@ const c = card({ tone: "neutral" });
     }
     {
       chapterOrder.filter((ch) => !grouped[ch]?.length).length > 0 && (
-        <p class="text-sm text-slate-500">
+        <p class="text-sm text-slate-500 dark:text-slate-400">
           <span class={pill({ tone: "amber" })}>後日追加予定</span> {chapterOrder.filter((ch) => !grouped[ch]?.length).join(" / ")}
         </p>
       )

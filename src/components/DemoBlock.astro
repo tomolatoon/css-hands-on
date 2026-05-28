@@ -74,4 +74,29 @@ const codeLang = lang.toLowerCase();
     background: peachpuff;
     color: chocolate;
   }
+
+  /* OS がダークモードのとき、デモ枠の地色を暗転させる（プレビュー内のデモ markup は変更しない） */
+  @media (prefers-color-scheme: dark) {
+    .db {
+      border-color: #334155; /* slate-700 */
+    }
+    .db-hd {
+      background: #1e293b; /* slate-800 */
+      border-bottom-color: #334155;
+      color: #cbd5e1; /* slate-300 */
+    }
+    .db-pv {
+      background: #0f172a; /* slate-900 */
+      border-right-color: #334155;
+    }
+    @media (max-width: 580px) {
+      .db-pv {
+        border-bottom-color: #334155;
+      }
+    }
+    .db-tag-pv {
+      background: #78350f; /* amber-900 */
+      color: #fcd34d; /* amber-300 */
+    }
+  }
 </style>

@@ -75,4 +75,47 @@
     padding: 0.1rem 0.35rem;
     border-radius: 4px;
   }
+
+  /* OS がダークモードのとき、サイト外枠の地色を暗転させる */
+  @media (prefers-color-scheme: dark) {
+    body {
+      background: oklch(0.17 0.015 260);
+      color: oklch(0.9 0.015 260);
+    }
+
+    :not(pre) > code {
+      background: oklch(0.28 0.02 260);
+      color: oklch(0.82 0.05 260);
+    }
+  }
+}
+
+/*
+  lesson 本文テキストのダークモードコントラスト補正。
+  Tailwind v4 はユーティリティを @layer utilities に生成するため、
+  @layer base に書いたルールはレイヤー優先度で負ける。
+  @layer 外（unlayered）に置くことで全レイヤーより高い優先度を確保する。
+  .lesson-content > :not(.db) で DemoBlock 配下の教材デモカラーペア（白カード上の暗テキスト等）を保護する。
+*/
+@media (prefers-color-scheme: dark) {
+  .lesson-content > :not(.db).text-slate-900,
+  .lesson-content > :not(.db) .text-slate-900 {
+    color: rgb(241 245 249); /* slate-100 */
+  }
+  .lesson-content > :not(.db).text-slate-800,
+  .lesson-content > :not(.db) .text-slate-800 {
+    color: rgb(226 232 240); /* slate-200 */
+  }
+  .lesson-content > :not(.db).text-slate-700,
+  .lesson-content > :not(.db) .text-slate-700 {
+    color: rgb(203 213 225); /* slate-300 */
+  }
+  .lesson-content > :not(.db).text-slate-600,
+  .lesson-content > :not(.db) .text-slate-600 {
+    color: rgb(148 163 184); /* slate-400 */
+  }
+  .lesson-content > :not(.db).text-slate-500,
+  .lesson-content > :not(.db) .text-slate-500 {
+    color: rgb(148 163 184); /* slate-400（muted だが読める） */
+  }
 }
