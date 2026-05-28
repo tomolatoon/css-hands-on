@@ -1,4 +1,5 @@
 ---
+import { Code } from "astro-expressive-code/components";
 interface Props {
   title?: string;
   markup: string;
@@ -6,6 +7,7 @@ interface Props {
 }
 const { title, markup: rawMarkup, lang = "HTML" } = Astro.props;
 const markup = rawMarkup.trim();
+const codeLang = lang.toLowerCase();
 ---
 
 <div class="db">
@@ -16,8 +18,7 @@ const markup = rawMarkup.trim();
       <Fragment set:html={markup} />
     </div>
     <div class="db-cd">
-      <span class="db-tag db-tag-cd">{lang}</span>
-      <pre class="db-pre"><code>{markup}</code></pre>
+      <Code code={markup} lang={codeLang} title={lang} />
     </div>
   </div>
 </div>
@@ -57,9 +58,7 @@ const markup = rawMarkup.trim();
     flex-direction: column;
   }
   .db-cd {
-    padding: 1rem;
-    background: darkslategray;
-    overflow-x: auto;
+    min-width: 0;
   }
   .db-tag {
     display: inline-block;
@@ -74,17 +73,5 @@ const markup = rawMarkup.trim();
   .db-tag-pv {
     background: peachpuff;
     color: chocolate;
-  }
-  .db-tag-cd {
-    background: slategray;
-    color: lightsteelblue;
-  }
-  .db-pre {
-    margin: 0;
-    font-family: ui-monospace, "Cascadia Mono", "Fira Code", monospace;
-    font-size: 0.775rem;
-    line-height: 1.7;
-    color: cornsilk;
-    white-space: pre;
   }
 </style>
