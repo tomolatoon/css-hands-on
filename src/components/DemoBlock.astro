@@ -53,6 +53,13 @@ const codeLang = lang.toLowerCase();
   .db-pv {
     padding: 1rem;
     background: floralwhite;
+    /*
+      背景をライト固定しているため文字色もライトテーマ本文色に固定する。
+      これがないと、色クラスを持たない markup 要素（例: <span class="text-sm">Home</span>）が
+      ダークモード時に body の明色を継承し、ライト地色の上で不可視になる。
+      値は global.css の light body color (oklch(0.2 0.02 260)) と同値。
+    */
+    color: oklch(0.2 0.02 260);
     border-right: 1px solid lightsteelblue;
     display: flex;
     flex-direction: column;
