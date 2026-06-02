@@ -17,13 +17,13 @@ const meta = getLesson("basics/display");
     </li>
     <li>「<strong>整形コンテキスト</strong>」とは何か(BFC / IFC)</li>
     <li>
-      <code>hidden</code>(<code>display: none</code>)と <code>invisible</code>(<code> visibility: hidden </code>)の違い
+      <code>hidden</code>(<code>display: none</code>)と <code>invisible</code>(<code>visibility: hidden</code>)の違い
     </li>
   </LessonObjectives>
 
   <h2 class="text-xl font-semibold">1. 3つの基本値を見比べる</h2>
   <p class="text-slate-700">
-    要素には「<strong>外側の振る舞い</strong>」(親の中でどう並ぶか)と 「<strong> 内側の振る舞い </strong>」(子をどう並べるか)があります。 まずは Tailwind の「<strong>外側</strong>」を決める 3 つの基本クラスを見てみましょう。 箱の <strong>背景色が外形</strong>。<code>w-20</code>(= 80px)と <code> px-3 py-1.5 </code> がどう効くかに注目。
+    要素には「<strong>外側の振る舞い</strong>」(親の中でどう並ぶか)と 「<strong> 内側の振る舞い </strong>」(子をどう並べるか)があります。 まずは Tailwind の「<strong>外側</strong>」を決める 3 つの基本クラスを見てみましょう。 箱の <strong>背景色が外形</strong>。<code>w-20</code>(= 80px)と <code>px-3 py-1.5</code> がどう効くかに注目。
   </p>
 
   <DemoBlock
@@ -90,7 +90,7 @@ const meta = getLesson("basics/display");
         </p>
         <div class="rounded border border-slate-300 bg-slate-50 p-1.5">
           <span class="mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5">前</span>
-          <span class="invisible mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5"> hidden </span>
+          <span class="invisible mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5">hidden</span>
           <span class="mr-1 inline-block w-20 rounded bg-amber-200 px-3 py-1.5">後</span>
         </div>
         <p class="text-xs text-slate-500">
@@ -112,15 +112,15 @@ const meta = getLesson("basics/display");
       <code>w-20</code>(=80px)が <strong> 無視されている </strong>こと(実際は中身ぶんの幅)を確認しよう。
     </li>
     <li>
-      アクセシビリティ的には、<code>hidden</code>(<code> display:none </code>)はスクリーンリーダーからも<strong>消える</strong>。 フォーカス可能要素を隠す場合は注意が必要(代わりに <code>sr-only</code> や
+      アクセシビリティ的には、<code>hidden</code>(<code>display:none</code>)はスクリーンリーダーからも<strong>消える</strong>。 フォーカス可能要素を隠す場合は注意が必要(代わりに <code>sr-only</code> や
       <code>aria-hidden</code> を検討)。
     </li>
     <li>
       他にも <code>flex</code>, <code>grid</code>, <code>flow-root</code>, <code>contents</code> など面白い display 値があります。 次回以降のレッスンで触れていきます。
     </li>
     <li>
-      ⚠ <strong>落とし穴</strong>: <code>hidden</code> を <code>inline-block</code> 等の他の <code> display:* </code>
-      ユーティリティと同じ要素に混ぜると、生成 CSS の順序次第で 後の方が勝ってしまうことがあります(class 属性の並び順は無関係)。 レスポンシブで表示を切り替えるなら、<code> class="hidden md:inline-block" </code> のようにプレフィックスを使いましょう。
+      ⚠ <strong>落とし穴</strong>: <code>hidden</code> を <code>inline-block</code> 等の他の <code>display:*</code>
+      ユーティリティと同じ要素に混ぜると、生成 CSS の順序次第で 後の方が勝ってしまうことがあります(class 属性の並び順は無関係)。 レスポンシブで表示を切り替えるなら、<code>class="hidden md:inline-block"</code> のようにプレフィックスを使いましょう。
     </li>
   </TryItYourself>
 </LessonLayout>

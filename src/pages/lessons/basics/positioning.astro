@@ -40,7 +40,7 @@ const meta = getLesson("basics/positioning");
         <h3 class="text-lg font-bold">山田 太郎</h3>
 
         <!-- 子要素に absolute を指定し、右上 (top-0, right-0) に配置 -->
-        <span class="absolute top-2 right-2 rounded-full bg-red-500 px-2 py-1 text-xs font-bold text-white shadow"> NEW </span>
+        <span class="absolute top-2 right-2 rounded-full bg-red-500 px-2 py-1 text-xs font-bold text-white shadow">NEW</span>
       </div>
     `}
   />
@@ -79,7 +79,7 @@ const meta = getLesson("basics/positioning");
 
   <h2 class="text-xl font-semibold">3. スクロールで追従する sticky</h2>
   <p class="text-slate-700">
-    <code>sticky</code> は、最初は通常の要素として配置されますが、画面をスクロールして要素が指定した位置（例：<code> top-0 </code>）に到達すると、そこから<strong> 画面に張り付いて（固定されて）動かなくなる </strong>という面白いプロパティです。 テーブルの見出し（th）や、ブログの目次などによく使われます。
+    <code>sticky</code> は、最初は通常の要素として配置されますが、画面をスクロールして要素が指定した位置（例：<code>top-0</code>）に到達すると、そこから<strong> 画面に張り付いて（固定されて）動かなくなる </strong>という面白いプロパティです。 テーブルの見出し（th）や、ブログの目次などによく使われます。
   </p>
 
   <DemoBlock
@@ -100,11 +100,11 @@ const meta = getLesson("basics/positioning");
 
   <TryItYourself>
     <li>
-      Demo 1 の <code>top-2 right-2</code> を <code> -top-2 -right-2 </code>（マイナスの値）に変更して、バッジが親の枠から半分はみ出すようにしてみましょう。Tailwindでは頭に
+      Demo 1 の <code>top-2 right-2</code> を <code>-top-2 -right-2</code>（マイナスの値）に変更して、バッジが親の枠から半分はみ出すようにしてみましょう。Tailwindでは頭に
       <code>-</code> をつけるとマイナスになります。
     </li>
     <li>
-      <code>inset-0</code> という便利なクラスがあります。これは <code> top-0 right-0 bottom-0 left-0 </code> の省略形です。<code>absolute inset-0 bg-slate-900/50</code> を親要素に入れると、要素全体を覆うオーバーレイ（半透明の黒）が作れることを確認しましょう。
+      <code>inset-0</code> という便利なクラスがあります。これは <code>top-0 right-0 bottom-0 left-0</code> の省略形です。<code>absolute inset-0 bg-slate-900/50</code> を親要素に入れると、要素全体を覆うオーバーレイ（半透明の黒）が作れることを確認しましょう。
     </li>
   </TryItYourself>
 </LessonLayout>
