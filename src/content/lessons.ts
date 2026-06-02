@@ -2,7 +2,7 @@ export type Lesson = {
   slug: string;
   title: string;
   summary: string;
-  chapter: "基礎" | "レイアウト" | "表現" | "モダン";
+  chapter: "基礎" | "レイアウト" | "表現" | "モダン" | "ネタ";
 };
 
 /**
@@ -119,6 +119,20 @@ export const LESSONS: Lesson[] = [
     title: ":has() セレクタ",
     summary: "has-[]: で子要素の状態を親に伝播し、JS なしで UI を動かす",
     chapter: "モダン",
+  },
+  {
+    slug: "fun/css-mastery-1",
+    title: "「CSS完全に理解した」を作る・その1",
+    summary:
+      "ネタTシャツを再現。固定幅 × white-space × overflow で文字を箱からはみ出させる",
+    chapter: "ネタ",
+  },
+  {
+    slug: "fun/css-mastery-2",
+    title: "「CSS完全に理解した」を作る・その2",
+    summary:
+      "position / 負の margin / transform でフローを無視させ、はみ出しを量産する",
+    chapter: "ネタ",
   },
 ];
 

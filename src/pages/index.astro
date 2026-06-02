@@ -7,7 +7,7 @@ const grouped = LESSONS.reduce<Record<string, Lesson[]>>((acc, l) => {
   (acc[l.chapter] ??= []).push(l);
   return acc;
 }, {});
-const chapterOrder = ["基礎", "レイアウト", "表現", "モダン"];
+const chapterOrder = ["基礎", "レイアウト", "表現", "モダン", "ネタ"];
 
 const c = card({ tone: "neutral" });
 ---
