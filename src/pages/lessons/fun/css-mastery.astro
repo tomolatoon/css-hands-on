@@ -1,0 +1,138 @@
+---
+import LessonLayout from "@/layouts/LessonLayout.astro";
+import LessonPanel from "@/components/LessonPanel.astro";
+import LessonObjectives from "@/components/LessonObjectives.astro";
+import TryItYourself from "@/components/TryItYourself.astro";
+import DemoBlock from "@/components/DemoBlock.astro";
+import { html } from "@/lib/html";
+import { getLesson } from "@/content/lessons";
+
+const meta = getLesson("fun/css-mastery");
+---
+
+<LessonLayout slug={meta.slug} title={meta.title} summary={meta.summary} chapter={meta.chapter}>
+  <LessonObjectives>
+    <li>
+      ネタの正体は「<strong>箱に文字が収まっていない</strong>」という、CSS 初心者あるあるの再現
+    </li>
+    <li>
+      はみ出すのは <code>white-space: nowrap</code>(折り返さない)と <code>overflow: visible</code>(初期値＝見せる)の合わせ技。 <code>overflow: hidden</code> なら逆に切り落とせる
+    </li>
+    <li>
+      <code>position: absolute</code> は<strong>フローを外れて親幅に縛られず</strong>、 負の <code>margin</code> は<strong>箱そのものを広げられる</strong>
+    </li>
+  </LessonObjectives>
+
+  <p class="text-slate-700">
+    エンジニア界隈のミーム「<strong>○○完全に理解した</strong>」は、 2018 年の <a href="https://x.com/ito_yusaku/status/1042604780718157824" class="text-brand-600 underline dark:text-brand-300">用語解説ツイート</a>が元祖。「完全に理解した＝チュートリアルを終えただけの初級」という、 ダニング＝クルーガー効果の自虐ジョークです。 その決定版が、2019 年に <a href="https://j-town.net/2019/09/20294912.html?p=all" class="text-brand-600 underline dark:text-brand-300">バズった自作 T シャツ</a>。 黒枠に <code>CSS</code> は収まっているのに、「完全に理解した」が枠から<strong>はみ出している</strong>—— つまり「理解していないことを、見た目で証明している」という二重ジョークです。
+  </p>
+  <p class="text-slate-700">
+    面白いのは、この「はみ出し」を<strong>わざと作るには CSS の理解が要る</strong>こと。 ここでは特に学びの多い <strong>3 つの原理</strong>——「あふれさせる(<code>overflow</code>)」「フローから外す(<code>position</code>)」「箱を広げる(負の <code>margin</code>)」——で、ネタを再現しながら仕組みを学びます。
+  </p>
+
+  <h2 class="text-xl font-semibold">方法1：固定幅 × <code>white-space: nowrap</code></h2>
+  <p class="text-slate-700">
+    王道はこれ。箱の幅を <strong>短い「CSS」に合わせて固定</strong>し、 「完全に理解した」の行に <code>whitespace-nowrap</code>(<code>white-space: nowrap</code>)を付けます。 折り返しが禁止されると、文字は箱の幅を無視して<strong>1 行のまま横へあふれます</strong>。 そして見えているのは、<code>overflow</code> の<strong>初期値が <code>visible</code></strong>(はみ出しを切らずに見せる)だから。 <code>text-left</code>(左寄せ)にしているので、本家の T シャツと同じく<strong>右側だけ</strong>へ飛び出します。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: w-24 の箱から「完全に理解した」がはみ出す"
+    markup={html`
+      <div class="flex justify-start py-10">
+        <div class="w-24 border-4 border-slate-900 px-3 py-2 text-left">
+          <div class="text-2xl font-black tracking-tight text-slate-900">CSS</div>
+          <div class="text-2xl font-black tracking-tight whitespace-nowrap text-slate-900">完全に理解した</div>
+        </div>
+      </div>
+    `}
+  />
+  <p class="text-xs text-slate-500">
+    ※ 箱(<code>w-24</code> = 96px)は「CSS」にしか合っていない。 7 文字の「完全に理解した」はそれより長いので、<code>nowrap</code> だと収まりきらず縁から飛び出す。
+  </p>
+
+  <h2 class="text-xl font-semibold">「ちゃんと収める」と、ネタにならない</h2>
+  <p class="text-slate-700">
+    逆に言えば、<code>overflow: hidden</code> ではみ出しを<strong>切り落とせば</strong>、 ミームは成立しません。「正しく理解した(＝面白くない)」版がこちら。 同じ箱でも <code>overflow-hidden</code> を足すだけで、はみ出した部分がスパッと消えます。 <strong>はみ出させるのも、収めるのも、どちらも CSS の理解が要る</strong>——これがオチです。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: overflow-hidden で切ると「収まって」しまう"
+    markup={html`
+      <div class="flex justify-start py-10">
+        <div class="w-24 overflow-hidden border-4 border-slate-900 px-3 py-2 text-left">
+          <div class="text-2xl font-black tracking-tight text-slate-900">CSS</div>
+          <div class="text-2xl font-black tracking-tight whitespace-nowrap text-slate-900">完全に理解した</div>
+        </div>
+      </div>
+    `}
+  />
+  <p class="text-xs text-slate-500">
+    ※ <code>text-ellipsis</code>(<code>…</code>)を足すと「完全に理…」のように省略記号も付けられる。
+  </p>
+
+  <h2 class="text-xl font-semibold">方法2：<code>position: absolute</code> で箱から独立させる</h2>
+  <p class="text-slate-700">
+    絶対配置された要素は<strong>通常フローから抜け出します</strong>。 すると親の幅の影響を受けず、幅指定がなければ<strong>中身ぴったりの自然幅</strong>で描画されます。 親に <code>relative</code>、「完全に理解した」に <code>absolute</code> を付ければ、 箱の幅(<code>w-24</code>)を完全に無視してはみ出します。 ここでは <code>left-3</code> で箱の左端に合わせて置き、本家のように<strong>右へ流して</strong>います。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: absolute なら箱の幅を一切気にしない"
+    markup={html`
+      <div class="flex justify-start py-12">
+        <div class="relative w-24 border-4 border-slate-900 px-3 pt-2 pb-9 text-left">
+          <div class="text-2xl font-black text-slate-900">CSS</div>
+          <div class="absolute bottom-2 left-3 text-2xl font-black whitespace-nowrap text-slate-900">完全に理解した</div>
+        </div>
+      </div>
+    `}
+  />
+  <p class="text-xs text-slate-500">
+    ※ 絶対配置はフローから外れるため、本来「完全に理解した」が占めるはずの高さを箱が確保しない。 ここでは <code>pb-9</code> で下に居場所を空けてから <code>bottom-2</code> で置いている。
+  </p>
+
+  <h2 class="text-xl font-semibold">方法3：負の <code>margin</code> でテキストを親より広げる</h2>
+  <p class="text-slate-700">
+    <code>margin</code> はマイナス値を取れます。 <strong>右だけ</strong>に負の margin(<code>-mr-20</code> = 右 -80px)を与えると、 その要素の<strong>使える幅が右へ広がり</strong>、内容が右の縁の外側へせり出します。 「中身が箱より大きいのではなく、<strong>右の縁を内側へ食い込ませている</strong>」と考えると分かりやすいです。
+  </p>
+
+  <DemoBlock
+    title="🖼️ Demo: -mr-20 で「完全に理解した」の幅を右へ広げる"
+    markup={html`
+      <div class="flex justify-start py-10">
+        <div class="w-24 border-4 border-slate-900 px-2 py-2 text-left">
+          <div class="text-2xl font-black text-slate-900">CSS</div>
+          <div class="-mr-20 text-2xl font-black whitespace-nowrap text-slate-900">完全に理解した</div>
+        </div>
+      </div>
+    `}
+  />
+  <p class="text-xs text-slate-500">※ 負の margin は「カードの padding を打ち消して画像を端まで広げる」など、実務でも普通に使うテクニック。 ネタだけの裏ワザではない。</p>
+
+  <TryItYourself>
+    <li>
+      方法1 を <code>text-left</code> から <code>text-center</code> に変えると、 左右へ均等にはみ出す。中央寄せと「右だけ」の違いを見比べてみよう。
+    </li>
+    <li>
+      <code>w-24</code> を <code>w-min</code>(<code>width: min-content</code>)にすると何が起きる? なぜ「CSS」幅の箱になるのか、<code>min-content</code> の意味から考えてみよう。
+    </li>
+    <li>
+      「収める」版に <code>text-ellipsis</code> を足して、「完全に理…」と省略記号を出してみよう (<code>overflow-hidden</code> + <code>whitespace-nowrap</code> + <code>text-ellipsis</code> の 3 点セットが必要)。
+    </li>
+    <li>
+      方法2 を中央寄せにするには <code>left-3</code> を <code>left-1/2 -translate-x-1/2</code> に変える。 なぜ <code>-translate-x-1/2</code> が要るのか考えてみよう。
+    </li>
+  </TryItYourself>
+
+  <LessonPanel tone="note" title="🎓 まとめ：完全に理解した">
+    <ul class="list-inside list-disc space-y-1 text-sm">
+      <li>
+        <strong>あふれさせる</strong>(方法1)：<code>white-space: nowrap</code> + 固定幅。 切りたければ <code>overflow: hidden</code>
+      </li>
+      <li><strong>フローから外す</strong>(方法2)：<code>position: absolute</code></li>
+      <li><strong>箱そのものを広げる</strong>(方法3)：負の <code>margin</code></li>
+      <li class="pt-1">
+        ……「あふれ・フロー・ボックス幅」の 3 レイヤーを押さえれば、もう「CSS 完全に理解した」と言ってよい。 もっとも、ミーム的にはそれは「<strong>なにもわからない</strong>」の入り口なのですが。
+      </li>
+    </ul>
+  </LessonPanel>
+</LessonLayout>

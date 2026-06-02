@@ -121,17 +121,10 @@ export const LESSONS: Lesson[] = [
     chapter: "モダン",
   },
   {
-    slug: "fun/css-mastery-1",
-    title: "「CSS完全に理解した」を作る・その1",
+    slug: "fun/css-mastery",
+    title: "「CSS完全に理解した」を作る",
     summary:
-      "ネタTシャツを再現。固定幅 × white-space × overflow で文字を箱からはみ出させる",
-    chapter: "ネタ",
-  },
-  {
-    slug: "fun/css-mastery-2",
-    title: "「CSS完全に理解した」を作る・その2",
-    summary:
-      "position / 負の margin / transform でフローを無視させ、はみ出しを量産する",
+      "ネタTシャツを再現しながら、文字が箱からはみ出す仕組みを overflow / position / margin で学ぶ",
     chapter: "ネタ",
   },
 ];
